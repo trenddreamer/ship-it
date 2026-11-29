@@ -22,6 +22,8 @@ const slotRoutine = z.strictObject({
 const scheduleSchema = z.strictObject({
   // The file's times are SAST, and the Measurements count in SAST.
   timezone: z.literal("Africa/Johannesburg"),
+  // A slot lasts from its time for this many hours: its Claude window.
+  slot_hours: z.int().min(1).max(24),
   slots: z.array(slot).min(1),
   routines: z.record(z.string(), z.array(z.union([timedRoutine, slotRoutine]))),
 });

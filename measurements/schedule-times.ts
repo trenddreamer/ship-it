@@ -10,6 +10,47 @@ const SAST = 2 * HOUR;
 // In getUTCDay's order, Sunday first.
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
+// One slot on one day: the schedule's slot, and the instant it starts.
+export type SlotTime = Schedule["slots"][number] & { start: string };
+
+// The slot a GitHub timestamp falls in: the latest slot at or before it, as
+// long as it is still within that slot's `slot_hours`. Undefined when it
+// falls outside every slot. A slot lasts a day at most, so it starts today
+// or yesterday.
+export const slotOf = (schedule: Schedule, time: string): SlotTime | undefined => {
+  // The arithmetic is on SAST times written as if they were UTC.
+  const local = Date.parse(time) + SAST;
+  const today = Math.floor(local / DAY) * DAY;
+  let latest: { slot: Schedule["slots"][number]; at: number } | undefined;
+  for (const day of [today - DAY, today]) {
+    const weekday = WEEKDAYS[new Date(day).getUTCDay()]!;
+    for (const slot of schedule.slots) {
+      const [hours, minutes] = slot.time.split(":").map(Number) as [number, number];
+      const at = day + hours * HOUR + minutes * MINUTE;
+      if (slot.days.includes(weekday) && at <= local && (!latest || at > latest.at))
+        latest = { slot, at };
+    }
+  }
+  if (!latest || local >= latest.at + schedule.slot_hours * HOUR) return undefined;
+  return { ...latest.slot, start: new Date(latest.at - SAST).toISOString() };
+};
+
+const DAY_AND_TIME = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Africa/Johannesburg",
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+// A GitHub timestamp as SAST, as the report says it: "Tue 1 Dec 17:40". A
+// slot is named by its start: "Tue 1 Dec 17:00". en-GB puts a comma after
+// the weekday and before the time.
+export const sast = (time: string): string =>
+  DAY_AND_TIME.format(new Date(time)).replaceAll(",", "");
+
 // A run a bot was due to make: `bot` is its key in `routines`, `run` the
 // routine's name, and `at` when it was due.
 export type DueRun = { bot: string; run: string; at: string };

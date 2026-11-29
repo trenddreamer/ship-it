@@ -34,6 +34,7 @@ export const repo = (name: string, data: Partial<Omit<RepoData, "repo">> = {}): 
 // docs/team/schedule.yml, as the workflow hands it over (yq's JSON).
 export const SCHEDULE = {
   timezone: "Africa/Johannesburg",
+  slot_hours: 5,
   slots: [
     { days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], time: "17:00", budget: 2 },
     { days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], time: "22:00", budget: 2 },

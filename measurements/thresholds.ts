@@ -4,6 +4,13 @@
 export const THRESHOLDS = {
   // The same failure cause this many times or more in the 24 hours.
   sameFailureCause: 2,
+  // Claude's usage limits hit in the 24 hours, this many or more: each is
+  // flagged.
+  usageLimits: 1,
+  // Starts outside a slot in the 24 hours, this many or more.
+  startsOutsideSlot: 1,
+  // Tickets a slot started past its budget, this many or more.
+  startsOverBudget: 1,
   // A passed PR with no decision from Inspector after this many of
   // Inspector's runs have come due since its verdict.
   inspectorRunsDue: 1,

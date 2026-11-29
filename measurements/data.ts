@@ -43,8 +43,10 @@ export type Issue = {
 };
 
 // A label, close or other event on an issue or a pull request
-// (`GET …/issues/events`). `label` is the label added or removed;
-// `state_reason` is how a `closed` event closed it (`not_planned`, …).
+// (`GET …/issues/events`). `actor` is the account that did it: the Owner's
+// (which the Team and the Owner's Claude Code act as too), or an App's bot.
+// `label` is the label added or removed; `state_reason` is how a `closed`
+// event closed it (`not_planned`, …).
 export type IssueEvent = {
   event: string;
   created_at: string;

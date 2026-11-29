@@ -20,6 +20,15 @@ export const signature = (body: string): Role | "Claude Code" | undefined => {
 export const runNoted = (body: string): string | undefined =>
   body.split("\n")[0]?.match(/^Run:\s*(.+?)\s*$/)?.[1];
 
+// Chief's note on the Ticket it starts or retries (chief.md): `Started:
+// <label>` or `Retry: <label> (<why>)`, the label with or without backticks.
+const START_OR_RETRY = /^(Started|Retry): `?(agent:[\w-]+)`?/;
+
+export const startOrRetry = (body: string): { retry: boolean; label: string } | undefined => {
+  const [, kind, label] = body.match(START_OR_RETRY) ?? [];
+  return label ? { retry: kind === "Retry", label } : undefined;
+};
+
 // What Inspector decided (docs/team/inspector.md, "Record it"; "Send
 // back"), from a comment's first line: `**Inspector: <decision> at
 // `<sha>`**` on a PR, or `**Inspector: send back** …` on its Ticket, which

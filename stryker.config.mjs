@@ -28,6 +28,7 @@ export default {
     "measurements/candidates/candidates.ts",
     "measurements/schedule-times.ts",
     "measurements/team-comments.ts",
+    "measurements/slots/slots.ts",
     "measurements/team-log/team-log.ts",
     ".sandcastle/agent-workflows/implement/branch.ts",
     ".sandcastle/agent-workflows/shared/status-comment.ts",
