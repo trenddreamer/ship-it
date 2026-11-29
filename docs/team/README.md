@@ -80,7 +80,7 @@ Inspector merges a PR only when all of these hold:
 3. Every acceptance criterion on the Ticket is met, shown by the diff, a test or a screenshot. A change that shows in the UI follows `DESIGN.md`, once it exists.
 4. The change is a Two-way door, and the Ticket isn't `needs-a-human`.
 
-A new commit after the check means checking again. The Marketplace's `main` refuses a merge that hasn't passed `check`, whoever makes it.
+A new commit after the check means checking again. Both repos' `main` refuse a merge that hasn't passed `check`, except from the Owner's account, which you act through. That bypass is the Owner's alone: merge with `gh pr merge --merge`, never `--admin`, and never push to `main`.
 
 **One-way doors the Owner approved.** Inspector may also merge a One-way-door PR, but only when all of these hold:
 
