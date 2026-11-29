@@ -1,6 +1,6 @@
 # Mutation testing
 
-Stryker mutates the Factory's rules in `.sandcastle/agent-workflows/` (routing, batching, the spec queue's survey, the pull request bodies, the verdict, the comment filter, the Ticket's page, publishing screenshots) and reruns their Vitest tests against each mutant. A mutant the tests catch is **killed**. One they miss **survived**: behaviour no test pins down. Run it to check that a rule's tests pin down its behaviour, not just cover its lines. It runs on demand only, outside the pre-commit hook, `npm run check` and CI. Config: `stryker.config.mjs`, whose `mutate` lists every rule that has tests.
+Stryker mutates the Factory's rules in `.sandcastle/agent-workflows/` (routing, batching, the spec queue's survey, the pull request bodies, the verdict, the comment filter, the Ticket's page, publishing screenshots, the status comments) and the Measurements' rules in `measurements/` (`measure`, its periods, the schedule file's schema, and each family of measures in its own folder), and reruns their Vitest tests against each mutant. A mutant the tests catch is **killed**. One they miss **survived**: behaviour no test pins down. Run it to check that a rule's tests pin down its behaviour, not just cover its lines. It runs on demand only, outside the pre-commit hook, `npm run check` and CI. Config: `stryker.config.mjs`, whose `mutate` lists every rule that has tests.
 
 ## Run it
 
@@ -8,6 +8,7 @@ Stryker mutates the Factory's rules in `.sandcastle/agent-workflows/` (routing, 
 
    ```sh
    npm run test:mutation -- --mutate .sandcastle/agent-workflows/<dir>/<file>.ts
+   npm run test:mutation -- --mutate measurements/<family>/<file>.ts
    ```
 
    For every rule, use `npm run test:mutation -- --incremental`. It reuses earlier results from `reports/mutation/` (gitignored) and reruns only the mutants a change could affect. When you give a rule tests, add its file to `mutate`.

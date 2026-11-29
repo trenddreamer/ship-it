@@ -1,0 +1,15 @@
+// Every family of measures, in the order the report shows them. To add one,
+// add its counts' type to Counts and the family to FAMILIES: TypeScript
+// refuses one without the other.
+import type { Family } from "./family.ts";
+import { type FactoryRuns, factoryRuns } from "./factory-runs/factory-runs.ts";
+
+// What one section holds for one period: each family's counts, by its key.
+// This is what measurements.json carries under `day` and `week`.
+export type Counts = {
+  factoryRuns: FactoryRuns;
+};
+
+export const FAMILIES: { [Key in keyof Counts]: Family<Counts[Key]> } = {
+  factoryRuns,
+};

@@ -1,0 +1,48 @@
+// What the Measurements read: GitHub's data for each repo, as plain data.
+// fetch-data.ts gets it from GitHub's REST API and cuts each object down to
+// the fields typed here, so a test can feed `measure` recorded real data.
+import type { IssueComment } from "../.sandcastle/agent-workflows/shared/steering-comments.ts";
+
+// A job of a workflow run (`GET …/actions/runs/{id}/jobs?filter=all`), from
+// every attempt of the run. A skipped job's `completed_at` can come before
+// its `started_at`.
+export type Job = {
+  name: string;
+  status: string;
+  conclusion: string | null;
+  run_attempt: number;
+  started_at: string;
+  completed_at: string | null;
+  steps: { name: string; status: string; conclusion: string | null }[];
+};
+
+// A workflow run (`GET …/actions/runs`), with its jobs. `conclusion` and
+// `run_attempt` are the latest attempt's.
+export type Run = {
+  id: number;
+  name: string;
+  html_url: string;
+  event: string;
+  status: string;
+  conclusion: string | null;
+  created_at: string;
+  run_attempt: number;
+  jobs: Job[];
+};
+
+// A comment on an issue or a pull request (`GET …/issues/comments`).
+export type Comment = IssueComment & { html_url: string };
+
+// One repo's data: an Enrolled repo, or the Home repo. Each family of
+// measures adds the data it reads here, and to fetch-data.ts's fetchers.
+export type RepoData = {
+  repo: string;
+  runs: Run[];
+  comments: Comment[];
+};
+
+// `home` is the Home repo, where the Tickets are. It is in `repos` too.
+export type Data = {
+  home: string;
+  repos: RepoData[];
+};

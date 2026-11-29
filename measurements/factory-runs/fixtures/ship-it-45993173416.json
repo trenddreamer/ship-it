@@ -1,0 +1,167 @@
+{
+  "id": 45993173416,
+  "name": "Agent — Explore The Tickets",
+  "html_url": "https://github.com/trenddreamer/ship-it/actions/runs/45993173416",
+  "event": "issues",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-11-27T11:46:15Z",
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "name": "explore",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-11-27T11:46:17Z",
+      "completed_at": "2026-11-27T11:48:11Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "List the batch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Node.js 22",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Claude Code",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Matt Pocock's skills",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Cache agent-browser's Chrome",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install agent-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Explore",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Hand the plan to the apply job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Hand the screenshots to the apply job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Cache agent-browser's Chrome",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Setup Node.js 22",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "apply",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-11-27T11:48:13Z",
+      "completed_at": "2026-11-27T11:48:21Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Take the screenshots from the explore job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check the plan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Apply the plan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-11-27T11:48:23Z",
+      "completed_at": "2026-11-27T11:48:27Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mark blocked on failure",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Always remove in-progress",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

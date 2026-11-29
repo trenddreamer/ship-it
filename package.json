@@ -6,7 +6,7 @@
     "node": ">=22.22"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit && tsc -p .sandcastle/agent-workflows --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p .sandcastle/agent-workflows --noEmit && tsc -p measurements --noEmit",
     "test": "vitest run",
     "lint": "oxlint --deny-warnings",
     "lint:workflows": "scripts/lint-workflows.sh",
