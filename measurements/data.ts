@@ -33,12 +33,33 @@ export type Run = {
 // A comment on an issue or a pull request (`GET …/issues/comments`).
 export type Comment = IssueComment & { html_url: string };
 
+// A pull request (`GET …/pulls?state=all`), open or closed. `merged_at` is
+// null for one closed unmerged.
+export type Pull = {
+  number: number;
+  html_url: string;
+  head: { ref: string };
+  created_at: string;
+  closed_at: string | null;
+  merged_at: string | null;
+};
+
+// A commit on the default branch that touched the Team's charters
+// (`GET …/commits?path=docs/team`). `committer.date` is when it landed.
+export type Commit = {
+  sha: string;
+  html_url: string;
+  commit: { message: string; committer: { date: string } };
+};
+
 // One repo's data: an Enrolled repo, or the Home repo. Each family of
 // measures adds the data it reads here, and to fetch-data.ts's fetchers.
 export type RepoData = {
   repo: string;
   runs: Run[];
   comments: Comment[];
+  pulls: Pull[];
+  charterCommits: Commit[];
 };
 
 // `home` is the Home repo, where the Tickets are. It is in `repos` too.

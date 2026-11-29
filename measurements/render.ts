@@ -1,7 +1,9 @@
 // measurements.md: the Measurements for people (the Owner, Chief). The
 // Flags come first, then each repo's section and the total, with each
-// family's part in the order families.ts lists them. The numbers are
+// family's part in the order families.ts lists them, then the candidates
+// for judgement. The numbers are
 // measure's; nothing is counted here.
+import { renderCandidates } from "./candidates/render.ts";
 import type { Flag } from "./family.ts";
 import { type Measurements, type Section, families } from "./measure.ts";
 
@@ -64,4 +66,9 @@ export const render = (measurements: Measurements): string =>
     "",
     ...measurements.repos.flatMap(({ repo, ...counts }) => section(repo, counts)),
     ...section("All repos", measurements.total),
+    "## Candidates",
+    "",
+    `For judgement, not counted: from ${when(measurements.periods.candidates.start)} to ${when(measurements.periods.candidates.end)}.`,
+    "",
+    ...renderCandidates(measurements.candidates),
   ].join("\n");
