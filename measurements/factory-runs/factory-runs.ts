@@ -145,9 +145,27 @@ const flags = ({ day }: { day: FactoryRuns }): Flag[] =>
       links: runs.map(({ run }) => run),
     }));
 
+const KIND_NAMES: Record<Kind, string> = {
+  explore: "Explore",
+  implement: "Implement",
+  review: "Review",
+};
+
+const numbers = ({ kinds, minutes: all }: FactoryRuns): Record<string, number> => ({
+  ...Object.fromEntries(
+    KINDS.flatMap((kind) => [
+      [`${KIND_NAMES[kind]} runs`, kinds[kind].runs],
+      [`${KIND_NAMES[kind]} runs failed`, kinds[kind].failed],
+      [`${KIND_NAMES[kind]} minutes`, kinds[kind].minutes],
+    ]),
+  ),
+  "Every workflow's minutes": all,
+});
+
 export const factoryRuns: Family<FactoryRuns> = {
   title: "Factory runs",
   count,
+  numbers,
   render: renderFactoryRuns,
   flags,
 };

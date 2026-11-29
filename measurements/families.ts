@@ -13,3 +13,9 @@ export type Counts = {
 export const FAMILIES: { [Key in keyof Counts]: Family<Counts[Key]> } = {
   factoryRuns,
 };
+
+type AnyFamily = [keyof Counts, Family<unknown>];
+
+// Each family with its key. Its counts' type is lost here, but each family
+// only ever gets back the counts it made.
+export const families = (): AnyFamily[] => Object.entries(FAMILIES) as unknown as AnyFamily[];
