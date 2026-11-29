@@ -47,12 +47,9 @@ export const dueRuns = (schedule: Schedule, start: string, end: string): DueRun[
   const from = Date.parse(start);
   const to = Date.parse(end);
   const days: number[] = [];
-  // A day either side, as minutes before a slot can cross midnight.
-  for (
-    let day = Math.floor((from + SAST) / DAY) - 1;
-    day <= Math.floor((to + SAST) / DAY) + 1;
-    day++
-  )
+  // And the day after, as a run minutes before a slot can fall the day before
+  // the slot.
+  for (let day = Math.floor((from + SAST) / DAY); day <= Math.floor((to + SAST) / DAY) + 1; day++)
     days.push(day * DAY);
   return days
     .flatMap((day) => runsOn(schedule, day))

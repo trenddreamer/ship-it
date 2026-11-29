@@ -158,6 +158,71 @@ describe("The Team's schedule against the Team log", () => {
     expect(measurements.flags).toEqual([]);
   });
 
+  it("counts a note made a full hour after, and misses a run once its hour is over", () => {
+    // Made up: a routine due at 04:00 on Wednesday, measured at 05:00.
+    const schedule = {
+      ...SCHEDULE,
+      routines: { scout: [{ run: "research", days: ["wed"], times: ["04:00"] }] },
+    };
+    const at = (comments: Comment[]) =>
+      bot(measureAt("2026-12-02T03:00:00Z", { home: home(comments) }, schedule), "scout", "day");
+
+    expect(at([note("Scout", "research", "2026-12-02T03:00:00Z")])).toMatchObject({ ran: 1 });
+    expect(at([note("Scout", "research", "2026-12-02T01:59:00Z")])).toMatchObject({
+      ran: 0,
+      missed: [{ run: "research", at: "2026-12-02T02:00:00.000Z" }],
+    });
+  });
+
+  it("counts a run due as the 24 hours start, and not one due as they end", () => {
+    // Made up: a routine at 05:00 on Tuesday and Wednesday.
+    const schedule = {
+      ...SCHEDULE,
+      routines: { scout: [{ run: "research", days: ["tue", "wed"], times: ["05:00"] }] },
+    };
+    const measurements = measureAt(WEDNESDAY_MORNING, { home: home([]) }, schedule);
+
+    expect(bot(measurements, "scout", "day")?.missed).toEqual([
+      { run: "research", at: "2026-12-01T03:00:00.000Z" },
+    ]);
+  });
+
+  it("reads a note with loose spacing and Windows line ends", () => {
+    const measurements = measureAt(WEDNESDAY_MORNING, {
+      home: home([
+        {
+          ...note("Lead", "triage", "2026-12-01T04:20:00Z"),
+          body: "Run:  Triage \r\nNothing to do.\r\n\r\n— Lead (Marketplace Team) \r\n\r\n",
+        },
+      ]),
+    });
+
+    expect(bot(measurements, "lead", "day")?.ran).toBe(1);
+  });
+
+  it("does not count a note whose first line names no run", () => {
+    const measurements = measureAt(WEDNESDAY_MORNING, {
+      home: home([
+        {
+          ...note("Lead", "triage", "2026-12-01T04:20:00Z"),
+          body: "Last Run: triage\n\n— Lead (Marketplace Team)",
+        },
+      ]),
+    });
+
+    expect(bot(measurements, "lead", "day")?.ran).toBe(0);
+  });
+
+  it("names every run a bot missed in its Flag", () => {
+    const measurements = measureAt(WEDNESDAY_MORNING, { home: home([]) });
+
+    expect(measurements.flags).toContainEqual({
+      flag: "Bot missing from the Team log",
+      text: "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Tue 1 Dec 06:00, triage at Tue 1 Dec 13:00.",
+      links: [`https://github.com/${HOME}/issues/131`],
+    });
+  });
+
   it("does not count the runs due before the first Team log was opened", () => {
     // Made up: the first Team log, opened on Monday 30 Nov at 00:00 SAST.
     const first = repo(HOME, {

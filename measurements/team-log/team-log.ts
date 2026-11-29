@@ -41,9 +41,8 @@ export const teamLog: Family<TeamLog> = {
   title: "The Team's runs",
   count: ({ context: { data, schedule, now }, repos, period }) => {
     if (!repos.includes(data.home)) return { bots: [] };
-    const logs = data.repos
-      .filter(({ repo }) => repo === data.home)
-      .flatMap(({ teamLogs }) => teamLogs);
+    // Only the Home repo has Team logs.
+    const logs = data.repos.flatMap(({ teamLogs }) => teamLogs);
     const notes = logs.flatMap(({ comments }) => comments);
     const window = THRESHOLDS.teamLogNoteWithinMinutes * MINUTE;
     // A run due before the first Team log was opened had nowhere to be noted.
@@ -80,9 +79,7 @@ export const teamLog: Family<TeamLog> = {
   render: renderTeamLog,
   // From the 24 hours, so each missed run is flagged on one day only.
   flags: ({ day }, { data }) => {
-    const links = data.repos
-      .filter(({ repo }) => repo === data.home)
-      .flatMap(({ teamLogs }) => teamLogs.map(({ html_url }) => html_url));
+    const links = data.repos.flatMap(({ teamLogs }) => teamLogs.map(({ html_url }) => html_url));
     return day.bots
       .filter(({ missed }) => missed.length > 0)
       .map(({ bot, missed }): Flag => ({
