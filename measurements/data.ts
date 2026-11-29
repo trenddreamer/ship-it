@@ -33,6 +33,27 @@ export type Run = {
 // A comment on an issue or a pull request (`GET …/issues/comments`).
 export type Comment = IssueComment & { html_url: string };
 
+// An issue (`GET …/issues`): every one open now, and every one updated in
+// the periods. Pull requests are left out.
+export type Issue = {
+  number: number;
+  html_url: string;
+  state: string;
+  labels: { name: string }[];
+};
+
+// A label, close or other event on an issue or a pull request
+// (`GET …/issues/events`). `label` is the label added or removed;
+// `state_reason` is how a `closed` event closed it (`not_planned`, …).
+export type IssueEvent = {
+  event: string;
+  created_at: string;
+  actor: { login: string; type: string } | null;
+  label: { name: string } | null;
+  state_reason: string | null;
+  issue: { number: number; html_url: string };
+};
+
 // A pull request (`GET …/pulls?state=all`), open or closed. `merged_at` is
 // null for one closed unmerged, and `closed_at` for one still open.
 export type Pull = {
@@ -42,6 +63,9 @@ export type Pull = {
   created_at: string;
   closed_at: string | null;
   merged_at: string | null;
+  // The paths it changes (`GET …/pulls/{n}/files`), read only for one no
+  // implement branch names a Ticket for: a `DESIGN.md` PR is known by them.
+  files?: string[];
 };
 
 // A check-run on a commit a review's verdict read (`GET
@@ -79,6 +103,8 @@ export type RepoData = {
   repo: string;
   runs: Run[];
   comments: Comment[];
+  issues: Issue[];
+  events: IssueEvent[];
   pulls: Pull[];
   checkRuns: CheckRun[];
   charterCommits: Commit[];

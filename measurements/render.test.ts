@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Comment, Pull, Run } from "./data.ts";
+import type { Comment, Issue, IssueEvent, Pull, Run } from "./data.ts";
 import { render } from "./render.ts";
 import { HOME, MARKETPLACE, fixture, measureAt, repo } from "./test-data.ts";
 
@@ -23,14 +23,20 @@ describe("measurements.md", () => {
       `## ${HOME}`,
       "### Factory runs",
       "### Merge step",
+      "### The Team's work",
+      "### The Owner's decisions",
       "### The Team's runs",
       `## ${MARKETPLACE}`,
       "### Factory runs",
       "### Merge step",
+      "### The Team's work",
+      "### The Owner's decisions",
       "### The Team's runs",
       "## All repos",
       "### Factory runs",
       "### Merge step",
+      "### The Team's work",
+      "### The Owner's decisions",
       "### The Team's runs",
       "## Candidates",
       "### Rounds",
@@ -99,7 +105,10 @@ describe("measurements.md", () => {
   });
 
   it("says when there are no Flags", () => {
-    expect(render(measureAt("2026-11-29T03:30:00Z", {}))).toContain("## Flags\n\nNone.\n");
+    // The nine Tickets waiting on 29 Nov: a ready queue that raises no Flag.
+    const home = repo(HOME, { issues: fixture<Issue[]>("team-work/fixtures/home-issues.json") });
+
+    expect(render(measureAt("2026-11-29T03:30:00Z", { home }))).toContain("## Flags\n\nNone.\n");
   });
 
   it("sets last week against the week before after the total, on a Monday", () => {
@@ -114,13 +123,17 @@ describe("measurements.md", () => {
       }),
     );
 
-    expect(headings(monday).slice(-12, -5)).toEqual([
+    expect(headings(monday).slice(-16, -5)).toEqual([
       "### Factory runs",
       "### Merge step",
+      "### The Team's work",
+      "### The Owner's decisions",
       "### The Team's runs",
       "## Monday's comparison",
       "### Factory runs",
       "### Merge step",
+      "### The Team's work",
+      "### The Owner's decisions",
       "### The Team's runs",
     ]);
     expect(monday).toContain(
@@ -197,6 +210,41 @@ describe("measurements.md", () => {
         "- [#2](https://github.com/trenddreamer/ship-it-marketplace/pull/2): 1 h 45 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7242719660) to [Owner](https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7244065817)",
         "",
         "Passing verdicts on red CI in the week so far: none.",
+      ].join("\n"),
+    );
+  });
+
+  it("shows the Team's work, with the ready queue as it is now", () => {
+    const home = repo(HOME, { issues: fixture<Issue[]>("team-work/fixtures/home-issues.json") });
+
+    expect(render(measureAt("2026-11-29T03:30:00Z", { home }))).toContain(
+      [
+        "| Ideas filed | 0 | 0 |",
+        "| Ideas turned into Tickets | 0 | 0 |",
+        "| Ideas declined | 0 | 0 |",
+        "| Design Tickets filed | 0 | 0 |",
+        "| Design Tickets merged | 0 | 0 |",
+        "| `DESIGN.md` PRs opened | 0 | 0 |",
+        "| `DESIGN.md` PRs merged | 0 | 0 |",
+        "",
+        "Tickets waiting at `ready-for-agent` now: 9.",
+      ].join("\n"),
+    );
+  });
+
+  it("shows the Owner's decisions, and how long each waited", () => {
+    const comments = fixture<Comment[]>("owner-decisions/fixtures/home-comments.json");
+    const events = fixture<IssueEvent[]>("owner-decisions/fixtures/home-events.json");
+    const home = repo(HOME, { comments, events });
+
+    expect(render(measureAt("2026-11-29T03:30:00Z", { home }))).toContain(
+      [
+        "| Tickets sent to the Owner | 1 | 1 |",
+        "| Decisions made | 1 | 1 |",
+        "",
+        "How long the decisions made in the 24 hours waited:",
+        "",
+        "- 0.1 hours, [question](https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7244064653)",
       ].join("\n"),
     );
   });

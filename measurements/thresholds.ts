@@ -7,6 +7,10 @@ export const THRESHOLDS = {
   // A passed PR with no decision from Inspector after this many of
   // Inspector's runs have come due since its verdict.
   inspectorRunsDue: 1,
+  // Fewer Tickets than `under` at `ready-for-agent`, or more than `over`.
+  readyQueue: { under: 3, over: 10 },
+  // An **Owner:** question unanswered for more than this many hours.
+  ownerQuestionHours: 24,
   // A bot with no note on the Team log this many minutes after a run it was
   // due has missed it.
   teamLogNoteWithinMinutes: 60,

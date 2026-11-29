@@ -36,3 +36,13 @@ export const inspectorDecision = (body: string): InspectorDecision | undefined =
   if (!decision) return undefined;
   return sha ? { decision, sha } : { decision };
 };
+
+const firstLine = (body: string): string => body.trimStart().split("\n")[0]!;
+
+// A question to the Owner: first line **Owner:**, then the question
+// (README, "The Owner decides").
+export const ownerQuestion = (body: string): boolean => firstLine(body).startsWith("**Owner:**");
+
+// A role's answer to the questions on a Ticket: a comment headed
+// **Decisions** (README, "Who answers a question").
+export const decisions = (body: string): boolean => firstLine(body).startsWith("**Decisions**");

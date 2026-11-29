@@ -23,6 +23,8 @@ export default {
     "measurements/schedule.ts",
     "measurements/factory-runs/factory-runs.ts",
     "measurements/merge-step/merge-step.ts",
+    "measurements/team-work/team-work.ts",
+    "measurements/owner-decisions/owner-decisions.ts",
     "measurements/candidates/candidates.ts",
     "measurements/schedule-times.ts",
     "measurements/team-comments.ts",

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { Comment, TeamLogIssue } from "../data.ts";
 import { render } from "../render.ts";
-import { HOME, MARKETPLACE, SCHEDULE, fixture, measureAt, repo } from "../test-data.ts";
+import { HOME, MARKETPLACE, SCHEDULE, fixture, flagged, measureAt, repo } from "../test-data.ts";
+
+const MISSING = "Bot missing from the Team log";
 
 // A real signed comment of the Team's, recorded from GitHub: Chief's
 // "Started: agent:explore" on #84. Every bot acts through the Owner's account.
@@ -155,7 +157,7 @@ describe("The Team's schedule against the Team log", () => {
       ran: 0,
       missed: [],
     });
-    expect(measurements.flags).toEqual([]);
+    expect(flagged(measurements, MISSING)).toEqual([]);
   });
 
   it("counts a note made a full hour after, and misses a run once its hour is over", () => {
@@ -237,8 +239,8 @@ describe("The Team's schedule against the Team log", () => {
       ran: 0,
       missed: [{ run: "inspection", at: "2026-11-30T00:45:00.000Z" }],
     });
-    expect(measureAt(SUNDAY_MORNING, { home: first }).flags).toEqual([]);
-    expect(measureAt(SUNDAY_MORNING, {}).flags).toEqual([]);
+    expect(flagged(measureAt(SUNDAY_MORNING, { home: first }), MISSING)).toEqual([]);
+    expect(flagged(measureAt(SUNDAY_MORNING, {}), MISSING)).toEqual([]);
   });
 
   it("shows each bot's runs in a table, and the runs it missed", () => {

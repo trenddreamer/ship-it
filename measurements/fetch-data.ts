@@ -12,8 +12,20 @@
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
+import { implementBranch } from "../.sandcastle/agent-workflows/implement/branch.ts";
 import { verdictCi } from "../.sandcastle/agent-workflows/review/ci-result.ts";
-import type { CheckRun, Comment, Commit, Job, Pull, RepoData, Run, TeamLogIssue } from "./data.ts";
+import type {
+  CheckRun,
+  Comment,
+  Commit,
+  Issue,
+  IssueEvent,
+  Job,
+  Pull,
+  RepoData,
+  Run,
+  TeamLogIssue,
+} from "./data.ts";
 import { periods } from "./periods.ts";
 
 const API = "https://api.github.com";
@@ -154,10 +166,42 @@ const fetchCheckRuns = async (repo: string, since: Date): Promise<CheckRun[]> =>
   return checkRuns;
 };
 
-// Pull requests updated since then, most recently updated first: any closed
-// or merged since then is among them.
-const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> =>
+// Every issue open now (the ready queue), and every one updated since then
+// (an Idea declined, a design Ticket its PR closed). Not pull requests.
+const fetchIssues = async (repo: string, since: Date): Promise<Issue[]> => {
+  const found = [
+    ...(await list<Issue & { pull_request?: unknown }>(`repos/${repo}/issues?state=open`)),
+    ...(await list<Issue & { pull_request?: unknown }>(
+      `repos/${repo}/issues?state=all&since=${encodeURIComponent(since.toISOString())}`,
+    )),
+  ].filter((issue) => !issue.pull_request);
+  return [...new Map(found.map((issue) => [issue.number, issue])).values()].map((issue) => ({
+    ...pick(issue, ["number", "html_url", "state"]),
+    labels: issue.labels.map(({ name }) => ({ name })),
+  }));
+};
+
+// Label, close and merge events on issues and pull requests since then,
+// newest first.
+const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> =>
   (
+    await list<IssueEvent>(
+      `repos/${repo}/issues/events`,
+      undefined,
+      (event) => Date.parse(event.created_at) < since.getTime(),
+    )
+  ).map((event) => ({
+    ...pick(event, ["event", "created_at", "state_reason"]),
+    actor: event.actor && pick(event.actor, ["login", "type"]),
+    label: event.label && { name: event.label.name },
+    issue: pick(event.issue, ["number", "html_url"]),
+  }));
+
+// Pull requests updated since then, most recently updated first: any closed
+// or merged since then is among them. Only one no implement branch names a
+// Ticket for gets its files read: a `DESIGN.md` PR is known by them.
+const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> => {
+  const pulls = (
     await list<Pull & { updated_at: string }>(
       `repos/${repo}/pulls?state=all&sort=updated&direction=desc`,
       undefined,
@@ -167,6 +211,21 @@ const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> =>
     ...pick(pull, ["number", "html_url", "created_at", "closed_at", "merged_at"]),
     head: pick(pull.head, ["ref"]),
   }));
+  const withFiles: Pull[] = [];
+  // One at a time: GitHub limits bursts of requests from one token.
+  for (const pull of pulls)
+    withFiles.push(
+      implementBranch(pull.head.ref)
+        ? pull
+        : {
+            ...pull,
+            files: (
+              await list<{ filename: string }>(`repos/${repo}/pulls/${pull.number}/files`)
+            ).map(({ filename }) => filename),
+          },
+    );
+  return withFiles;
+};
 
 // Commits to the Team's charters, docs/team/, on the default branch since
 // then. A repo with no such folder has none.
@@ -189,6 +248,8 @@ const FETCHERS: {
 } = {
   runs: fetchRuns,
   comments: fetchComments,
+  issues: fetchIssues,
+  events: fetchEvents,
   pulls: fetchPulls,
   checkRuns: fetchCheckRuns,
   charterCommits: fetchCharterCommits,

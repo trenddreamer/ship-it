@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CheckRun, Comment, Pull } from "../data.ts";
-import { MARKETPLACE, fixture, measureAt, repo } from "../test-data.ts";
+import { MARKETPLACE, fixture, flagged, measureAt, repo } from "../test-data.ts";
 
 // The Marketplace's twelve pull requests, as they stood on 29 Nov 2026.
 const PULLS = fixture<Pull[]>("merge-step/fixtures/pulls.json");
@@ -160,7 +160,7 @@ describe("The merge step", () => {
 
     expect(marketplace(measurements)?.day.mergeStep.redCi).toEqual([]);
     expect(marketplace(measurements)?.day.mergeStep.notJudged).toBe(4);
-    expect(measurements.flags).toEqual([]);
+    expect(flagged(measurements, "Passing verdict on red CI")).toEqual([]);
   });
 
   it("doesn't list a verdict that passed with CI passed", () => {
@@ -241,7 +241,7 @@ describe("The merge step", () => {
     it("is flagged once Inspector's next run has come due", () => {
       const measurements = measureAt(MONDAY_MORNING, { marketplace: waiting(COMMENTS) });
 
-      expect(measurements.flags).toEqual([WAITING]);
+      expect(flagged(measurements, WAITING.flag)).toEqual([WAITING]);
     });
 
     it("is flagged when Inspector decided only before the verdict, whatever came after it", () => {
@@ -262,7 +262,7 @@ describe("The merge step", () => {
         marketplace: waiting([...COMMENTS, earlier, later]),
       });
 
-      expect(measurements.flags).toEqual([WAITING]);
+      expect(flagged(measurements, WAITING.flag)).toEqual([WAITING]);
     });
 
     it("counts only Inspector's runs, not another bot's", () => {
@@ -275,14 +275,14 @@ describe("The merge step", () => {
         ),
       });
 
-      expect(measurements.flags).toEqual([]);
+      expect(flagged(measurements, WAITING.flag)).toEqual([]);
     });
 
     it("isn't flagged before Inspector's next run is due", () => {
       // 21:30 SAST on Sunday.
       const measurements = measureAt("2026-11-29T19:30:00Z", { marketplace: waiting(COMMENTS) });
 
-      expect(measurements.flags).toEqual([]);
+      expect(flagged(measurements, WAITING.flag)).toEqual([]);
     });
 
     it("isn't flagged once Inspector has decided at that run", () => {
@@ -297,7 +297,7 @@ describe("The merge step", () => {
         marketplace: waiting([...COMMENTS, decision]),
       });
 
-      expect(measurements.flags).toEqual([]);
+      expect(flagged(measurements, WAITING.flag)).toEqual([]);
     });
 
     it("isn't flagged once merged, or when its last verdict asked for changes", () => {
@@ -308,9 +308,14 @@ describe("The merge step", () => {
         body: "## Standards: CHANGES REQUESTED\nOne.\n\n## Spec: PASS\nDone.\n",
       };
 
-      expect(measureAt(MONDAY_MORNING, { marketplace: MARKETPLACE_DATA }).flags).toEqual([]);
       expect(
-        measureAt(MONDAY_MORNING, { marketplace: waiting([...COMMENTS, changes]) }).flags,
+        flagged(measureAt(MONDAY_MORNING, { marketplace: MARKETPLACE_DATA }), WAITING.flag),
+      ).toEqual([]);
+      expect(
+        flagged(
+          measureAt(MONDAY_MORNING, { marketplace: waiting([...COMMENTS, changes]) }),
+          WAITING.flag,
+        ),
       ).toEqual([]);
     });
   });

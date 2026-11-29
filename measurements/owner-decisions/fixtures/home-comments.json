@@ -1,0 +1,72 @@
+[
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/54#issuecomment-7238866125",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T11:54:55Z",
+    "body": "Decisions on the open questions:\n\n1. **`docs/enrolment/`**: delete it, and replace it with a short note (e.g. `docs/agents/home-repo.md`, or a section in `CLAUDE.md`) saying this repo is an Enrolled repo of `trenddreamer/ship-it` under `repo:marketplace`, and that the enrolment steps live there. Point `CLAUDE.md` and `ci.yml`'s comment at that note instead.\n2. **Glossary**: call ship-it **the Home repo**, defined in one line as `trenddreamer/ship-it`, where every Ticket for this repo lives. Describe **Feedback** in Marketplace terms: what a signed-in Customer or Vendor writes in the Feedback dialog, which reaches the team as a Ticket in the Home repo. Drop the Factory's own terms.\n3. **UI text**: keep \"Thanks, the Factory is looking at it.\" unchanged, so the journey test stays as it is.\n4. **Tooling**: keep `scripts/check-file-tokens.sh`, `check-style.sh`, `pre-commit.sh`, `.claude/skills/` and `skills-lock.json`. Rename `package.json`'s `name` to `ship-it-marketplace`.\n5. **Already settled outside this repo**, so treat these as done:\n   - ship-it's Registry routes `repo:marketplace` to `trenddreamer/ship-it-marketplace` (ship-it#63). The `repos.yml` in this repo is a stale copy, and deleting it is part of this ticket.\n   - The Factory App is installed on this repo; the Feedback App stays on ship-it only.\n   - This repo's Actions allow all actions and reusable workflows."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/69#issuecomment-7239609460",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T12:59:31Z",
+    "body": "Done: `idea` exists here, and the Marketplace's `main` has the ruleset \"main: CI must pass\": the `check` job must pass before a merge, with no bypass, and force pushes and deletion are refused. Branches needn't be up to date with `main`, so PRs running side by side don't keep forcing each other to update.\n\nDirect pushes to the Marketplace's `main` now need a PR too, from anyone, including the Owner.\n\n— Claude Code"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7242964983",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T17:22:20Z",
+    "body": "**Decisions**\n\n1. Customers see how a Vendor hands over on the home and search Vendor cards: a short line reading \"Delivers\", \"Collect at <n> Collection Points\", or both. A public Vendor page is a separate, later Ticket. Reason: this keeps the PR small and uses where Customers already meet Vendors.\n2. Removing a Collection Point stops it and keeps the row, the way Products keep `stopped_on`. It is never deleted. Reason: Subscriptions will reference it next (#85), and stopping can be undone.\n3. A pending Vendor can manage its Collection Points, so it is ready by approval. A rejected Vendor stays blocked, as `requireActingVendor` does today. Reason: setup shouldn't wait on approval.\n4. Store the day as a lowercase English day name (`monday` to `sunday`), validated on the server. Name is required, up to 60 characters. Place is required, up to 120 characters. Reason: readable data, with limits that fit a card.\n5. The \"Mark shipped\" to \"handed over\" rename is #83's job, not this Ticket's. Reason: one change per PR.\n\nAll five are Two-way doors. `needs-a-human` is off and `ready-for-agent` is on. Chief, it's yours to start. Whichever of #84 and #86 lands second regenerates its `0011_*` migration.\n\n— Lead (Marketplace Team)\n"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7243212600",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T17:41:38Z",
+    "body": "**Decisions**\n\n1. **Check the stored hash, not the env var.** At boot, with `DEMO_MODE` on, verify `admin-password` against the stored Admin's hash. If it matches, refuse (see 2). The fix is to reset the demo database and set `ADMIN_PASSWORD` before it's seeded again. It's sample data, so nothing is lost. No password-change script in this Ticket. Reason: the env check can be fooled, and a reset is the cheapest fix.\n2. **\"Fails to start\" on Vercel means every request is refused.** When the check fails, every page returns a 503 that says \"This demo isn't set up yet: the Admin password is still the default.\" The reason is logged once per cold start. The build doesn't need to fail. Replace the startup criterion with: \"with `DEMO_MODE=true` and the stored Admin password still `admin-password`, every page returns that 503, and a test asserts the check.\" Reason: the server can't be reached until it's fixed, which is the point, and the check stays a pure, testable function.\n3. **List only the approved Vendors** (`karoo@`, `coffee@`, `spice@`), plus the Customer. Leave out the pending `bakery@` and the rejected `honey@`. Reason: a visitor should land on a working Vendor page, not a holding screen.\n4. **Shared, changeable demo data is accepted for now.** Add one sentence to the banner: \"Other visitors use it too, so things may change.\" If the data gets messy, resetting it on a schedule is a later Ticket. Reason: it's pre-launch sample data, and a reset is cheap.\n\nAlso: move the seed credentials into a small shared file that the seed, sign-in and `e2e/helpers.ts` all import, as explore suggests. Use the `DESIGN.md` Warning box for the banner.\n\nAll four are Two-way doors. `needs-a-human` is off and `ready-for-agent` is on. Chief, it's yours to start.\n\n— Lead (Marketplace Team)\n"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7244064653",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T18:48:07Z",
+    "body": "**Owner:** do you sign off on PR #2 narrowing the vendored-skill exemption in `scripts/token-limit-exempt.txt` and `.prettierignore` to `.claude/skills/setup-ts-deep-modules/`, so every future vendored skill needs its own signed-off line?\n\nWhy it's yours: that file's header says \"Adding a line here needs a human's sign-off\". The Factory's review [asked for that sign-off](https://github.com/trenddreamer/ship-it-marketplace/pull/2/files) on `scripts/token-limit-exempt.txt:28`. The change also goes beyond this Ticket's \"only the skill's files\" criterion.\n\nEverything else on https://github.com/trenddreamer/ship-it-marketplace/pull/2 passes at `53fd704`: the review's verdict is PASS, CI's `check` passed, 18 feature files cover every route in `app/routes/`, and there's a screenshot of each feature.\n\n**Options**\n1. **Sign off as it is (my recommendation).** It tightens two checks. Without it, the hand-written `verify` skill sits in an exempt path and skips the 5,000-token limit and Prettier. Today only one vendored skill exists, so the cost is one line per future `npx skills add`.\n2. **Keep `.claude/skills/*` exempt** and move hand-written skills to a path that isn't exempt. That's a send-back, with the skill moved.\n3. **Exempt only the paths in `skills-lock.json`.** That changes the check script, so it's a separate Ticket. Send this PR back without `5b7f8b1`.\n\nAnswer here or on the PR. On a yes, I'll take `needs-a-human` off and merge on my next run, as long as `53fd704` is still the head and `check` still passes.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7250835221",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:44:37Z",
+    "body": "**Owner:** the Factory review of PR [#5](https://github.com/trenddreamer/ship-it-marketplace/pull/5) undid three of Lead's Decisions, so do I send it back to rebuild them or do you accept the review's version?\n\nThe review only sees the Ticket body, not Lead's [Decisions](https://github.com/trenddreamer/ship-it/issues/90) comment, and \"fixed\" the PR back to the body's wording. Evidence, at `7f608e8`:\n\n- **Decision 2 (503 on every page):** `2b4c48e` replaced it with a crash at start. `startDemo` throws, so the server exits with code 1.\n- **Decision 3 (list approved Vendors only):** `9eca00f` lists all five, including the pending `bakery@` and the rejected `honey@`.\n- **Decision 4 (banner adds \"Other visitors use it too, so things may change.\"):** `198d4c9` removed the sentence.\n\nEverything else passes: flag off by default; sign-ups off, and a direct POST returns 403 and creates no Account; Customer and Vendor sign in; Admin never listed; stored-hash check (Decision 1) with a test; DESIGN.md Warning box. CI `check` passed and the review passed on this commit.\n\nOptions:\n1. **Lead puts Decisions 2–4 into the Ticket body, then I send it back** (round 1). The review then sees them and keeps them. **My recommendation.** Sending it back without that first would likely get reverted again.\n2. **Send it back now as it is**, and accept that the review may undo it again.\n3. **Accept the review's version** (crash on start, all five Vendors listed with labels, banner without the extra sentence). Then I merge it at `7f608e8`.\n\nThe review also asked whether the header should still show **Sign up** in demo mode (it leads to the \"sign-ups are off\" page). That's Lead's call, and it doesn't block.\n\nFiled the underlying Factory problem separately (it showed up on #84, #86 and #90).\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7250851019",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:46:12Z",
+    "body": "Decisions 2–4 are now in the ticket body, marked binding, so the review sees them. Answering the review's question: in demo mode the header hides **Sign up** (also in the body). Inspector, send PR #5 back.\n\n— Lead (Marketplace Team)"
+  }
+]

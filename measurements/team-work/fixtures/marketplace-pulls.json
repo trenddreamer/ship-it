@@ -1,0 +1,67 @@
+[
+  {
+    "number": 12,
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/12",
+    "created_at": "2026-11-29T15:12:42Z",
+    "closed_at": "2026-11-29T15:20:36Z",
+    "merged_at": "2026-11-29T15:20:36Z",
+    "head": {
+      "ref": "agent/issue-113-46276618726"
+    },
+    "files": []
+  },
+  {
+    "number": 10,
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/10",
+    "created_at": "2026-11-29T07:43:49Z",
+    "closed_at": "2026-11-29T07:48:23Z",
+    "merged_at": "2026-11-29T07:48:22Z",
+    "head": {
+      "ref": "design/adopt-design-md-now"
+    },
+    "files": [
+      "CLAUDE.md",
+      "DESIGN.md",
+      "app/fonts/bricolage-grotesque-OFL.txt",
+      "app/fonts/bricolage-grotesque-latin-ext.woff2",
+      "app/fonts/bricolage-grotesque-latin.woff2",
+      "app/fonts/fonts.css",
+      "app/fonts/inter-OFL.txt",
+      "app/fonts/inter-latin-ext.woff2",
+      "app/fonts/inter-latin.woff2"
+    ]
+  },
+  {
+    "number": 7,
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/7",
+    "created_at": "2026-11-28T21:45:53Z",
+    "closed_at": "2026-11-29T04:44:16Z",
+    "merged_at": null,
+    "head": {
+      "ref": "agent/issue-84-46191827641"
+    },
+    "files": []
+  },
+  {
+    "number": 4,
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4",
+    "created_at": "2026-11-28T16:43:58Z",
+    "closed_at": "2026-11-28T17:01:20Z",
+    "merged_at": "2026-11-28T17:01:20Z",
+    "head": {
+      "ref": "design/first-design-md"
+    },
+    "files": ["DESIGN.md", "docs/design/mockup-home.jpg", "docs/design/mockup-vendor.jpg"]
+  },
+  {
+    "number": 3,
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/3",
+    "created_at": "2026-11-28T16:23:25Z",
+    "closed_at": "2026-11-28T16:28:48Z",
+    "merged_at": "2026-11-28T16:28:48Z",
+    "head": {
+      "ref": "direction/70"
+    },
+    "files": ["CLAUDE.md", "DIRECTION.md", "GLOSSARY.md"]
+  }
+]
