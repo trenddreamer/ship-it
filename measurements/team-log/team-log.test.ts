@@ -253,6 +253,22 @@ describe("The Team's schedule against the Team log", () => {
     expect(markdown).toContain("Counted in the Home repo's section, where the Team log is.");
   });
 
+  it("sets each bot's runs last week against the week before on Monday", () => {
+    // Monday 30 Nov, 05:30 SAST. Last week Lead was due twice a day, and
+    // noted one run; the week before, no Team log was open yet.
+    const measurements = measureAt("2026-11-30T03:30:00Z", {
+      home: home([note("Lead", "triage", "2026-11-24T04:05:00Z")]),
+    });
+
+    expect(
+      measurements.comparison?.measures.filter(({ measure }) => measure.startsWith("Lead")),
+    ).toEqual([
+      { family: "The Team's runs", measure: "Lead runs due", weekBefore: 0, lastWeek: 14 },
+      { family: "The Team's runs", measure: "Lead runs noted", weekBefore: 0, lastWeek: 1 },
+      { family: "The Team's runs", measure: "Lead runs missed", weekBefore: 0, lastWeek: 13 },
+    ]);
+  });
+
   it("counts the Team in the Home repo's section only", () => {
     const measurements = measureAt(WEDNESDAY_MORNING, { home: home([]) });
 

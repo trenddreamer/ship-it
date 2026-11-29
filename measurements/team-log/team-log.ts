@@ -76,6 +76,14 @@ export const teamLog: Family<TeamLog> = {
       }),
     };
   },
+  numbers: ({ bots }) =>
+    Object.fromEntries(
+      bots.flatMap(({ bot, due, ran, missed }) => [
+        [`${role(bot)} runs due`, due],
+        [`${role(bot)} runs noted`, ran],
+        [`${role(bot)} runs missed`, missed.length],
+      ]),
+    ),
   render: renderTeamLog,
   // From the 24 hours, so each missed run is flagged on one day only.
   flags: ({ day }, { data }) => {
