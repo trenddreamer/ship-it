@@ -13,7 +13,8 @@ name: Measurements
 #
 #     measurements.md     the report: the Flags first, then each repo's
 #                         section and the total of every repo, then on a
-#                         Monday the comparison.
+#                         Monday the comparison, then the candidates for
+#                         judgement.
 #     measurements.json   the same, as data.
 #
 #   Each run replaces the day before's two files with a new commit, so the
@@ -56,11 +57,13 @@ name: Measurements
 #   job holds only what it writes:
 #     measure    Contents: write, for the `measurements` branch only: the
 #                job pushes to no other branch, and `main`'s ruleset refuses
-#                it. Actions: read and Issues: read, to read the Home repo's
-#                runs and comments. It reads the Enrolled repos with the same
-#                token, which works only while they are public: when they go
-#                private (#56), the fetching switches to the Factory App's
-#                token (#56's checklist).
+#                it; it also reads the commits to docs/team/ with it.
+#                Actions: read, Issues: read and Pull requests: read, to read
+#                the Home repo's runs, comments and pull requests (the
+#                candidates' rounds and merges). It reads the Enrolled
+#                repos with the same token, which works only while they are
+#                public: when they go private (#56), the fetching switches
+#                to the Factory App's token (#56's checklist).
 #     team-log   Issues: write, for the Team log only: to create the
 #                `team-log` label if it is missing, and to open, reopen,
 #                comment on and close the Team log issues. It checks out no
@@ -95,6 +98,7 @@ jobs:
       contents: write # the `measurements` branch only
       actions: read # the Home repo's runs and jobs
       issues: read # the Home repo's comments
+      pull-requests: read # the Home repo's pull requests
     env:
       GH_TOKEN: ${{ github.token }}
     steps:

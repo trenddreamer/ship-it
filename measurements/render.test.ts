@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Run } from "./data.ts";
+import type { Comment, Pull, Run } from "./data.ts";
 import { render } from "./render.ts";
 import { HOME, MARKETPLACE, fixture, measureAt, repo } from "./test-data.ts";
 
@@ -29,7 +29,56 @@ describe("measurements.md", () => {
       "## All repos",
       "### Factory runs",
       "### The Team's runs",
+      "## Candidates",
+      "### Rounds",
+      "### Reviews against a Decision",
+      "### Findings that keep coming back",
+      "### The Owner's corrections",
     ]);
+  });
+
+  it("lists the candidates with their links, rounds by Ticket, after the total", () => {
+    const markdown = render(
+      measureAt("2026-11-30T03:30:00Z", {
+        home: repo(HOME, {
+          comments: fixture<Comment[]>("candidates/fixtures/home-comments.json").filter(
+            ({ html_url }) => html_url.includes("/issues/84#") || html_url.includes("/issues/56#"),
+          ),
+        }),
+        marketplace: repo(MARKETPLACE, {
+          pulls: fixture<Pull[]>("candidates/fixtures/pulls.json").filter(
+            ({ number }) => number === 7,
+          ),
+        }),
+      }),
+    );
+
+    expect(markdown).toContain(
+      [
+        "## Candidates",
+        "",
+        "For judgement, not counted: from Mon 23 Nov 00:00 to Mon 30 Nov 05:00.",
+        "",
+        "### Rounds",
+        "",
+        `- ${HOME}#84:`,
+        `  - ${HOME}#84: Inspector: send back [link](https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7250831258)`,
+        `  - ${MARKETPLACE}#7: Closed unmerged [link](https://github.com/trenddreamer/ship-it-marketplace/pull/7)`,
+        "",
+        "### Reviews against a Decision",
+        "",
+        "None.",
+        "",
+        "### Findings that keep coming back",
+        "",
+        "None.",
+        "",
+        "### The Owner's corrections",
+        "",
+        `- ${HOME}#56: Unsigned comment [link](https://github.com/trenddreamer/ship-it/issues/56#issuecomment-7239281095)`,
+        "",
+      ].join("\n"),
+    );
   });
 
   it("says when and over what it was worked out, in SAST", () => {
@@ -62,7 +111,7 @@ describe("measurements.md", () => {
       }),
     );
 
-    expect(headings(monday).slice(-5)).toEqual([
+    expect(headings(monday).slice(-10, -5)).toEqual([
       "### Factory runs",
       "### The Team's runs",
       "## Monday's comparison",

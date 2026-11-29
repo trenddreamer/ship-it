@@ -1,0 +1,142 @@
+[
+  {
+    "sha": "c6b11125ead52bcc3a6ac9e6b05c7106a9b20160",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/c6b11125ead52bcc3a6ac9e6b05c7106a9b20160",
+    "commit": {
+      "message": "The Team starts Factory work in slots that fit the Owner's Claude windows (#117)\n\nEvery Factory run shares the Owner's Claude subscription, whose usage runs in\nfive-hour windows. Work now starts only in slots outside his working day\n(07:00-14:00), five hours apart, each with a budget of Tickets: 17:00 and\n22:00 every day (2), 03:00 on weekdays (1), and 07:00 and 12:00 at weekends\n(2). Chief starts everything, sent-back Tickets included; Inspector runs 15\nminutes before each slot. Scout, Lead and Designer run twice a day, ahead of\nand during the Owner's day; the digest moves to 06:30. The weekly report\ncounts the limits hit, by slot, so the budgets are measured. The spec\nqueue's daily safety net moves into the 17:00 slot.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T10:49:42Z"
+      }
+    }
+  },
+  {
+    "sha": "ac28a9c8947a15ee2a14c772422c47539be5cdf7",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/ac28a9c8947a15ee2a14c772422c47539be5cdf7",
+    "commit": {
+      "message": "Chief starts priority Tickets first, then oldest first (#114)\n\nWith two runs at a time and nothing saying which Ticket goes first, a\nTicket that unblocks other work could wait behind the biggest ones. Lead\nor the Owner labels it `priority`.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T09:42:14Z"
+      }
+    }
+  },
+  {
+    "sha": "6b6eee463a5ef01a0de032bfe9035d20e52a6300",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/6b6eee463a5ef01a0de032bfe9035d20e52a6300",
+    "commit": {
+      "message": "Stay public until there are clients; the Owner's bypass (ADR-0005) (#111)\n\nBoth rulesets now let the admin role bypass them always. The Team's merge\nrule keeps that bypass the Owner's, and CI can be run on main by hand.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T08:41:02Z"
+      }
+    }
+  },
+  {
+    "sha": "3bd0b2d4a361d2a6914255d6e03a810fdd6f6e2d",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/3bd0b2d4a361d2a6914255d6e03a810fdd6f6e2d",
+    "commit": {
+      "message": "Spec chain moves on at a merge, not a 15-minute cron; how to wait on a run\n\nagent-implement-spec.yml also wakes when a ticket labelled `spec:<n>`\ncloses, which is what a merged PR's `Closes` does, so a chain waiting on a\nmerge moves on within a minute. The cron drops to once a day as a safety\nnet: GitHub ran the */15 schedule three times a day. A closed ticket names\nno spec, like the cron, so the survey takes the live one. CLAUDE.md names\n`gh run watch --exit-status` and `--log-failed` for waiting on runs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T08:23:50Z"
+      }
+    }
+  },
+  {
+    "sha": "11bd8e414079b4c9e1d229052af1773be5bb9391",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/11bd8e414079b4c9e1d229052af1773be5bb9391",
+    "commit": {
+      "message": "Team loose ends: Lead judges every Idea, Chief holds schema clashes, who Claude Code is\n\n- lead.md: the run is done when every open Idea is taken, declined,\n  escalated, or says what it waits on. \"Order of work\" read as putting Ideas\n  last, and #87-89 sat unjudged; it now orders only what step 5 writes.\n- chief.md: hold a Ticket when both it and one in flight change the schema\n  (#84 and #86 both wrote migration 0011).\n- issue-tracker.md: Factory and Owner-only issues carry no `repo:` label.\n- README: \"— Claude Code\" is the Owner's own session; its Tickets are built\n  as filed, and it never approves a One-way door.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T08:17:13Z"
+      }
+    }
+  },
+  {
+    "sha": "314502cebd8bb3da81c6c1d0c5404e5278462d4e",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/314502cebd8bb3da81c6c1d0c5404e5278462d4e",
+    "commit": {
+      "message": "Review keeps quoted words; Inspector counts the review's wanted rules; Designer adopts DESIGN.md\n\nThe review prompt keeps words the spec quotes for the screen exactly as\nquoted (#90's banner). Inspector's three-PR rule counts the verdicts' \"Rules\nthis review wanted and could not find\" lists, so repeated gaps become rules\nbetween retros. The Designer's stale \"first job\" (no DESIGN.md yet) becomes\nadopting it: the groundwork (#103), the restyles, and a neutral panel.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T07:45:39Z"
+      }
+    }
+  },
+  {
+    "sha": "d15fc8cf2be671287849efc49abad924d36d2447",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/d15fc8cf2be671287849efc49abad924d36d2447",
+    "commit": {
+      "message": "Stop a run at Claude's usage limit and say so; Chief runs two at a time\n\nstop-at-usage-limit.ts wraps every agent script. When Claude's limit\nmessage shows, it stops the agent at once rather than waiting out\nSandcastle's idle timeout, and sets the step's `usage-limit` output. The\nTicket's comment quotes the message, reset time and all, and the Ticket gets\n`agent:limit`, which every claim takes off again.\n\nChief starts a Ticket only while fewer than two are running, since every run\nshares one usage limit, and reads `agent:limit` instead of the run's log.\n\nCloses #81\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T06:58:57Z"
+      }
+    }
+  },
+  {
+    "sha": "dc24d2ea31e1ff34938544326e648ca64f7a57e1",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/dc24d2ea31e1ff34938544326e648ca64f7a57e1",
+    "commit": {
+      "message": "Review reads CI on the commit it reviewed; Inspector acts on red CI\n\nThe review checked with the Contract's `check` only and never looked at\nCI, which also builds and runs the journey. On the Marketplace's PR #7 it\nposted \"passed\" four minutes after CI failed the journey, and nobody acted\nfor seven hours.\n\nThe review now reads the Enrolled repo's pull_request runs on the commit\nit read, before pushing its fixes, and ends its verdict with a `## CI:`\nsection: passed, failed (with the failed steps), still running, cancelled,\nor not started. A red CI makes the verdict fail (verdict.ts). The enrolled\ntoken gains Actions: read for it; nothing gains Actions: write.\n\nInspector picks up any Factory PR whose CI failed on its head commit, with\nor without a verdict, and sends it back. Chief tells Inspector when one has\nwaited an hour.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T06:39:46Z"
+      }
+    }
+  },
+  {
+    "sha": "5ea25b2985a9c877fc8e72d6aaea7b471a901c90",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/5ea25b2985a9c877fc8e72d6aaea7b471a901c90",
+    "commit": {
+      "message": "Team charter: run without the Owner; route each question to its owner\n\nThe Team now runs autonomously: only a One-way door waits for the Owner,\nand it holds up its own Ticket, never the queue. Each question goes to\nthe role that owns the answer (wording and look to the Designer, product\nbehaviour to Lead, One-way doors to the Owner), and a recommendation in\nan Owner question is a plan the named roles act on. A chat answer counts\nonce quoted on GitHub; a Ticket answer approves the PR built from it.\nOne-way merges keep the full merge bar; DESIGN.md and DIRECTION.md PRs\nreach Inspector. Third rounds go to Lead, hard Two-way calls stay with\nthe Team, Chief retries after usage limits and parks repeat crashes, and\nChief runs the demo's hosting (#79).\n\nScenario-tested against the charters four times, from the retro of\n2026-11-28.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T06:28:33Z"
+      }
+    }
+  },
+  {
+    "sha": "692f15e1505bf8ba577c57fdf769c8396b6585c7",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/692f15e1505bf8ba577c57fdf769c8396b6585c7",
+    "commit": {
+      "message": "Review reads the Ticket's Decisions, not just its body (#91)\n\nThe review's spec was the Ticket body alone, so it undid Decisions it\ncouldn't see and asked again what they had settled. It now gets the same\ncomments implement reads, through the same steering filter: explore's\nfindings and the Decisions, never the implementer's words. Its prompt\nsays a Decision amends the Ticket, and a Decision it disagrees with is a\nfinding, not a fix. Lead's charter drops the workaround of copying\nDecisions into the body.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-29T05:51:07Z"
+      }
+    }
+  },
+  {
+    "sha": "809df8c2de6942ff877876ff91d4a0c286c4338a",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/809df8c2de6942ff877876ff91d4a0c286c4338a",
+    "commit": {
+      "message": "Team charter: Inspector, not Chief, merges One-way doors the Owner approved\n\nBarry chose this on 28 Nov 2026 at 18:59 SAST.",
+      "committer": {
+        "date": "2026-11-28T17:00:20Z"
+      }
+    }
+  },
+  {
+    "sha": "23b97e971b0525984d40d76f1dedb96450b90bc9",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/23b97e971b0525984d40d76f1dedb96450b90bc9",
+    "commit": {
+      "message": "Team charter: Chief merges One-way doors the Owner approved\n\nBarry asked on 28 Nov 2026 that Chief can merge once he has approved.",
+      "committer": {
+        "date": "2026-11-28T16:59:35Z"
+      }
+    }
+  },
+  {
+    "sha": "b3224d500209733da5788cae444a7df74c46597a",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/b3224d500209733da5788cae444a7df74c46597a",
+    "commit": {
+      "message": "The Marketplace Team gets a Designer, and learns from What's On\n\nFrom the direction grilling (#70):\n- A fifth role, the Designer (docs/team/designer.md): owns the\n  Marketplace's look in DESIGN.md, as a sibling of Midlands What's On's\n  approved design, and files design Tickets several times a day.\n- The Team is the Marketplace Team, and signs as such, ready for a\n  second Team one day.\n- Midlands What's On is the Marketplace's sister product: Scout and the\n  Designer study it first, and the Team only ever reads it.\n- Scout, Lead and the Designer run several times a day. Chief keeps one\n  or two design Tickets in flight. Inspector checks UI against DESIGN.md.\n- The Factory's implement, build and review prompts follow DESIGN.md on\n  UI changes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-28T16:25:33Z"
+      }
+    }
+  },
+  {
+    "sha": "aa4851da7cef250e9d576f966885f95d02349d3c",
+    "html_url": "https://github.com/trenddreamer/ship-it/commit/aa4851da7cef250e9d576f966885f95d02349d3c",
+    "commit": {
+      "message": "The Team's charters, and the bot maker's brief (#68)\n\ndocs/team/ holds the instructions the four Grok Bots read before every\nrun: the shared rules in README.md (the loop, labels, merge rule, two\nrounds, One-way doors, trust, measurements) and a charter per role.\nbot-maker.md is the brief the Owner's bot maker builds them from. The\nTeam's terms go in the glossary, and CLAUDE.md points at docs/team/.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "committer": {
+        "date": "2026-11-28T13:03:28Z"
+      }
+    }
+  }
+]

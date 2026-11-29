@@ -12,7 +12,7 @@
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
-import type { Comment, Job, RepoData, Run, TeamLogIssue } from "./data.ts";
+import type { Comment, Commit, Job, Pull, RepoData, Run, TeamLogIssue } from "./data.ts";
 import { periods } from "./periods.ts";
 
 const API = "https://api.github.com";
@@ -37,15 +37,24 @@ const get = async (url: string): Promise<Response> => {
 };
 
 // Every page of a list. `key` names the list when GitHub wraps it in an
-// object (`{ workflow_runs: [...] }`).
-const list = async <T>(path: string, key?: string): Promise<T[]> => {
+// object (`{ workflow_runs: [...] }`). For a list GitHub sorts newest first
+// with no `since` filter, `older` stops at the first item from before the
+// window, and leaves it and the rest out.
+const list = async <T>(
+  path: string,
+  key?: string,
+  older: (item: T) => boolean = () => false,
+): Promise<T[]> => {
   const items: T[] = [];
   let url: string | undefined = `${API}/${path}${path.includes("?") ? "&" : "?"}per_page=100`;
   while (url) {
     const response = await get(url);
     const page = (await response.json()) as T[] | Record<string, T[]>;
-    items.push(...(Array.isArray(page) ? page : (page[key ?? ""] ?? [])));
-    url = response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+    const all = Array.isArray(page) ? page : (page[key ?? ""] ?? []);
+    const stop = all.findIndex(older);
+    items.push(...(stop === -1 ? all : all.slice(0, stop)));
+    url =
+      stop === -1 ? response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1] : undefined;
   }
   return items;
 };
@@ -125,12 +134,43 @@ const fetchTeamLogs = async (repo: string, since: Date): Promise<TeamLogIssue[]>
   return logs;
 };
 
+// Pull requests updated since then, most recently updated first: any closed
+// or merged since then is among them.
+const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> =>
+  (
+    await list<Pull & { updated_at: string }>(
+      `repos/${repo}/pulls?state=all&sort=updated&direction=desc`,
+      undefined,
+      (pull) => Date.parse(pull.updated_at) < since.getTime(),
+    )
+  ).map((pull) => ({
+    ...pick(pull, ["number", "html_url", "created_at", "closed_at", "merged_at"]),
+    head: pick(pull.head, ["ref"]),
+  }));
+
+// Commits to the Team's charters, docs/team/, on the default branch since
+// then. A repo with no such folder has none.
+const fetchCharterCommits = async (repo: string, since: Date): Promise<Commit[]> =>
+  (
+    await list<Commit>(
+      `repos/${repo}/commits?path=docs/team&since=${encodeURIComponent(since.toISOString())}`,
+    )
+  ).map((commit) => ({
+    ...pick(commit, ["sha", "html_url"]),
+    commit: {
+      message: commit.commit.message,
+      committer: pick(commit.commit.committer, ["date"]),
+    },
+  }));
+
 // One fetcher for each field of RepoData.
 const FETCHERS: {
   [Key in keyof Omit<RepoData, "repo">]: (repo: string, since: Date) => Promise<RepoData[Key]>;
 } = {
   runs: fetchRuns,
   comments: fetchComments,
+  pulls: fetchPulls,
+  charterCommits: fetchCharterCommits,
   teamLogs: fetchTeamLogs,
 };
 

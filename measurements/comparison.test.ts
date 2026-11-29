@@ -85,7 +85,8 @@ describe("Monday's comparison", () => {
 
     for (const measurements of [sunday, beforeMonday, tuesday]) {
       expect(measurements.comparison).toBeUndefined();
-      expect(Object.keys(measurements.periods)).toEqual(["day", "week"]);
+      expect(measurements.periods.lastWeek).toBeUndefined();
+      expect(measurements.periods.weekBefore).toBeUndefined();
     }
   });
 });
