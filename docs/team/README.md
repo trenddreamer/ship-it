@@ -41,7 +41,7 @@ Also:
 - **Retry** a run by putting its label back on (`agent:explore`, `agent:implement` or `agent:review`). The routing job takes `agent:blocked` and `agent:limit` off when it claims the Ticket.
 - **`agent:blocked`** means a run failed, a verdict failed, or a push was rejected. The Ticket's newest comment from the Factory says which, and links the run.
 - **`agent:limit`** comes with `agent:blocked` when Claude's usage limit stopped the run. The comment quotes Claude's message, which says when the limit resets. Every Factory run shares that limit, so no run gets further until then.
-- **A spec** is for a feature too big for one PR. A spec issue with `repo:marketplace` and `agent:implement-spec` is split into tickets, which are then built in order. A schedule picks up the newest spec every 15 minutes.
+- **A spec** is for a feature too big for one PR. A spec issue with `repo:marketplace` and `agent:implement-spec` is split into tickets, which are then built in order. Each built ticket starts the next, and a merge moves a waiting chain on; a daily schedule is the safety net.
 - **The Factory can't change `.github/`.** A Ticket that needs to is the Owner's.
 - **Feedback** arrives as a Ticket with `feedback`, filed by the Feedback App, already labelled `agent:explore`.
 

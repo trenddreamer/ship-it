@@ -5,8 +5,7 @@ name: Agent — Implement A Spec
 #
 # Everything else runs once, on one Ticket, because a person put a label on
 # it. This takes a *spec*, turns it into a queue of tickets, and then works
-# the queue on its own until there is nothing left in it — and if nobody
-# ever labels anything, a clock starts it anyway.
+# the queue on its own until there is nothing left in it.
 #
 # There are two loops, and they are different loops. Keep them apart in your
 # head while you read:
@@ -20,8 +19,8 @@ name: Agent — Implement A Spec
 #     lowest open position whose dependencies are all merged — build it in the
 #     Enrolled repo, open a draft PR there, then start this workflow again.
 #     Finishing one ticket is what triggers the next. A ticket that depends on
-#     an unmerged PR waits: the chain stops, and the cron picks the queue up
-#     after the merge.
+#     an unmerged PR waits: the chain stops, and the merge starts it again,
+#     because the PR's `Closes` closes a ticket labelled `spec:<n>`.
 #
 # WHERE EACH PART RUNS (ADR-0002, ADR-0003)
 #
@@ -30,7 +29,7 @@ name: Agent — Implement A Spec
 #   runs there. This file is the Home repo's half: it surveys and claims, and
 #   runs no agent and no code from any Enrolled repo.
 #
-#   label / cron / chain
+#   label / merge / chain / daily cron
 #           │
 #           ▼
 #     ┌───────────┐  claim the spec or the ticket, then dispatch
@@ -57,7 +56,7 @@ name: Agent — Implement A Spec
 #
 # THE CLAIM, AND WHY IT IS HERE
 #
-#   The build runs in another repo while this cron keeps ticking, so nothing
+#   The build runs in another repo while other triggers keep firing, so nothing
 #   serialises a survey against a build any more. So the survey claims before
 #   it dispatches: `agent:in-progress` on the spec (decompose), or
 #   `agent:queued` off and `agent:in-progress` on the ticket (build). A
@@ -81,7 +80,8 @@ name: Agent — Implement A Spec
 #
 # ONE LIVE SPEC AT A TIME
 #
-#   The cron takes the newest open `agent:implement-spec` spec that isn't
+#   A run that names no spec (a merge, the cron) takes the newest open
+#   `agent:implement-spec` spec that isn't
 #   parked, across every Enrolled repo. A second spec waits until the first
 #   is drained and loses its label, or is named by dispatch.
 #
@@ -108,24 +108,18 @@ name: Agent — Implement A Spec
 # ═══════════════════════════════════════════════════════════════════════════
 
 on:
-  # 1. A person opens the queue by labelling the spec.
+  # 1. A person opens the queue by labelling the spec, and
+  # 2. a merge moves it on: the PR's `Closes` closes a ticket labelled
+  #    `spec:<n>`, and the next ticket may have been waiting on it.
   issues:
-    types: [labeled]
+    types: [labeled, closed]
 
-  # 2. The clock. Every fifteen minutes it looks at the queue and moves it on
-  #    one ticket, whether or not anyone asked. This is the trigger that makes
-  #    the factory a thing that runs rather than a thing you run: the queue
-  #    drains overnight and you read pull requests in the morning. It is also
-  #    what picks the queue up after a merge, when the chain has stopped.
-  #
-  #    Two honest caveats, because they will bite you on the day:
-  #      • GitHub schedules are best-effort. A `*/15` cron on a busy hour can
-  #        land several minutes late, and the top of the hour is the worst slot
-  #        there is. Do not count on a run starting exactly at :00.
-  #      • GitHub disables scheduled workflows in a repository with no commits
-  #        for sixty days, and emails the owner. A quiet repo stops on its own.
+  # 3. The clock, once a day, as a safety net for a missed event. GitHub
+  #    schedules are best-effort: a `*/15` cron here fired three times a day,
+  #    not 96, so no chain may wait on it. GitHub also disables schedules in
+  #    a repository with no commits for sixty days.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17 5 * * *"
 
   # 3. The button, and the chain. `workflow_dispatch` is how a human starts it
   #    without labelling anything — and it is how the last step of each loop,
@@ -144,7 +138,7 @@ permissions:
 
 # One survey at a time, repo-wide, and never cancelled: two at once would both
 # pick the same frontier ticket and claim it twice. `cancel-in-progress:
-# false` matters just as much — a cron tick must not kill a survey that is
+# false` matters just as much — a new trigger must not kill a survey that is
 # halfway through a claim.
 #
 # Only the runs that can do something join that group. Every label on every
@@ -155,20 +149,20 @@ permissions:
 # of the queue. Every other label gets a throwaway group of its own, and is
 # skipped for free.
 concurrency:
-  group: ${{ (github.event_name != 'issues' || github.event.label.name == 'agent:implement-spec') && 'agent-implement-spec' || format('ignore-{0}', github.run_id) }}
+  group: ${{ (github.event_name != 'issues' || (github.event.action == 'labeled' && github.event.label.name == 'agent:implement-spec') || (github.event.action == 'closed' && contains(format(' {0}', join(github.event.issue.labels.*.name, ' ')), ' spec:'))) && 'agent-implement-spec' || format('ignore-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
   # ── survey ────────────────────────────────────────────────────────────────
   # Routes the spec, reads the queue, decides what this run is, claims it and
   # hands it to the routing job. No agent, and a checkout of four paths, so it
-  # is cheap enough to run every fifteen minutes forever.
+  # is cheap enough to run on every trigger.
   survey:
-    # Label runs are filtered here; cron and dispatch runs carry no label and
-    # fall through.
+    # Issue runs are filtered here: the spec's label going on, or a spec's
+    # ticket closing. Cron and dispatch runs fall through.
     if: >-
       github.event_name != 'issues' ||
-      github.event.label.name == 'agent:implement-spec'
+      (github.event.action == 'labeled' && github.event.label.name == 'agent:implement-spec') || (github.event.action == 'closed' && contains(format(' {0}', join(github.event.issue.labels.*.name, ' ')), ' spec:'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -180,8 +174,9 @@ jobs:
 
     env:
       GH_REPO: ${{ github.repository }}
-      # Whichever of the three triggers fired, the spec number ends up here.
-      REQUESTED_SPEC: ${{ github.event.issue.number || inputs.spec_issue }}
+      # The labelled spec, or the one dispatch named. A closed ticket isn't a
+      # spec, so a merge names none, like the cron.
+      REQUESTED_SPEC: ${{ (github.event.action == 'labeled' && github.event.issue.number) || inputs.spec_issue }}
 
     steps:
       - name: Mint the Factory App's token
@@ -202,8 +197,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Which spec are we working? The trigger may have named one. A cron
-          # tick did not, so take the newest open spec that isn't parked.
+          # Which spec are we working? The trigger may have named one. A merge
+          # or a cron tick did not, so take the newest open spec that isn't parked.
           spec="${REQUESTED_SPEC:-}"
           if [ -z "$spec" ]; then
             spec=$(gh issue list --state open --label "agent:implement-spec" --limit 100 \

@@ -6,7 +6,7 @@ Follow [CODING_STANDARDS.md](./CODING_STANDARDS.md). Run `npm run check` before 
 
 ## Changing the Factory
 
-- The shared workflows (`.github/workflows/factory-*.yml`), their actions (`.github/actions/`) and the agent scripts (`.sandcastle/agent-workflows/`) run from this repo's `main` in every Enrolled repo. A change reaches them all when it merges. Only a live run tests a workflow, and a bad one is undone by reverting it here. After changing a workflow or a script in `scripts/`, run `npm run lint:workflows`.
+- The shared workflows (`.github/workflows/factory-*.yml`), their actions (`.github/actions/`) and the agent scripts (`.sandcastle/agent-workflows/`) run from this repo's `main` in every Enrolled repo. A change reaches them all when it merges. Only a live run tests a workflow, and a bad one is undone by reverting it here. After changing a workflow or a script in `scripts/`, run `npm run lint:workflows`. Wait on a run with `gh run watch <id> --exit-status` (a PR's checks: `gh pr checks --watch`), then read what failed with `gh run view <id> --log-failed`.
 - Each workflow's header says which tokens its jobs hold, and why. A job that runs an agent holds a write token only for what that job must write.
 - After changing a rule in `.sandcastle/agent-workflows/`, run `npm run test:mutation`. Target: 85–90%. See `docs/agents/mutation-testing.md`.
 
