@@ -27,6 +27,30 @@ describe("verdictOutcome", () => {
     expect(verdictOutcome(verdict(standards, spec))).toBe("changes-requested");
   });
 
+  it("requests changes when CI failed, even though both axes pass", () => {
+    expect(verdictOutcome(`${verdict("PASS", "PASS")}\n## CI: FAILED\nCI failed.\n`)).toBe(
+      "changes-requested",
+    );
+  });
+
+  it.each(["PASSED", "RUNNING", "NOT STARTED", "DID NOT FINISH"])(
+    "passes when CI says %s and both axes pass",
+    (ci) => {
+      expect(verdictOutcome(`${verdict("PASS", "PASS")}\n## CI: ${ci}\nCI.\n`)).toBe("pass");
+    },
+  );
+
+  it("reads CI's heading only at the start of a line, in any case and spacing", () => {
+    expect(verdictOutcome(`${verdict("PASS", "PASS")}\nSee \`## CI: FAILED\`.\n`)).toBe("pass");
+    expect(verdictOutcome(`${verdict("PASS", "PASS")}\n## CI:   failed\n`)).toBe(
+      "changes-requested",
+    );
+  });
+
+  it("finds no verdict when the run wrote none, whatever CI said", () => {
+    expect(verdictOutcome("No verdict.\n\n## CI: FAILED\nCI failed.\n")).toBe("none");
+  });
+
   it("finds no verdict when the run wrote none", () => {
     expect(
       verdictOutcome(
