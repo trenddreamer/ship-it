@@ -26,6 +26,11 @@ export type Family<Counts> = {
   count: (scope: Scope) => Counts;
   // Markdown lines, for one section: the day's counts and the week's.
   render: (day: Counts, week: Counts) => string[];
+  // Its counts as named numbers, in the order to show them: what Monday's
+  // comparison sets side by side for last week and the week before. Every
+  // family has some, so TypeScript refuses a family without them, and a new
+  // family is in the comparison with no change to comparison.ts.
+  numbers: (counts: Counts) => Record<string, number>;
   // The Flags it raises, from the total of every repo. The thresholds are in
   // thresholds.ts.
   flags?: (total: { day: Counts; week: Counts }, context: Context) => Flag[];

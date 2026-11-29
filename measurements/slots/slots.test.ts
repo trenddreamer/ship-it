@@ -308,3 +308,25 @@ describe("starts that belong to no slot", () => {
     expect(total.day.slots.byOwner.map(({ label }) => label)).not.toContain("agent:review");
   });
 });
+
+describe("Monday's comparison", () => {
+  it("sets last week's starts and limits against the week before's", () => {
+    // Monday 30 Nov, 05:30 SAST: last week holds every recorded start.
+    const { comparison } = measureAt(MONDAY_MORNING, { home: home() });
+
+    expect(
+      comparison?.measures
+        .filter(({ family }) => family === "Slots and usage limits")
+        .map(({ measure, weekBefore, lastWeek }) => [measure, weekBefore, lastWeek]),
+    ).toEqual([
+      ["Started by Chief in a slot", 0, 11],
+      ["Retries in a slot", 0, 3],
+      ["Started outside a slot", 0, 0],
+      ["Started over a slot's budget", 0, 3],
+      ["Started by the Owner, in no slot", 0, 5],
+      ["Five-hour limits", 0, 0],
+      ["Weekly limits", 0, 0],
+      ["Other limits", 0, 0],
+    ]);
+  });
+});

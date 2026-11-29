@@ -253,9 +253,28 @@ const flags = ({ day }: { day: Slots }): Flag[] => [
   }),
 ];
 
+const limitsOf = ({ limits: hit }: Slots, kinds: Limit["kind"][]): number =>
+  hit.filter(({ kind }) => kinds.includes(kind)).length;
+
+// For Monday's comparison.
+const numbers = (counts: Slots): Record<string, number> => {
+  const inSlots = counts.slots.flatMap(({ starts: started }) => started);
+  return {
+    "Started by Chief in a slot": inSlots.length,
+    "Retries in a slot": inSlots.filter(({ retry }) => retry).length,
+    "Started outside a slot": counts.outside.length,
+    "Started over a slot's budget": counts.overBudget.length,
+    "Started by the Owner, in no slot": counts.byOwner.length,
+    "Five-hour limits": limitsOf(counts, ["five-hour"]),
+    "Weekly limits": limitsOf(counts, ["weekly"]),
+    "Other limits": limitsOf(counts, ["other", "unknown"]),
+  };
+};
+
 export const slots: Family<Slots> = {
   title: "Slots and usage limits",
   count,
+  numbers,
   render: renderSlots,
   flags,
 };
