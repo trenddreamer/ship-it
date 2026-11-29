@@ -328,6 +328,7 @@ jobs:
           for n in $(jq -r '.[]' <<< "$TICKETS"); do
             gh issue edit "$n" --remove-label "$TRIGGER" || true
             gh issue edit "$n" --remove-label "agent:blocked" || true
+            gh issue edit "$n" --remove-label "agent:limit" || true
             gh issue edit "$n" --add-label "agent:in-progress"
           done
 

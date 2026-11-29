@@ -298,11 +298,16 @@ jobs:
         # The script and its prompt come from the Home repo's clone; the
         # working directory is the Enrolled checkout, which is what the agent
         # builds in. CHECK puts the Contract's checks in its prompt.
+        # stop-at-usage-limit.ts stops the agent once Claude's usage limit
+        # shows, and sets `usage-limit` to Claude's message.
+        id: agent
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CHECK: ${{ inputs.check }}
         run: |
           "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
+            "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/shared/stop-at-usage-limit.ts" \
+            "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
             "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/implement/implement.ts"
 
       - name: Check the agent committed
@@ -415,10 +420,16 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
+          USAGE_LIMIT: ${{ steps.agent.outputs.usage-limit }}
         run: |
           gh label create "agent:blocked" -R "$HOME_REPO" --color B60205 \
             --description "An agent run failed here. Its comment says how to retry" || true
           gh issue edit "$TICKET" -R "$HOME_REPO" --add-label "agent:blocked" || true
+          if [ -n "$USAGE_LIMIT" ]; then
+            gh label create "agent:limit" -R "$HOME_REPO" --color B60205 \
+              --description "Claude's usage limit stopped the run. Its comment says when it resets" || true
+            gh issue edit "$TICKET" -R "$HOME_REPO" --add-label "agent:limit" || true
+          fi
 
       - name: Report back on the ticket
         # On the Ticket in the Home repo, with full links: a bare `#n` there
@@ -428,11 +439,14 @@ jobs:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
           JOB_STATUS: ${{ job.status }}
           PR_URL: ${{ steps.pr.outputs.url }}
+          USAGE_LIMIT: ${{ steps.agent.outputs.usage-limit }}
         run: |
           where=""
           [ -n "$PR_URL" ] && where=" Pull request: ${PR_URL}, from \`${BRANCH}\` in \`${ENROLLED_REPO}\`."
           retry=""
-          if [ "$JOB_STATUS" = "failure" ]; then
+          if [ -n "$USAGE_LIMIT" ]; then
+            retry=" Claude's usage limit stopped it: \"${USAGE_LIMIT}\". Labelled \`agent:limit\`. Re-add \`agent:implement\` to this Ticket after the reset to retry."
+          elif [ "$JOB_STATUS" = "failure" ]; then
             if [ -n "$PR_URL" ]; then
               # The pull request exists. Only the hand-off failed, so a new
               # implement run would build a second pull request.

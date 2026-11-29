@@ -166,6 +166,7 @@ jobs:
     # header from the code it read.
     outputs:
       batch: ${{ steps.batch.outputs.numbers }}
+      usage-limit: ${{ steps.agent.outputs.usage-limit }}
 
     steps:
       - name: Mint the Factory App's token
@@ -269,6 +270,9 @@ jobs:
 
       - name: Explore
         if: steps.batch.outputs.numbers != '[]'
+        # stop-at-usage-limit.ts stops the agent once Claude's usage limit
+        # shows, and sets `usage-limit` to Claude's message.
+        id: agent
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           OUTPUT_DIR: ${{ runner.temp }}
@@ -278,6 +282,8 @@ jobs:
         # .sandcastle/agent-workflows/explore/plan-schema.ts.
         run: |
           "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
+            "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/shared/stop-at-usage-limit.ts" \
+            "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
             "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/explore/explore.ts"
 
       - name: Hand the plan to the apply job
@@ -478,14 +484,21 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
           GH_REPO: ${{ env.HOME_REPO }}
+          USAGE_LIMIT: ${{ needs.explore.outputs.usage-limit }}
         run: |
+          said="Explore run **failed** — [logs](${RUN_URL}). Re-add \`agent:explore\` to retry."
+          if [ -n "$USAGE_LIMIT" ]; then
+            gh label create "agent:limit" --color B60205 \
+              --description "Claude's usage limit stopped the run. Its comment says when it resets" || true
+            said="Explore run **stopped by Claude's usage limit**: \"${USAGE_LIMIT}\". Labelled \`agent:limit\` — [logs](${RUN_URL}). Re-add \`agent:explore\` after the reset to retry."
+          fi
           # Only the issues apply did not get to. One it did is already moved on.
           for n in $(jq -r '.[]' <<< "$BATCH"); do
             gh issue view "$n" --json labels --jq '.labels[].name' \
               | grep -qx "agent:in-progress" || continue
             gh issue edit "$n" --add-label "agent:blocked" || true
-            gh issue comment "$n" --body \
-              "Explore run **failed** — [logs](${RUN_URL}). Re-add \`agent:explore\` to retry. <!-- factory:status -->"
+            [ -z "$USAGE_LIMIT" ] || gh issue edit "$n" --add-label "agent:limit" || true
+            gh issue comment "$n" --body "${said} <!-- factory:status -->"
           done
 
       - name: Always remove in-progress
