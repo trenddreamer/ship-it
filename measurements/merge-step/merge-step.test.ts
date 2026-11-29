@@ -280,4 +280,26 @@ describe("The merge step", () => {
       ).toEqual([]);
     });
   });
+
+  it("sets last week's merge step against the week before on Monday", () => {
+    // Last week, 23 to 29 Nov: ten merges; four waits for Inspector, the
+    // longest #5's 430 minutes; seven passing verdicts, six of them from
+    // before #95. Nothing is recorded from the week before.
+    const measurements = measureAt(MONDAY_MORNING, { marketplace: MARKETPLACE_DATA });
+
+    expect(
+      measurements.comparison?.measures.filter(({ family }) => family === "Merge step"),
+    ).toEqual([
+      { family: "Merge step", measure: "PRs merged", weekBefore: 0, lastWeek: 10 },
+      { family: "Merge step", measure: "Waits for Inspector", weekBefore: 0, lastWeek: 4 },
+      {
+        family: "Merge step",
+        measure: "Longest wait for Inspector (min)",
+        weekBefore: 0,
+        lastWeek: 430,
+      },
+      { family: "Merge step", measure: "Passing verdicts on red CI", weekBefore: 0, lastWeek: 0 },
+      { family: "Merge step", measure: "Passing verdicts not judged", weekBefore: 0, lastWeek: 6 },
+    ]);
+  });
 });

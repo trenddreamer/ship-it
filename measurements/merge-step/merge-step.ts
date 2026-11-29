@@ -185,9 +185,18 @@ const flags = ({ day }: { day: MergeStep }, context: Context): Flag[] => [
   ...waitingForInspector(context),
 ];
 
+const numbers = ({ merged, waits, redCi, notJudged }: MergeStep): Record<string, number> => ({
+  "PRs merged": merged,
+  "Waits for Inspector": waits.length,
+  "Longest wait for Inspector (min)": Math.max(0, ...waits.map(({ minutes }) => minutes)),
+  "Passing verdicts on red CI": redCi.length,
+  "Passing verdicts not judged": notJudged,
+});
+
 export const mergeStep: Family<MergeStep> = {
   title: "Merge step",
   count,
+  numbers,
   render: renderMergeStep,
   flags,
 };

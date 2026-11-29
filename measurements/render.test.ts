@@ -62,10 +62,11 @@ describe("measurements.md", () => {
       }),
     );
 
-    expect(headings(monday).slice(-3)).toEqual([
-      "### Factory runs",
+    expect(headings(monday).slice(-4)).toEqual([
+      "### Merge step",
       "## Monday's comparison",
       "### Factory runs",
+      "### Merge step",
     ]);
     expect(monday).toContain(
       [
