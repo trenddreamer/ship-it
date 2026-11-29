@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit && tsc -p .sandcastle/agent-workflows --noEmit",
     "test": "vitest run",
     "lint": "oxlint --deny-warnings",
+    "lint:workflows": "scripts/lint-workflows.sh",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
