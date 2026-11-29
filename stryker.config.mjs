@@ -21,6 +21,8 @@ export default {
     "measurements/periods.ts",
     "measurements/schedule.ts",
     "measurements/factory-runs/factory-runs.ts",
+    "measurements/merge-step/merge-step.ts",
+    "measurements/team-comments.ts",
     ".sandcastle/agent-workflows/shared/status-comment.ts",
     ".sandcastle/agent-workflows/route/route.ts",
     ".sandcastle/agent-workflows/shared/evidence.ts",

@@ -33,12 +33,34 @@ export type Run = {
 // A comment on an issue or a pull request (`GET …/issues/comments`).
 export type Comment = IssueComment & { html_url: string };
 
+// A pull request (`GET …/pulls?state=all`). `merged_at` is null for one
+// closed unmerged or still open.
+export type PullRequest = {
+  number: number;
+  html_url: string;
+  state: string;
+  merged_at: string | null;
+  closed_at: string | null;
+};
+
+// A check-run on a commit a review's verdict read (`GET
+// …/commits/{sha}/check-runs`): CI's jobs, and other apps' checks.
+export type CheckRun = {
+  name: string;
+  head_sha: string;
+  status: string;
+  conclusion: string | null;
+  html_url: string;
+};
+
 // One repo's data: an Enrolled repo, or the Home repo. Each family of
 // measures adds the data it reads here, and to fetch-data.ts's fetchers.
 export type RepoData = {
   repo: string;
   runs: Run[];
   comments: Comment[];
+  pulls: PullRequest[];
+  checkRuns: CheckRun[];
 };
 
 // `home` is the Home repo, where the Tickets are. It is in `repos` too.

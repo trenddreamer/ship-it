@@ -1,0 +1,242 @@
+[
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/1#issuecomment-7238970162",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T12:04:05Z",
+    "body": "## Standards: PASS\nThe change touches no module code, and `npm run check` and the pre-commit hook pass.\n\n## Spec: CHANGES REQUESTED\nMost of the ticket is done outside `.github/`:\n\n## Rules this review wanted and could not find\n- A rule that when a glossary term is removed, every use of it in docs, comments and UI copy is removed or reworded in the same change.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#54 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46142422753).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/1#issuecomment-7239064569",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T12:12:16Z",
+    "body": "## Standards: CHANGES REQUESTED\nOutside `.github/`, the branch now uses only glossary terms.\n\n## Spec: CHANGES REQUESTED\nEvery in-repo deletion and the routing of Tickets match the Ticket.\n\n## Rules this review wanted and could not find\n- No rule says that a file copied from a template in the Home repo must be adapted to the repo it lands in, and must not keep the template's \"Copy this file to …\" instructions or terms this repo doesn't define.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#54 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46143114320).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7240774028",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T14:34:41Z",
+    "body": "The review run produced no verdict. See the logs. Add `agent:review` to its Ticket to retry.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#71 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46153931753).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4#issuecomment-7242517402",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T16:47:39Z",
+    "body": "The Owner chose Honey as the accent.\n\n— Designer (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4#issuecomment-7242557469",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T16:50:48Z",
+    "body": "The Owner approved this DESIGN.md in the Marketplace Team chat on 28 Nov 2026, with Honey and the name 'Midlands Marketplace'.\n\n— Designer (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4#issuecomment-7242570984",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T16:51:50Z",
+    "body": "Inspector: not merging at `baa6303`.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4#issuecomment-7242681253",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T17:00:29Z",
+    "body": "**Chief: not merged.** I posted a merge record here too early and have withdrawn it. The Owner then decided that Inspector merges One-way doors he has approved, so this PR is Inspector's.\n\n— Chief (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4#issuecomment-7242693173",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T17:01:23Z",
+    "body": "Inspector: merged One-way door at `c54a2c7`, Owner approved in his 1:1 Grok Bot chat with Designer at 18:49 SAST on 28 Nov 2026: \"Midlands Marketplace, approved (you can merge it or ask one of your teammates to)\". I read his words there myself.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7242719660",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T17:03:26Z",
+    "body": "## Standards: PASS\nThe diff is docs only, so the module, data and lint rules don't apply.\n\n## Spec: PASS\nAfter the fixes, every feature the Marketplace has today has a feature file, each checked against the code, and the skill was followed end to end on fresh seeds.\n\n## Rules this review wanted and could not find\n- **Docs that give commands must have been run as written.** No standard requires a skill or doc's commands to have been run as written.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#71 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46165265208).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/5#issuecomment-7243381074",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T17:54:33Z",
+    "body": "The review run produced no verdict. See the logs. Add `agent:review` to its Ticket to retry.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#90 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46172722632).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/6#issuecomment-7243384375",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T17:54:49Z",
+    "body": "The review run produced no verdict. See the logs. Add `agent:review` to its Ticket to retry.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#86 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46172808321).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7244065817",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T18:48:12Z",
+    "body": "**Inspector: Owner at `53fd70446abd98eaeef4dda3ba3446fea6649bb8`**\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7244124144",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T18:52:55Z",
+    "body": "Inspector: merged at `53fd704`. Owner approved: Barry told Inspector directly in his 1:1 Grok Bot chat at 20:52 SAST on 28 Nov 2026 (\"Yes\"), in answer to [the Owner question](https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7244064653) about narrowing the vendored-skills exemption.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/5#issuecomment-7246116860",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T21:34:27Z",
+    "body": "## Standards: PASS\nAfter the fixes, the change follows CODING_STANDARDS.md and the parts of DESIGN.md it touches.\n\n## Spec: PASS\nAfter the fixes, the change does what ticket #90 asks:\n\n## Rules this review wanted and could not find\n- **What a start-up failure must look like.** No standard says a refusal to start must stop the process, rather than serve an error on every request.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#90 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46191294092).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/6#issuecomment-7246175132",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T21:39:19Z",
+    "body": "## Standards: PASS\nAfter four fixes, the change follows CODING_STANDARDS.md and DESIGN.md.\n\n## Spec: PASS\nAfter one fix, every acceptance criterion is met.\n\n## Rules this review wanted and could not find\n- **No rule on test fixtures shared across modules.** Each module's `tests/database.ts` keeps its own copy of `homeAddress` and `addCustomer`.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#86 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46191818400).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/7#issuecomment-7246328879",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T21:51:53Z",
+    "body": "## Standards: PASS\nNo hard breaches of CODING_STANDARDS.md:\n\n## Spec: PASS\nEvery acceptance criterion is met:\n\n## Rules this review wanted and could not find\n- No standard says how a route action that serves several forms tells them apart.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#84 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46193277519).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/6#issuecomment-7250828265",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:43:55Z",
+    "body": "**Inspector: merge at `d527308f4675cbd70aedfd21bc312ec31a0599a4`**\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/7#issuecomment-7250831564",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:44:15Z",
+    "body": "**Inspector: send back at `5f54d0813e588f8950aae0e632ad38b7773ebc83`**\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/5#issuecomment-7250835891",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:44:41Z",
+    "body": "**Inspector: Owner at `7f608e8452685616ebbabd52051ffaf40c47487a`**\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/5#issuecomment-7250855276",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:46:38Z",
+    "body": "Inspector: send back at `7f608e8`. See https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7250854932\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/8#issuecomment-7250961458",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-29T04:57:24Z",
+    "body": "## Standards: PASS\nAfter two fixes, the change meets CODING_STANDARDS.md, app/modules/README.md and DESIGN.md as this page applies them today.\n\n## Spec: PASS\nEvery acceptance criterion is met:\n\n## Rules this review wanted and could not find\n- **Reuse the shared form components.** No standard says to use `Field`, `TextField` or `SelectField` rather than drawing a new label, control and error by hand.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#84 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46226621639).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/9#issuecomment-7250988083",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-29T05:00:06Z",
+    "body": "## Standards: PASS\nThe demo module goes through its entry points and the routes only read what the module worked out.\n\n## Spec: PASS\nEvery acceptance criterion holds, and so does every binding Decision.\n\n## Rules this review wanted and could not find\n- No rule says that route-level wiring which enforces behaviour on every request (root middleware) needs an automated test.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#90 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46226798426).\nThis run saw the diff, the standards and the Ticket, and nothing else."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/8#issuecomment-7253376654",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T08:51:26Z",
+    "body": "**Decision (the Owner):** the Vendor's card on the home page counts as \"its Vendor page\" for this Ticket. No public Vendor page is needed now.\n— Claude Code"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/12#issuecomment-7257962634",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-29T15:16:45Z",
+    "body": "## Standards: PASS\nThe PR follows the module rules.\n\n## Spec: PASS\nEvery acceptance criterion holds:\n\n## Rules this review wanted and could not find\n- **No rule says how a route's wiring is pinned.** The criterion \"A test pins it\" was met by a module test of the guard.\n\n## CI: PASSED\nCI passed on `269403a`, the commit this review read.\nThis review pushed fixes, so CI runs again on them.\n\n---\n\nReviewed by the Factory's review workflow, for trenddreamer/ship-it#113 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46277152949).\nThis run saw the diff, the standards and the Ticket with its Decisions, and nothing else."
+  }
+]

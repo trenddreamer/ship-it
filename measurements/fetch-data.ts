@@ -11,7 +11,8 @@
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
-import type { Comment, Job, RepoData, Run } from "./data.ts";
+import { verdictCi } from "../.sandcastle/agent-workflows/review/ci-result.ts";
+import type { CheckRun, Comment, Job, PullRequest, RepoData, Run } from "./data.ts";
 import { periods } from "./periods.ts";
 
 const API = "https://api.github.com";
@@ -103,12 +104,46 @@ const fetchComments = async (repo: string, since: Date): Promise<Comment[]> =>
     user: comment.user && pick(comment.user, ["login", "type"]),
   }));
 
+// Pull requests open now, or updated since then. GitHub's list has no
+// `since`, so every page is read and the rest dropped.
+const fetchPulls = async (repo: string, since: Date): Promise<PullRequest[]> =>
+  (
+    await list<PullRequest & { updated_at: string }>(
+      `repos/${repo}/pulls?state=all&sort=updated&direction=desc`,
+    )
+  )
+    .filter(
+      ({ state, updated_at }) => state === "open" || Date.parse(updated_at) >= since.getTime(),
+    )
+    .map((pull) => pick(pull, ["number", "html_url", "state", "merged_at", "closed_at"]));
+
+// The check-runs on each commit a review's verdict, posted since then,
+// says CI was read on (ci-result.ts reads the verdict's CI section).
+const fetchCheckRuns = async (repo: string, since: Date): Promise<CheckRun[]> => {
+  const shas = new Set(
+    (await fetchComments(repo, since)).flatMap(({ body }) => {
+      const ci = verdictCi(body);
+      return ci && "sha" in ci ? [ci.sha] : [];
+    }),
+  );
+  const checkRuns: CheckRun[] = [];
+  for (const sha of shas)
+    checkRuns.push(
+      ...(await list<CheckRun>(`repos/${repo}/commits/${sha}/check-runs`, "check_runs")).map(
+        (check) => pick(check, ["name", "head_sha", "status", "conclusion", "html_url"]),
+      ),
+    );
+  return checkRuns;
+};
+
 // One fetcher for each field of RepoData.
 const FETCHERS: {
   [Key in keyof Omit<RepoData, "repo">]: (repo: string, since: Date) => Promise<RepoData[Key]>;
 } = {
   runs: fetchRuns,
   comments: fetchComments,
+  pulls: fetchPulls,
+  checkRuns: fetchCheckRuns,
 };
 
 const fetchRepo = async (repo: string, since: Date): Promise<RepoData> => ({

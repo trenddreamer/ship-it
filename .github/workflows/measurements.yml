@@ -55,7 +55,9 @@ name: Measurements
 #     measure    Contents: write, for the `measurements` branch only: the
 #                job pushes to no other branch, and `main`'s ruleset refuses
 #                it. Actions: read and Issues: read, to read the Home repo's
-#                runs and comments. It reads the Enrolled repos with the same
+#                runs and comments. Pull requests: read and Checks: read, to
+#                read its pull requests and the check-runs on the commits
+#                its reviews read. It reads the Enrolled repos with the same
 #                token, which works only while they are public: when they go
 #                private (#56), the fetching switches to the Factory App's
 #                token (#56's checklist).
@@ -93,6 +95,8 @@ jobs:
       contents: write # the `measurements` branch only
       actions: read # the Home repo's runs and jobs
       issues: read # the Home repo's comments
+      pull-requests: read # the Home repo's pull requests, for the merge step
+      checks: read # the check-runs on the commits the Home repo's reviews read
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
