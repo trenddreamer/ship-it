@@ -6,7 +6,8 @@
 // measure.ts and the families it lists, with their tests.
 //
 // It fetches from the start of the earliest period `measure` reports, so a
-// period added to periods.ts is fetched with no change here. A family that
+// period added to periods.ts is fetched with no change here. On a Monday
+// that is the week before last, for Monday's comparison. A family that
 // reads more of GitHub adds its fetcher to FETCHERS.
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).

@@ -7,11 +7,13 @@ name: Measurements
 # THE MEASUREMENTS (job `measure`)
 #   Reads GitHub for the Home repo and every Enrolled repo in the Registry
 #   (repos.yml), works out the Measurements for the 24 hours to 05:00 SAST
-#   and the week so far (Monday to Sunday, SAST), and writes them to the
-#   `measurements` branch of the Home repo:
+#   and the week so far (Monday to Sunday, SAST), and on a Monday last week
+#   against the week before, and writes them to the `measurements` branch of
+#   the Home repo:
 #
 #     measurements.md     the report: the Flags first, then each repo's
-#                         section and the total of every repo.
+#                         section and the total of every repo, then on a
+#                         Monday the comparison.
 #     measurements.json   the same, as data.
 #
 #   Each run replaces the day before's two files with a new commit, so the

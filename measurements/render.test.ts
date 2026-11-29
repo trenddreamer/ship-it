@@ -50,6 +50,59 @@ describe("measurements.md", () => {
     expect(render(measureAt("2026-11-29T03:30:00Z", {}))).toContain("## Flags\n\nNone.\n");
   });
 
+  it("sets last week against the week before after the total, on a Monday", () => {
+    // Monday 30 Nov 2026, 05:30 SAST. Last week: two explore runs, one of
+    // 2.1 minutes and one that failed in 4 seconds, and a review of 3.8.
+    const monday = render(
+      measureAt("2026-11-30T03:30:00Z", {
+        home: repo(HOME, { runs: [run("ship-it-45993173416")] }),
+        marketplace: repo(MARKETPLACE, {
+          runs: [run("ship-it-marketplace-46140287188"), run("ship-it-marketplace-46277152949")],
+        }),
+      }),
+    );
+
+    expect(headings(monday).slice(-3)).toEqual([
+      "### Factory runs",
+      "## Monday's comparison",
+      "### Factory runs",
+    ]);
+    expect(monday).toContain(
+      [
+        "## Monday's comparison",
+        "",
+        "Last week, from Mon 23 Nov 00:00 to Mon 30 Nov 00:00, against the week before, from Mon 16 Nov 00:00, for every repo together.",
+        "",
+        "### Factory runs",
+        "",
+        "| | Week before | Last week | Change |",
+        "|---|---|---|---|",
+        "| Explore runs | 0 | 2 | +2 |",
+        "| Explore runs failed | 0 | 1 | +1 |",
+        "| Explore minutes | 0 | 2.2 | +2.2 |",
+      ].join("\n"),
+    );
+    expect(monday).toContain("| Implement runs | 0 | 0 | 0 |");
+    expect(monday).toContain("| Every workflow's minutes | 0 | 6 | +6 |");
+  });
+
+  it("shows a fall from the week before as a negative change", () => {
+    // Monday 7 Dec 2026, 05:30 SAST: the same runs are now the week before.
+    const nextMonday = render(
+      measureAt("2026-12-07T03:30:00Z", {
+        home: repo(HOME, { runs: [run("ship-it-45993173416")] }),
+        marketplace: repo(MARKETPLACE, { runs: [run("ship-it-marketplace-46277152949")] }),
+      }),
+    );
+
+    expect(nextMonday).toContain("| Review minutes | 3.8 | 0 | -3.8 |");
+    expect(nextMonday).toContain("| Every workflow's minutes | 5.9 | 0 | -5.9 |");
+  });
+
+  it("has no comparison on any other day", () => {
+    expect(render(measurements)).not.toContain("Monday's comparison");
+  });
+
   it("shows a repo's Factory runs by kind and its failures by cause", () => {
     expect(render(measurements)).toContain(
       [

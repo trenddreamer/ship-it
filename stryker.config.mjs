@@ -19,6 +19,7 @@ export default {
   mutate: [
     "measurements/measure.ts",
     "measurements/periods.ts",
+    "measurements/comparison.ts",
     "measurements/schedule.ts",
     "measurements/factory-runs/factory-runs.ts",
     "measurements/merge-step/merge-step.ts",
