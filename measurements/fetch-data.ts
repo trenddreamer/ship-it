@@ -13,7 +13,7 @@
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
 import { verdictCi } from "../.sandcastle/agent-workflows/review/ci-result.ts";
-import type { CheckRun, Comment, Job, PullRequest, RepoData, Run } from "./data.ts";
+import type { CheckRun, Comment, Job, PullRequest, RepoData, Run, TeamLogIssue } from "./data.ts";
 import { periods } from "./periods.ts";
 
 const API = "https://api.github.com";
@@ -94,16 +94,37 @@ const fetchRuns = async (repo: string, since: Date): Promise<Run[]> => {
   return withJobs;
 };
 
+// A comment cut down to data.ts's fields.
+const trimComment = (comment: Comment): Comment => ({
+  ...pick(comment, ["html_url", "author_association", "created_at", "body"]),
+  user: comment.user && pick(comment.user, ["login", "type"]),
+});
+
 // Comments on issues and pull requests, updated since then.
 const fetchComments = async (repo: string, since: Date): Promise<Comment[]> =>
   (
     await list<Comment>(
       `repos/${repo}/issues/comments?since=${encodeURIComponent(since.toISOString())}`,
     )
-  ).map((comment) => ({
-    ...pick(comment, ["html_url", "author_association", "created_at", "body"]),
-    user: comment.user && pick(comment.user, ["login", "type"]),
-  }));
+  ).map(trimComment);
+
+// The Home repo's Team logs (issues labelled `team-log`) active since then,
+// open or closed, each with all its comments: the bots' run notes.
+const fetchTeamLogs = async (repo: string, since: Date): Promise<TeamLogIssue[]> => {
+  if (repo !== home) return [];
+  const issues = await list<Omit<TeamLogIssue, "comments">>(
+    `repos/${repo}/issues?labels=team-log&state=all&since=${encodeURIComponent(since.toISOString())}`,
+  );
+  const logs: TeamLogIssue[] = [];
+  for (const issue of issues)
+    logs.push({
+      ...pick(issue, ["number", "title", "html_url", "created_at"]),
+      comments: (await list<Comment>(`repos/${repo}/issues/${issue.number}/comments`)).map(
+        trimComment,
+      ),
+    });
+  return logs;
+};
 
 // Pull requests open now, or updated since then. GitHub's list has no
 // `since`, so every page is read and the rest dropped.
@@ -145,6 +166,7 @@ const FETCHERS: {
   comments: fetchComments,
   pulls: fetchPulls,
   checkRuns: fetchCheckRuns,
+  teamLogs: fetchTeamLogs,
 };
 
 const fetchRepo = async (repo: string, since: Date): Promise<RepoData> => ({

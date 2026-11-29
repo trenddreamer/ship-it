@@ -23,12 +23,15 @@ describe("measurements.md", () => {
       `## ${HOME}`,
       "### Factory runs",
       "### Merge step",
+      "### The Team's runs",
       `## ${MARKETPLACE}`,
       "### Factory runs",
       "### Merge step",
+      "### The Team's runs",
       "## All repos",
       "### Factory runs",
       "### Merge step",
+      "### The Team's runs",
     ]);
   });
 
@@ -62,11 +65,14 @@ describe("measurements.md", () => {
       }),
     );
 
-    expect(headings(monday).slice(-4)).toEqual([
+    expect(headings(monday).slice(-7)).toEqual([
+      "### Factory runs",
       "### Merge step",
+      "### The Team's runs",
       "## Monday's comparison",
       "### Factory runs",
       "### Merge step",
+      "### The Team's runs",
     ]);
     expect(monday).toContain(
       [
