@@ -1,8 +1,9 @@
 // measurements.md: the Measurements for people (the Owner, Chief). The
 // Flags come first, then each repo's section and the total, with each
-// family's part in the order families.ts lists them, and on a Monday the
-// comparison of last week with the week before. The numbers are
-// measure's; nothing is counted here.
+// family's part in the order families.ts lists them, on a Monday the
+// comparison of last week with the week before, and then the candidates for
+// judgement. The numbers are measure's; nothing is counted here.
+import { renderCandidates } from "./candidates/render.ts";
 import type { Comparison } from "./comparison.ts";
 import { families } from "./families.ts";
 import type { Flag } from "./family.ts";
@@ -96,4 +97,9 @@ export const render = (measurements: Measurements): string =>
     ...measurements.repos.flatMap(({ repo, ...counts }) => section(repo, counts)),
     ...section("All repos", measurements.total),
     ...(measurements.comparison ? compared(measurements.comparison) : []),
+    "## Candidates",
+    "",
+    `For judgement, not counted: from ${when(measurements.periods.candidates.start)} to ${when(measurements.periods.candidates.end)}.`,
+    "",
+    ...renderCandidates(measurements.candidates),
   ].join("\n");

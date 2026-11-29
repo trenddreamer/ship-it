@@ -28,3 +28,20 @@ export const startOrRetry = (body: string): { retry: boolean; label: string } | 
   const [, kind, label] = body.match(START_OR_RETRY) ?? [];
   return label ? { retry: kind === "Retry", label } : undefined;
 };
+
+// What Inspector decided (docs/team/inspector.md, "Record it"; "Send
+// back"), from a comment's first line: `**Inspector: <decision> at
+// `<sha>`**` on a PR, or `**Inspector: send back** …` on its Ticket, which
+// names no commit. Inspector has also written it without the bold, with a
+// short sha, and with more after it (`Inspector: merged at `53fd704`. Owner
+// approved …`). The decision is free text: `merge`, `merged`, `send back`,
+// `Owner`, `not merging`, `merged One-way door`.
+export type InspectorDecision = { decision: string; sha?: string };
+
+const DECISION = /^(?:\*\*)?Inspector: (.+?)(?: at `([0-9a-f]{7,40})`)?(?:\*\*|[.,]|$)/;
+
+export const inspectorDecision = (body: string): InspectorDecision | undefined => {
+  const [, decision, sha] = DECISION.exec(body.trimStart().split("\n")[0] ?? "") ?? [];
+  if (!decision) return undefined;
+  return sha ? { decision, sha } : { decision };
+};

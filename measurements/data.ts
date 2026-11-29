@@ -44,6 +44,25 @@ export type IssueEvent = {
   issue: { number: number };
 };
 
+// A pull request (`GET …/pulls?state=all`), open or closed. `merged_at` is
+// null for one closed unmerged.
+export type Pull = {
+  number: number;
+  html_url: string;
+  head: { ref: string };
+  created_at: string;
+  closed_at: string | null;
+  merged_at: string | null;
+};
+
+// A commit on the default branch that touched the Team's charters
+// (`GET …/commits?path=docs/team`). `committer.date` is when it landed.
+export type Commit = {
+  sha: string;
+  html_url: string;
+  commit: { message: string; committer: { date: string } };
+};
+
 // A Team log (GLOSSARY.md): the week's issue labelled `team-log`, where each
 // bot notes every run. Only the Home repo has them. The workflow opens each
 // on its Monday at 00:00 SAST (`created_at`).
@@ -62,6 +81,8 @@ export type RepoData = {
   runs: Run[];
   comments: Comment[];
   events: IssueEvent[];
+  pulls: Pull[];
+  charterCommits: Commit[];
   teamLogs: TeamLogIssue[];
 };
 
