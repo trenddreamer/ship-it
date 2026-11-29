@@ -258,40 +258,31 @@ jobs:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
         run: |
           set -euo pipefail
-          # This step only fetches, with `gh`. The next one filters, without
+          # This step only fetches, with `gh`. The next one writes the page, without
           # the token. REST, not `gh issue view --json comments`: only REST
           # gives a bot's full `<slug>[bot]` login and says it is a bot.
           gh issue view "$TICKET" -R "$HOME_REPO" --json number,title,body > /tmp/ticket.json
           gh api --paginate "repos/$HOME_REPO/issues/$TICKET/comments" --jq '.[]' \
             | jq -s . > /tmp/all-comments.json
 
-      - name: Keep the comments that may steer the agent
-        # A comment reaches the agent only when the person who wrote it has
-        # write access to the Home repo, or it is the Factory's own bot -- the
-        # same filter factory-explore.yml uses. GitHub gives the bot's
-        # comments CONTRIBUTOR or NONE, so without the second rule explore's
-        # findings, what the implementer most needs to see, would be lost.
-        # Any other bot, the Feedback App's above all, never gets in. The
-        # factory's status lines ("Building", "run failed") carry a hidden
-        # `<!-- factory:status -->` and are dropped too. The rule and its
-        # tests: .sandcastle/agent-workflows/shared/steering-comments.ts, run
-        # from the Home repo's clone.
+      - name: Write the ticket the agent reads
+        # Its body, then the comments that may steer the agent: from someone
+        # with write access to the Home repo, or from the Factory's own bot,
+        # whose comments GitHub gives CONTRIBUTOR or NONE -- without that rule
+        # explore's findings, what the implementer most needs to see, would be
+        # lost. Any other bot, the Feedback App's above all, never gets in, and
+        # the Factory's status lines are dropped. Run without the token, from
+        # the Home repo's clone. The rules and their tests:
+        # .sandcastle/agent-workflows/shared/ticket-spec.ts.
         env:
           FACTORY_BOT: ${{ steps.factory.outputs.bot-login }}
         run: |
           set -euo pipefail
           factory="$RUNNER_TEMP/factory"
           "$factory/node_modules/.bin/tsx" \
-            "$factory/.sandcastle/agent-workflows/shared/keep-steering-comments.ts" "$FACTORY_BOT" \
-            < /tmp/all-comments.json > /tmp/comments.json
+            "$factory/.sandcastle/agent-workflows/shared/write-ticket-spec.ts" \
+            "$HOME_REPO" "$FACTORY_BOT" /tmp/ticket.json /tmp/all-comments.json > /tmp/ticket.md
           rm /tmp/all-comments.json
-          jq -r --slurpfile comments /tmp/comments.json '
-            "# " + .title + "\n\n" + .body
-            + (if ($comments[0] | length) > 0
-               then "\n\n## Comments\n"
-                 + ([$comments[0][] | "\n### " + .author + " (" + .createdAt + ")\n\n" + .body + "\n"] | join(""))
-               else "" end)
-          ' /tmp/ticket.json > /tmp/ticket.md
           cat /tmp/ticket.md
 
       - name: Build the ticket
