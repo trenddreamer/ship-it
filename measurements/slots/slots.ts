@@ -124,11 +124,11 @@ const starts = (context: Context): Started[] => {
 };
 
 // The Tickets each slot started past its budget, from every repo's starts:
-// one subscription pays for them all.
-const overBudget = (chief: Started[]): Set<Started> => {
+// one subscription pays for them all. Only Chief's starts have a slot.
+const overBudget = (all: Started[]): Set<Started> => {
   const over = new Set<Started>();
   const tickets = new Map<string, string[]>();
-  for (const start of chief) {
+  for (const start of all) {
     if (!start.slot) continue;
     const started = tickets.get(start.slot.start) ?? [];
     if (!started.includes(start.ticket)) started.push(start.ticket);
@@ -197,7 +197,7 @@ const limits = (context: Context, { repos, period }: Scope): Limit[] =>
 const count = (scope: Scope): Slots => {
   const { context, repos, period } = scope;
   const all = starts(context);
-  const over = overBudget(all.filter(({ chief }) => chief));
+  const over = overBudget(all);
   const inScope = all.filter(({ repo, at }) => repos.includes(repo) && within(period, at));
   const chief = inScope.filter((start) => start.chief);
   return {

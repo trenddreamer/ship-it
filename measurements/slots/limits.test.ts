@@ -150,4 +150,61 @@ describe("usage limits hit", () => {
     expect(total.week.slots.limits.map(({ at }) => at)).toEqual(["2026-11-30T15:40:00Z", TUESDAY]);
     expect(flags).toHaveLength(1);
   });
+
+  it("names a limit Claude calls neither five-hour nor weekly a usage limit", () => {
+    const status = quoting("You've hit your Opus limit · resets 4pm (UTC)", later(TUESDAY, 1));
+    const { total, flags } = limitsAt(WEDNESDAY_MORNING, [labelledAt(TUESDAY)], [status]);
+
+    expect(total.day.slots.limits[0]?.kind).toBe("other");
+    expect(flags[0]?.text).toMatch(/^Claude's usage limit stopped #84/);
+  });
+
+  it("reads only the Factory's comments that quote a limit", () => {
+    // The Factory's comment on the run before, with no limit in it.
+    const comments = [
+      quoting(FIVE_HOUR, later(TUESDAY, 600), { html_url: `${TICKET}#issuecomment-2` }),
+      { ...STATUS, created_at: TUESDAY, html_url: `${TICKET}#issuecomment-1` },
+    ];
+    const { total } = limitsAt(WEDNESDAY_MORNING, [labelledAt(TUESDAY)], comments);
+
+    expect(total.day.slots.limits[0]?.comment).toBe(`${TICKET}#issuecomment-2`);
+  });
+});
+
+// Sunday 29 Nov 2026 at the hour given, in UTC.
+const at = (hour: number): string => `2026-11-29T${hour}:00:00Z`;
+
+// The Factory's comment quoting the message, on Ticket #<hour>.
+const onTicket = (hour: number, message: string): Comment =>
+  quoting(message, at(hour), {
+    html_url: `https://github.com/${HOME}/issues/${hour}#issuecomment-${hour}`,
+  });
+
+describe("Monday's comparison of usage limits", () => {
+  it("counts each kind apart", () => {
+    // Made up: last week (23 to 29 Nov 2026), from Sunday 29 Nov, when
+    // agent:limit began: two five-hour limits, a weekly one, one Claude
+    // names otherwise, and one with no comment.
+    const events = [10, 11, 12, 13, 14].map((hour) => ({
+      ...labelledAt(at(hour)),
+      issue: { number: hour },
+    }));
+    const comments = [
+      onTicket(10, FIVE_HOUR),
+      onTicket(11, FIVE_HOUR),
+      onTicket(12, WEEKLY),
+      onTicket(13, "You've hit your Opus limit"),
+    ];
+    const { comparison } = limitsAt("2026-11-30T03:30:00Z", events, comments);
+
+    expect(
+      comparison?.measures
+        .filter(({ measure }) => measure.endsWith("limits"))
+        .map(({ measure, lastWeek }) => [measure, lastWeek]),
+    ).toEqual([
+      ["Five-hour limits", 2],
+      ["Weekly limits", 1],
+      ["Other limits", 2],
+    ]);
+  });
 });

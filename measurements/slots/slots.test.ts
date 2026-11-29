@@ -119,11 +119,56 @@ describe("a slot's budget", () => {
     });
   });
 
+  it("flags a slot one Ticket over its budget, naming each Ticket over once", () => {
+    // Made up: the same Saturday, with a budget of 1 in every slot.
+    const schedule = {
+      ...SCHEDULE,
+      slots: SCHEDULE.slots.map((slot) => ({ ...slot, budget: 1 })),
+    };
+    const { flags } = measureAt(SUNDAY_MORNING, { home: home() }, schedule);
+
+    expect(flags.map(({ text }) => text)).toEqual([
+      "The Sat 28 Nov 17:00 slot, with a budget of 1, started more: #86, #90.",
+      "The Sat 28 Nov 22:00 slot, with a budget of 1, started more: #86, #84.",
+    ]);
+  });
+
+  it("flags a slot with a single start over its budget", () => {
+    const { flags } = measureAt(SUNDAY_MORNING, { home: home() });
+
+    expect(flags).toContainEqual({
+      flag: "Over a slot's budget",
+      text: "The Sat 28 Nov 22:00 slot, with a budget of 2, started more: #84.",
+      links: ["https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7246049704"],
+    });
+  });
+
+  it("counts a Ticket started twice in a slot once against its budget", () => {
+    // Made up: #112 explored and then retried, then #113, all in the
+    // Tuesday 1 Dec 17:00 slot.
+    const first = startedAt(112, "2026-12-01T15:10:00Z");
+    const again = startedAt(112, "2026-12-01T16:10:00Z");
+    const other = startedAt(113, "2026-12-01T17:10:00Z");
+    const { total, flags } = measureAt("2026-12-02T03:30:00Z", {
+      home: home(
+        [...first.events, ...again.events, ...other.events],
+        [...first.comments, ...again.comments, ...other.comments],
+      ),
+    });
+
+    expect(total.day.slots.slots[0]?.tickets).toBe(2);
+    expect(total.day.slots.overBudget).toEqual([]);
+    expect(flags).toEqual([]);
+  });
+
   it("is a budget for every repo together", () => {
     // Made up: #90 is a Ticket in another repo, started in the same slots
     // as #84 and #86.
     const { repos, total } = measureAt(SUNDAY_MORNING, {
-      home: home(EVENTS.filter((event) => !is90(event))),
+      home: home(
+        EVENTS.filter((event) => !is90(event)),
+        CHIEF.filter(({ html_url }) => !html_url.startsWith(`${ticket(90)}#`)),
+      ),
       marketplace: repo(MARKETPLACE, {
         events: EVENTS.filter(is90),
         comments: CHIEF.filter(({ html_url }) => html_url.startsWith(`${ticket(90)}#`)).map(
@@ -172,6 +217,36 @@ describe("outside a slot", () => {
         flag: "Started outside a slot",
         text: "1 started outside a slot: #112 at Tue 1 Dec 15:00.",
         links: [comment(112)],
+      },
+    ]);
+  });
+
+  it("flags every start outside a slot in one Flag, and a spec's start too", () => {
+    // Made up: #112 started at 15:00 SAST on Tuesday 1 Dec, and #113, as a
+    // spec, at 15:30.
+    const first = startedAt(112, "2026-12-01T13:00:00Z");
+    const second = startedAt(113, "2026-12-01T13:30:00Z");
+    const { flags } = measureAt("2026-12-02T03:30:00Z", {
+      home: home(
+        [
+          ...first.events,
+          ...second.events.map((e) => ({ ...e, label: { name: "agent:implement-spec" } })),
+        ],
+        [
+          ...first.comments,
+          ...second.comments.map((note) => ({
+            ...note,
+            body: note.body.replace("agent:explore", "agent:implement-spec"),
+          })),
+        ],
+      ),
+    });
+
+    expect(flags).toEqual([
+      {
+        flag: "Started outside a slot",
+        text: "2 started outside a slot: #112 at Tue 1 Dec 15:00, #113 at Tue 1 Dec 15:30.",
+        links: [comment(112), comment(113)],
       },
     ]);
   });
@@ -266,6 +341,11 @@ describe("starts that belong to no slot", () => {
     [
       "for another label",
       (note: Comment) => ({ ...note, body: note.body.replace("explore", "implement") }),
+    ],
+    ["signed with more after it", (note: Comment) => ({ ...note, body: `${note.body} for Lead` })],
+    [
+      "quoting a signature",
+      (note: Comment) => ({ ...note, body: note.body.replace("— Chief", "Lead wrote — Chief") }),
     ],
     [
       "signed by another role",

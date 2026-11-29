@@ -36,12 +36,18 @@ export const slotOf = (schedule: Schedule, time: string): SlotTime | undefined =
   return { ...latest.slot, start: new Date(latest.at - SAST).toISOString() };
 };
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAY_AND_TIME = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Africa/Johannesburg",
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
 
 // A GitHub timestamp as SAST, as the report says it: "Tue 1 Dec 17:40". A
-// slot is named by its start: "Tue 1 Dec 17:00".
-export const sast = (time: string): string => {
-  const local = new Date(Date.parse(time) + SAST);
-  const weekday = WEEKDAYS[local.getUTCDay()]!;
-  return `${weekday[0]!.toUpperCase()}${weekday.slice(1)} ${local.getUTCDate()} ${MONTHS[local.getUTCMonth()]} ${local.toISOString().slice(11, 16)}`;
-};
+// slot is named by its start: "Tue 1 Dec 17:00". en-GB puts a comma after
+// the weekday and before the time.
+export const sast = (time: string): string =>
+  DAY_AND_TIME.format(new Date(time)).replaceAll(",", "");
