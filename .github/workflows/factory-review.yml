@@ -70,6 +70,14 @@ name: Factory — Review A Pull Request
 #   Ticket and the PR `agent:blocked`: a person reads it, and the merge is
 #   still a human's.
 #
+#   The verdict ends with what CI said about the commit the review read:
+#   passed, failed (and which steps), or still running. The review checks
+#   with the Contract's `check` only, and CI runs more (a build, the
+#   journey), so a red CI makes the verdict fail whatever the two axes say
+#   (.sandcastle/agent-workflows/review/ci-result.ts). It reads CI without
+#   waiting for it: a run still going is reported as running, and Inspector
+#   checks it before any merge.
+#
 # WHICH REPO IS WHICH
 #   `github.repository` (ENROLLED_REPO) is where the PR is, where the code is
 #   checked out and pushed, and where the run page lives. The Ticket is in
@@ -93,11 +101,12 @@ name: Factory — Review A Pull Request
 #                  agent scripts).
 #       enrolled   this Enrolled repo only. Contents and Pull requests:
 #                  read/write, to push the review's commits, post the verdict
-#                  and inline comments, and label the PR.
+#                  and inline comments, and label the PR. Actions: read, to
+#                  read CI's result on the reviewed commit.
 #     The Home repo is never an Enrolled repo, so nothing in this run can
 #     write the Home repo's code.
-#     Neither has Actions: a review run cannot start or dispatch any
-#     workflow, not even the routing job. Nor Workflows: a fix that touches
+#     Neither has Actions write: a review run cannot start, re-run or
+#     dispatch any workflow, not even the routing job. Nor Workflows: a fix that touches
 #     `.github/workflows/` is refused at the push.
 #     Only the steps that call GitHub get a token; the agent's step does
 #     not. Keeping it out of the agent's environment is tidiness, not a wall:
@@ -169,8 +178,9 @@ jobs:
     steps:
       - name: Mint the Factory App's tokens
         # First, and the only step that sees the private key. Two tokens,
-        # each for one repo (see WHAT IT NEEDS), and no Actions on either: a
-        # review never dispatches anything. It also sets HOME_REPO and says
+        # each for one repo (see WHAT IT NEEDS). The enrolled one may read
+        # Actions, to read CI; neither may write it: a review never
+        # dispatches anything. It also sets HOME_REPO and says
         # who the Factory's bot is.
         id: factory
         uses: trenddreamer/ship-it/.github/actions/factory-tokens@main
@@ -181,6 +191,7 @@ jobs:
           home-contents: read
           enrolled-contents: write
           enrolled-pull-requests: write
+          enrolled-actions: read
 
       - name: Mark the Ticket in progress
         # The routing job claimed the Ticket before it dispatched this run.
@@ -356,6 +367,33 @@ jobs:
           "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
             "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/review/review.ts"
 
+      - name: Read CI on the reviewed commit
+        # The Enrolled repo's pull_request runs on the commit the review read,
+        # with their jobs, as the verdict's `## CI:` section. Before the push:
+        # the review's fixes start a new CI run, which cancels this one. The
+        # file is removed first, so nothing the agent left behind can stand
+        # in for it. The rule and its tests:
+        # .sandcastle/agent-workflows/review/ci-result.ts.
+        id: ci
+        if: always() && steps.pr.outputs.sha != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.factory.outputs.enrolled-token }}
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          set -euo pipefail
+          rm -f /tmp/review-ci.md
+          gh api "repos/$ENROLLED_REPO/actions/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=100" \
+            --jq '.workflow_runs[] | {id, name, html_url, status, conclusion}' \
+            | jq -c . | while read -r run; do
+                gh api "repos/$ENROLLED_REPO/actions/runs/$(jq -r .id <<< "$run")/jobs" \
+                  --jq '[.jobs[] | {name, conclusion, steps: [.steps[] | {name, conclusion}]}]' \
+                  | jq --argjson run "$run" '$run + {jobs: .}'
+              done | jq -s . > "$RUNNER_TEMP/ci-runs.json"
+          node "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/review/ci-section.ts" "$HEAD_SHA" \
+            < "$RUNNER_TEMP/ci-runs.json" > /tmp/review-ci.md
+          cat /tmp/review-ci.md
+
       - name: Push the review's fixes
         id: push
         env:
@@ -375,6 +413,7 @@ jobs:
             exit 0
           fi
           git log --oneline "$HEAD_SHA..HEAD"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
           # The token exists for these commands. Hooks are off, so nothing
           # the PR or the agent wrote runs while it does.
           auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
@@ -447,6 +486,8 @@ jobs:
           FALLBACK: ${{ steps.push.outputs.fallback }}
           FALLBACK_BRANCH: ${{ steps.push.outputs.branch }}
           FALLBACK_URL: ${{ steps.fallback.outputs.url }}
+          CI_OUTCOME: ${{ steps.ci.outcome }}
+          PUSHED: ${{ steps.push.outputs.pushed }}
         run: |
           set -euo pipefail
           [ -s /tmp/review-verdict.md ] || \
@@ -459,6 +500,17 @@ jobs:
               echo "The fixes are on \`$FALLBACK_BRANCH\`${FALLBACK_URL:+, opened as ${FALLBACK_URL}}. Labelled \`agent:blocked\`: keep one of the two PRs."
             } >> /tmp/review-verdict.md
           fi
+          # What CI said, from the step above, never from a file the agent
+          # could have written: only when that step succeeded.
+          echo "" >> /tmp/review-verdict.md
+          if [ "$CI_OUTCOME" = "success" ] && [ -s /tmp/review-ci.md ]; then
+            cat /tmp/review-ci.md >> /tmp/review-verdict.md
+          else
+            printf '## CI: UNKNOWN\nThe review could not read CI on the commit it read. See the logs.\n' \
+              >> /tmp/review-verdict.md
+          fi
+          [ "$PUSHED" != "true" ] || echo "This review pushed fixes, so CI runs again on them." \
+            >> /tmp/review-verdict.md
           {
             echo ""
             echo "---"

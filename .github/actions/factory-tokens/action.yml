@@ -68,6 +68,10 @@ inputs:
     description: The enrolled token's Pull requests permission.
     required: false
     default: ""
+  enrolled-actions:
+    description: The enrolled token's Actions permission. `read` only, for a job that reads CI's result; never `write`.
+    required: false
+    default: ""
 
 outputs:
   home-repo:
@@ -136,6 +140,7 @@ runs:
         repositories: ${{ steps.repos.outputs.enrolled-name }}
         permission-contents: ${{ inputs.enrolled-contents }}
         permission-pull-requests: ${{ inputs.enrolled-pull-requests }}
+        permission-actions: ${{ inputs.enrolled-actions }}
 
     - name: Who the Factory is
       # The App's bot account, so its commits are linked to it on GitHub, and

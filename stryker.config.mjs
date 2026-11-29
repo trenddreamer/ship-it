@@ -20,6 +20,7 @@ export default {
     ".sandcastle/agent-workflows/implement-spec/survey.ts",
     ".sandcastle/agent-workflows/implement/pr-body.ts",
     ".sandcastle/agent-workflows/review/verdict.ts",
+    ".sandcastle/agent-workflows/review/ci-result.ts",
     ".sandcastle/agent-workflows/review/pull-request.ts",
     ".sandcastle/agent-workflows/review/fallback-body.ts",
     ".sandcastle/agent-workflows/review/left-findings.ts",
