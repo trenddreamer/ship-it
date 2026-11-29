@@ -23,12 +23,15 @@ describe("measurements.md", () => {
       `## ${HOME}`,
       "### Factory runs",
       "### Slots and usage limits",
+      "### The Team's runs",
       `## ${MARKETPLACE}`,
       "### Factory runs",
       "### Slots and usage limits",
+      "### The Team's runs",
       "## All repos",
       "### Factory runs",
       "### Slots and usage limits",
+      "### The Team's runs",
     ]);
   });
 

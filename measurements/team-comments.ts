@@ -1,22 +1,24 @@
-// The Team's own comment formats, as their charters write them
-// (docs/team/). No Factory code writes or reads them, so their readers live
-// here, with the Measurements, and are tested through `measure`.
+// Readers of the Marketplace Team's own comment formats (docs/team/README.md).
+// No Factory code writes these, so they live here rather than with the
+// Factory's parsers.
 
-export const ROLES = ["Scout", "Lead", "Designer", "Chief", "Inspector"] as const;
-export type Role = (typeof ROLES)[number];
+export type Role = "Scout" | "Lead" | "Designer" | "Chief" | "Inspector";
 
-// Who signed a comment: a role of the Marketplace Team (`— Chief
-// (Marketplace Team)`), the Owner's Claude Code session (`— Claude Code`),
-// or nobody, which is the Owner himself (README, the trust rule). The
-// signature is the comment's last line that isn't blank.
-const SIGNATURE = /^— (?:(\w+) \(Marketplace Team\)|(Claude Code))$/;
-
+// Who signed a comment: a Team bot's role, "Claude Code" for the Owner's
+// Claude Code session, or undefined for an unsigned comment (the Owner's).
+// The signature is the last non-empty line, `— <Role> (Marketplace Team)`
+// or `— Claude Code`, after an em dash.
 export const signature = (body: string): Role | "Claude Code" | undefined => {
   const last = body.trimEnd().split("\n").at(-1)?.trim() ?? "";
-  const [, role, claudeCode] = last.match(SIGNATURE) ?? [];
-  if (claudeCode) return "Claude Code";
-  return ROLES.find((known) => known === role);
+  if (last === "— Claude Code") return "Claude Code";
+  return last.match(/^— (Scout|Lead|Designer|Chief|Inspector) \(Marketplace Team\)$/)?.[1] as
+    Role | undefined;
 };
+
+// The run a bot's note on the Team log is for: its first line, `Run: <run>`,
+// named as in docs/team/schedule.yml.
+export const runNoted = (body: string): string | undefined =>
+  body.split("\n")[0]?.match(/^Run:\s*(.+?)\s*$/)?.[1];
 
 // Chief's note on the Ticket it starts or retries (chief.md): `Started:
 // <label>` or `Retry: <label> (<why>)`, the label with or without backticks.

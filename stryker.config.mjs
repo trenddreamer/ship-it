@@ -25,6 +25,7 @@ export default {
     "measurements/team-comments.ts",
     "measurements/factory-runs/factory-runs.ts",
     "measurements/slots/slots.ts",
+    "measurements/team-log/team-log.ts",
     ".sandcastle/agent-workflows/shared/status-comment.ts",
     ".sandcastle/agent-workflows/route/route.ts",
     ".sandcastle/agent-workflows/shared/evidence.ts",
