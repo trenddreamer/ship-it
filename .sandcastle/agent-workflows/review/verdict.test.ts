@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { verdictOutcome } from "./verdict.ts";
+import { verdictOutcome, wantedRules } from "./verdict.ts";
 
 const verdict = (standards: string, spec: string) =>
   [
@@ -84,5 +84,43 @@ describe("verdictOutcome", () => {
 
   it("reads an axis's verdict whatever case it is written in", () => {
     expect(verdictOutcome(verdict("PASS", "Changes requested"))).toBe("changes-requested");
+  });
+});
+
+// A passing verdict whose list of rules wanted holds these lines.
+const withRules = (...lines: string[]) =>
+  verdict("PASS", "PASS").replace("None.\n", [...lines, ""].join("\n"));
+
+describe("wantedRules", () => {
+  it("reads each item of the list of rules the review wanted", () => {
+    expect(
+      wantedRules(
+        withRules("- **No rule on fixtures.** Each module copies them.", "- A rule that X."),
+      ),
+    ).toEqual(["**No rule on fixtures.** Each module copies them.", "A rule that X."]);
+  });
+
+  it("finds none when the review says none, as an item or in prose", () => {
+    expect(wantedRules(verdict("PASS", "PASS"))).toEqual([]);
+    expect(wantedRules(withRules("- None."))).toEqual([]);
+    expect(wantedRules(withRules("- none"))).toEqual([]);
+  });
+
+  it("reads the list only up to the next heading or the workflow's footer", () => {
+    const rules = withRules("", "- Wanted.", "", "## CI: PASSED", "- Not a rule.");
+    const footer = withRules("- Wanted.", "", "---", "", "- Not a rule either.");
+
+    expect(wantedRules(rules)).toEqual(["Wanted."]);
+    expect(wantedRules(footer)).toEqual(["Wanted."]);
+  });
+
+  it("reads only that list, not the bullets under the axes", () => {
+    const fixed = withRules("- Wanted.").replace("Follows the standards.", "- `abc123`: fixed.");
+
+    expect(wantedRules(fixed)).toEqual(["Wanted."]);
+  });
+
+  it("finds none in a verdict with no such list", () => {
+    expect(wantedRules("## Standards: PASS\n- `abc123`: fixed.\n")).toEqual([]);
   });
 });

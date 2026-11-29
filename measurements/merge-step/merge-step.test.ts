@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { CheckRun, Comment, PullRequest } from "../data.ts";
+import type { CheckRun, Comment, Pull } from "../data.ts";
 import { MARKETPLACE, fixture, measureAt, repo } from "../test-data.ts";
 
 // The Marketplace's twelve pull requests, as they stood on 29 Nov 2026.
-const PULLS = fixture<PullRequest[]>("merge-step/fixtures/pulls.json");
+const PULLS = fixture<Pull[]>("merge-step/fixtures/pulls.json");
 // Every comment on them but Vercel's, to 29 Nov 2026: the Factory's verdicts
 // (their reasoning cut to its first sentence) and the Team's comments,
 // Inspector's decisions among them.
@@ -225,7 +225,7 @@ describe("The merge step", () => {
     // 17:16 SAST on Sunday 29 Nov, and Inspector's next run was due at
     // 21:45, before the 22:00 slot.
     const open = PULLS.map((pull) =>
-      pull.number === 12 ? { ...pull, state: "open", merged_at: null, closed_at: null } : pull,
+      pull.number === 12 ? { ...pull, merged_at: null, closed_at: null } : pull,
     );
     const waiting = (comments: Comment[]) =>
       repo(MARKETPLACE, { pulls: open, comments, checkRuns: CHECK_RUNS });

@@ -49,3 +49,25 @@ export const addLeftFindings = (
 
   return sections.join("").trimEnd() + "\n";
 };
+
+// A finding a verdict lists as left: where addLeftFindings put it.
+export type LeftFinding = Pick<ReviewComment, "axis" | "title" | "path" | "line">;
+
+const AXIS_HEADING = /^## (Standards|Spec)\b/;
+const LEFT_ENTRY = /^- \*\*(.+)\*\*, at `(.+):(\d+)`$/;
+
+// The findings a verdict lists as left, read back from each axis's **Left**
+// list as addLeftFindings writes it. A dropped finding's body is indented,
+// so none of its lines reads as an entry.
+export const leftFindings = (verdict: string): LeftFinding[] =>
+  verdict.split(/^(?=## )/m).flatMap((section) => {
+    const heading = AXIS_HEADING.exec(section)?.[1];
+    const lines = section.split("\n");
+    const left = lines.indexOf("**Left**");
+    if (!heading || left === -1) return [];
+    const axis = heading === "Standards" ? "standards" : "spec";
+    return lines.slice(left + 1).flatMap((line) => {
+      const [, title, path, number] = LEFT_ENTRY.exec(line) ?? [];
+      return title && path && number ? [{ axis, title, path, line: Number(number) }] : [];
+    });
+  });

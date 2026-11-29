@@ -20,17 +20,19 @@ export const signature = (body: string): Role | "Claude Code" | undefined => {
 export const runNoted = (body: string): string | undefined =>
   body.split("\n")[0]?.match(/^Run:\s*(.+?)\s*$/)?.[1];
 
-// Inspector's decision on a pull request (docs/team/inspector.md):
-// `**Inspector: <decision> at `<head commit>`**`. The bold is sometimes
-// left off, the commit is short or full, and the decision is free text
-// (`merge`, `merged`, `send back`, `Owner`, `not merging`, `merged One-way
-// door`). A send-back on a Ticket (`**Inspector: send back** (round 1 of
-// 2)`) names no commit of its own, and is not one.
-export type InspectorDecision = { decision: string; sha: string };
+// What Inspector decided (docs/team/inspector.md, "Record it"; "Send
+// back"), from a comment's first line: `**Inspector: <decision> at
+// `<sha>`**` on a PR, or `**Inspector: send back** …` on its Ticket, which
+// names no commit. Inspector has also written it without the bold, with a
+// short sha, and with more after it (`Inspector: merged at `53fd704`. Owner
+// approved …`). The decision is free text: `merge`, `merged`, `send back`,
+// `Owner`, `not merging`, `merged One-way door`.
+export type InspectorDecision = { decision: string; sha?: string };
 
-const INSPECTOR_DECISION = /^(?:\*\*)?Inspector: ([^*`\n]+?) at `([0-9a-f]{7,40})`/m;
+const DECISION = /^(?:\*\*)?Inspector: (.+?)(?: at `([0-9a-f]{7,40})`)?(?:\*\*|[.,]|$)/;
 
 export const inspectorDecision = (body: string): InspectorDecision | undefined => {
-  const match = INSPECTOR_DECISION.exec(body);
-  return match?.[1] && match[2] ? { decision: match[1], sha: match[2] } : undefined;
+  const [, decision, sha] = DECISION.exec(body.trimStart().split("\n")[0] ?? "") ?? [];
+  if (!decision) return undefined;
+  return sha ? { decision, sha } : { decision };
 };

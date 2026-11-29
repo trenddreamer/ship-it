@@ -7,7 +7,20 @@ describe("the periods", () => {
     expect(measureAt("2026-11-29T03:30:00Z", {}).periods).toEqual({
       day: { start: "2026-11-28T03:00:00.000Z", end: "2026-11-29T03:00:00.000Z" },
       week: { start: "2026-11-22T22:00:00.000Z", end: "2026-11-29T03:00:00.000Z" },
+      candidates: { start: "2026-11-22T22:00:00.000Z", end: "2026-11-29T03:00:00.000Z" },
     });
+  });
+
+  it("give the candidates the whole week before as well on a Monday", () => {
+    // Monday 30 Nov 2026, 05:30 SAST, before Chief's weekly report.
+    expect(measureAt("2026-11-30T03:30:00Z", {}).periods.candidates).toEqual({
+      start: "2026-11-22T22:00:00.000Z",
+      end: "2026-11-30T03:00:00.000Z",
+    });
+    // Tuesday 1 Dec 2026, 05:30 SAST: the week so far.
+    expect(measureAt("2026-12-01T03:30:00Z", {}).periods.candidates.start).toBe(
+      "2026-11-29T22:00:00.000Z",
+    );
   });
 
   it("end at the day before's 05:00 when worked out before 05:00", () => {

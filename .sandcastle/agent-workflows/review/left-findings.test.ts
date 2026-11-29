@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addLeftFindings } from "./left-findings";
+import { addLeftFindings, leftFindings } from "./left-findings";
 import type { ReviewComment } from "./review-schema";
 
 const finding = (overrides: Partial<ReviewComment>): ReviewComment => ({
@@ -70,5 +70,48 @@ describe("addLeftFindings", () => {
     expect(result).toBe(
       "No verdict.\n\n## Standards\n\n**Left**\n\n- **Server module imports a UI component**, at `app/modules/a/lib/b.server.ts:4`\n",
     );
+  });
+});
+
+// What leftFindings reads back of a finding: where it is, not its body.
+const where = ({ axis, title, path, line }: ReviewComment) => ({ axis, title, path, line });
+
+describe("leftFindings", () => {
+  it("reads back each finding addLeftFindings listed, under its axis", () => {
+    const standards = finding({ title: "Inline" });
+    const spec = finding({ axis: "spec", title: "Dropped", path: "app/x.ts", line: 12 });
+
+    expect(leftFindings(addLeftFindings(verdict, [standards], [spec]))).toEqual([
+      where(standards),
+      where(spec),
+    ]);
+  });
+
+  it("reads a dropped finding's entry and not the lines of its body", () => {
+    const dropped = finding({ body: "- **Not a finding**, at `a.ts:1`\n\nMore." });
+
+    expect(leftFindings(addLeftFindings(verdict, [], [dropped]))).toEqual([where(dropped)]);
+  });
+
+  it("reads findings under the bare axis heading added when the verdict had none", () => {
+    expect(leftFindings(addLeftFindings("No verdict.\n", [finding({})], []))).toEqual([
+      where(finding({})),
+    ]);
+  });
+
+  it("finds none in a verdict with no Left list", () => {
+    expect(leftFindings(verdict)).toEqual([]);
+  });
+
+  it("reads only the Left list, not the findings a review fixed", () => {
+    const fixed = verdict.replace("One line.", "One line.\n\n- **Fixed**, at `a.ts:3`");
+
+    expect(leftFindings(fixed)).toEqual([]);
+  });
+
+  it("reads a title with a comma and a path with a colon", () => {
+    const odd = finding({ title: "Copy, then paste", path: "app/a:b.ts", line: 40 });
+
+    expect(leftFindings(addLeftFindings(verdict, [odd], []))).toEqual([where(odd)]);
   });
 });

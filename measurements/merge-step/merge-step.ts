@@ -152,7 +152,7 @@ const waitingForInspector = (context: Context): Flag[] =>
   context.data.repos.flatMap(({ pulls, comments }) => {
     const onPulls = byPullRequest(comments);
     return pulls
-      .filter(({ state }) => state === "open")
+      .filter(({ closed_at }) => closed_at === null)
       .flatMap(({ html_url }) => {
         const prComments = onPulls.get(html_url) ?? [];
         const verdict = prComments.findLast(({ body }) => verdictOutcome(body) !== "none");

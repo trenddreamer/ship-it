@@ -33,14 +33,15 @@ export type Run = {
 // A comment on an issue or a pull request (`GET …/issues/comments`).
 export type Comment = IssueComment & { html_url: string };
 
-// A pull request (`GET …/pulls?state=all`). `merged_at` is null for one
-// closed unmerged or still open.
-export type PullRequest = {
+// A pull request (`GET …/pulls?state=all`), open or closed. `merged_at` is
+// null for one closed unmerged, and `closed_at` for one still open.
+export type Pull = {
   number: number;
   html_url: string;
-  state: string;
-  merged_at: string | null;
+  head: { ref: string };
+  created_at: string;
   closed_at: string | null;
+  merged_at: string | null;
 };
 
 // A check-run on a commit a review's verdict read (`GET
@@ -51,6 +52,14 @@ export type CheckRun = {
   status: string;
   conclusion: string | null;
   html_url: string;
+};
+
+// A commit on the default branch that touched the Team's charters
+// (`GET …/commits?path=docs/team`). `committer.date` is when it landed.
+export type Commit = {
+  sha: string;
+  html_url: string;
+  commit: { message: string; committer: { date: string } };
 };
 
 // A Team log (GLOSSARY.md): the week's issue labelled `team-log`, where each
@@ -70,8 +79,9 @@ export type RepoData = {
   repo: string;
   runs: Run[];
   comments: Comment[];
-  pulls: PullRequest[];
+  pulls: Pull[];
   checkRuns: CheckRun[];
+  charterCommits: Commit[];
   teamLogs: TeamLogIssue[];
 };
 

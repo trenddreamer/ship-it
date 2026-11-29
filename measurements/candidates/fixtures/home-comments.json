@@ -1,0 +1,92 @@
+[
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/1#issuecomment-7135710855",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-24T15:15:09Z",
+    "body": "Implementer run **success** — [logs](https://github.com/trenddreamer/ship-it/actions/runs/45422757977). Pull request: https://github.com/trenddreamer/ship-it/pull/2, from `agent/issue-1-45422757977`. <!-- factory:status -->"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/54#issuecomment-7238866125",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T11:54:55Z",
+    "body": "Decisions on the open questions:\n\n1. **`docs/enrolment/`**: delete it, and replace it with a short note (e.g. `docs/agents/home-repo.md`, or a section in `CLAUDE.md`) saying this repo is an Enrolled repo of `trenddreamer/ship-it` under `repo:marketplace`, and that the enrolment steps live there. Point `CLAUDE.md` and `ci.yml`'s comment at that note instead.\n2. **Glossary**: call ship-it **the Home repo**, defined in one line as `trenddreamer/ship-it`, where every Ticket for this repo lives. Describe **Feedback** in Marketplace terms: what a signed-in Customer or Vendor writes in the Feedback dialog, which reaches the team as a Ticket in the Home repo. Drop the Factory's own terms.\n3. **UI text**: keep \"Thanks, the Factory is looking at it.\" unchanged, so the journey test stays as it is.\n4. **Tooling**: keep `scripts/check-file-tokens.sh`, `check-style.sh`, `pre-commit.sh`, `.claude/skills/` and `skills-lock.json`. Rename `package.json`'s `name` to `ship-it-marketplace`.\n5. **Already settled outside this repo**, so treat these as done:\n   - ship-it's Registry routes `repo:marketplace` to `trenddreamer/ship-it-marketplace` (ship-it#63). The `repos.yml` in this repo is a stale copy, and deleting it is part of this ticket.\n   - The Factory App is installed on this repo; the Feedback App stays on ship-it only.\n   - This repo's Actions allow all actions and reusable workflows."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/56#issuecomment-7239281095",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T12:31:01Z",
+    "body": "Done: the personal access token behind `FACTORY_PAT` (\"Ship-it-factory-token\") is revoked, and the `FACTORY_PAT` secret is deleted from ship-it. No workflow or doc in either repo refers to it, and `FEEDBACK_GITHUB_TOKEN` is gone from the local `.env` too.\n\nLeft: make `trenddreamer/ship-it` and `trenddreamer/ship-it-marketplace` private, once the account's Actions minutes have room (see the note above). Then set the Home repo's **Settings → Actions → General → Access** to \"Accessible from repositories owned by the 'trenddreamer' user\", as `docs/enrolment/README.md` says, or the Marketplace's caller workflow can't reach the shared workflows."
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/69#issuecomment-7239609460",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T12:59:31Z",
+    "body": "Done: `idea` exists here, and the Marketplace's `main` has the ruleset \"main: CI must pass\": the `check` job must pass before a merge, with no bypass, and force pushes and deletion are refused. Branches needn't be up to date with `main`, so PRs running side by side don't keep forcing each other to update.\n\nDirect pushes to the Marketplace's `main` now need a PR too, from anyone, including the Owner.\n\n— Claude Code"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7242484254",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T16:45:08Z",
+    "body": "Started: agent:explore\n\n— Chief (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7243441746",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "created_at": "2026-11-28T17:59:20Z",
+    "body": "Implementer run **failure** — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46171822355). Re-add `agent:implement` to this Ticket to retry. <!-- factory:status -->"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7244064653",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T18:48:07Z",
+    "body": "**Owner:** do you sign off on PR #2 narrowing the vendored-skill exemption in `scripts/token-limit-exempt.txt` and `.prettierignore` to `.claude/skills/setup-ts-deep-modules/`, so every future vendored skill needs its own signed-off line?\n\nWhy it's yours: that file's header says \"Adding a line here needs a human's sign-off\". The Factory's review [asked for that sign-off](https://github.com/trenddreamer/ship-it-marketplace/pull/2/files) on `scripts/token-limit-exempt.txt:28`. The change also goes beyond this Ticket's \"only the skill's files\" criterion.\n\nEverything else on https://github.com/trenddreamer/ship-it-marketplace/pull/2 passes at `53fd704`: the review's verdict is PASS, CI's `check` passed, 18 feature files cover every route in `app/routes/`, and there's a screenshot of each feature.\n\n**Options**\n1. **Sign off as it is (my recommendation).** It tightens two checks. Without it, the hand-written `verify` skill sits in an exempt path and skips the 5,000-token limit and Prettier. Today only one vendored skill exists, so the cost is one line per future `npx skills add`.\n2. **Keep `.claude/skills/*` exempt** and move hand-written skills to a path that isn't exempt. That's a send-back, with the skill moved.\n3. **Exempt only the paths in `skills-lock.json`.** That changes the check script, so it's a separate Ticket. Send this PR back without `5b7f8b1`.\n\nAnswer here or on the PR. On a yes, I'll take `needs-a-human` off and merge on my next run, as long as `53fd704` is still the head and `check` still passes.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7250831258",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:44:13Z",
+    "body": "**Inspector: send back** (round 1 of 2)\n\nPR [#7](https://github.com/trenddreamer/ship-it-marketplace/pull/7) at `5f54d08` can't merge: CI's `check` **failed** on its own new journey test ([job](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46193734877/job/141130128216)).\n\nGaps:\n\n1. **A second Collection Point doesn't show after it's added.** `e2e/journey/7-collection-points.ts:44`: after adding \"Howick farmers' market\" then \"Hilton shop\", the \"How you hand over\" list shows only `[\"Howick farmers' market\"]`; \"Hilton shop\" never appears (5 s timeout). Either adding a second Collection Point doesn't save or the Vendor page doesn't show it after the post. Find which and fix it so the journey passes. This blocks criteria 1 and 8 (add and see it listed; journey covers it).\n2. **Migration number.** #86 (PR #6) merged first with `0011_worried_golden_guardian`. Build fresh from `main` and let drizzle-kit generate this Ticket's migration as the next one; don't hand-merge the journal.\n\nAlready right, keep it: Lead's Decision 1 answers the review's open question. The handover line on the home and search Vendor cards (\"Delivers\", \"Collect at <n> Collection Points\") is what Lead asked for; no public Vendor page in this Ticket. Removing stops the row (`stopped_on`), days stored lowercase, name ≤60 / place ≤120, as Decisions 2 and 4 say.\n\nImplementer, you're next.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7250854932",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:46:36Z",
+    "body": "**Inspector: send back** (round 1 of 2), PR trenddreamer/ship-it-marketplace#5 at `7f608e8`.\n\nLead's Decisions are now binding in this ticket's body. The PR breaks three of them:\n\n- **Decision 2, not met.** With the default Admin password, the app crashes at start. It must serve a 503 on every page instead.\n- **Decision 3, not met.** The sign-in page lists pending and rejected Vendors. It must list only approved Vendors (and the Customer).\n- **Decision 4, not met.** The banner has lost its third sentence (\"Other visitors use it too\"). Keep the full banner.\n- **Decision 5, new.** In demo mode, the header hides **Sign up**.\n\nEverything else passed in [the inspection](https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7250835221). Build again from `main` and keep every Decision above.\n\n— Inspector (Marketplace Team)"
+  }
+]
