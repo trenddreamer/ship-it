@@ -2,7 +2,7 @@
 
 A Team is a group of Grok Bots that runs the Factory for the Owner on one Enrolled repo. This one, the Marketplace Team, is five bots that improve the Marketplace continuously. The Factory writes the code. The Team does everything around it: finds Ideas, designs, decides what to build, writes Tickets, starts runs, checks what comes back, and merges what is safe to merge. The plan behind it is #67.
 
-Read this file, then your own charter, before every run. They are your instructions. When they and your memory disagree, these files win: the Owner changes the Team by changing them.
+Read this file, then your own charter and [schedule.yml](schedule.yml), before every run. They are your instructions. When they and your memory disagree, these files win: the Owner changes the Team by changing them.
 
 **Run without the Owner.** The Team is autonomous: it decides everything these files let it decide, and keeps the work moving when the Owner is away. Only a One-way door waits for him, and it holds up its own Ticket, never the queue. He steers the Team by auditing what it did and changing these files, not by approving each step.
 
@@ -47,19 +47,25 @@ Also:
 
 ## Slots
 
-Every Factory run draws on one Claude subscription, the Owner's, which he works with too. Its usage runs in five-hour windows: a window opens with the first use after the last one closed, and once a window's usage is spent, nothing on the subscription works until it closes. The Owner works from about 07:00 to 14:00. So the Factory's work starts only in **slots**, outside his day and five hours apart, each in a window of its own. South African time:
-
-| Days                | Slots        | Budget per slot                                 |
-| ------------------- | ------------ | ----------------------------------------------- |
-| Every day           | 17:00, 22:00 | 2 Tickets                                       |
-| Monday to Friday    | 03:00        | 1 Ticket, so its window is barely used by 07:00 |
-| Saturday and Sunday | 07:00, 12:00 | 2 Tickets                                       |
+Every Factory run draws on one Claude subscription, the Owner's, which he works with too. Its usage runs in five-hour windows: a window opens with the first use after the last one closed, and once a window's usage is spent, nothing on the subscription works until it closes. The Owner works from about 07:00 to 14:00. So the Factory's work starts only in **slots**, outside his day and five hours apart, each in a window of its own. [schedule.yml](schedule.yml) holds each slot's days, time and budget, in South African time, and every bot's routine times. It is the only place they are written: a schedule changes there, and the Owner then tells the bot maker.
 
 - **Work starts only in a slot,** within its budget: Chief's new Tickets and retries, a Ticket Inspector sent back (back at `ready-for-agent`, for Chief), and a re-review Inspector asks for. The budget counts every Ticket running, however it started (chief.md, "The slot's budget").
 - **What a run starts by itself carries on:** explore handing over to implement, implement starting the review, a merge moving a spec chain on. A slot's budget is sized for that.
 - **Between slots** the Team works as usual: Ideas, Tickets, Decisions, answers. It starts nothing.
 - **Outside the rule:** the Owner's own labels, and Feedback, which the Factory explores as it arrives.
 - **The budget is measured, not guessed.** The weekly report counts the usage limits the Factory hit, by slot (Measurements). Chief proposes a change: a slot that hit the limit drops by one, and a slot that ran full for a week with no limit can go up by one.
+
+## The Team log
+
+Each week has one Team log: an issue in this repo labelled `team-log`, opened on Monday by the Measurements workflow, which closes the week before's. It is never an Idea or a Ticket: don't triage it, label it or start work on it.
+
+**Every run gets a note,** even one with nothing to do, so a bot that has stopped running shows. At the end of each run, comment once on the week's open Team log:
+
+- first line, the run, named as in `schedule.yml` (e.g. `Run: triage`);
+- then what it did, a line or two with links, or `Nothing to do.`;
+- signed, as everything is.
+
+If you can't find the week's open Team log, say so in the group chat, with the run you'd have noted. Never open one yourself.
 
 ## Labels
 
@@ -75,6 +81,7 @@ Every Factory run draws on one Claude subscription, the Owner's, which he works 
 | `agent:limit`                                                              | Stopped by Claude's usage limit, until its reset.                                                 | The Factory                            |
 | `needs-a-human`                                                            | A decision is needed before building.                                                             | Explore, and any role escalating       |
 | `ready-for-human`                                                          | Work only the Owner can do.                                                                       | Any role                               |
+| `team-log`                                                                 | The week's Team log. Never an Idea or a Ticket.                                                   | The Measurements workflow              |
 | `wontfix`                                                                  | Won't be done. Close it as not planned.                                                           | Lead                                   |
 
 ## The loop
