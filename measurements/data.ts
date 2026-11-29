@@ -65,6 +65,17 @@ export type PullRequest = {
   files: string[];
 };
 
+// A Team log (GLOSSARY.md): the week's issue labelled `team-log`, where each
+// bot notes every run. Only the Home repo has them. The workflow opens each
+// on its Monday at 00:00 SAST (`created_at`).
+export type TeamLogIssue = {
+  number: number;
+  title: string;
+  html_url: string;
+  created_at: string;
+  comments: Comment[];
+};
+
 // One repo's data: an Enrolled repo, or the Home repo. Each family of
 // measures adds the data it reads here, and to fetch-data.ts's fetchers.
 export type RepoData = {
@@ -74,6 +85,7 @@ export type RepoData = {
   issues: Issue[];
   events: IssueEvent[];
   pulls: PullRequest[];
+  teamLogs: TeamLogIssue[];
 };
 
 // `home` is the Home repo, where the Tickets are. It is in `repos` too.

@@ -1,16 +1,24 @@
-// Readers of the Team's own comment formats (docs/team/README.md). No code
-// writes them, the bots do, by their charters; the Measurements read them.
-// They are tested through `measure`, by the families that use them.
+// Readers of the Marketplace Team's own comment formats (docs/team/README.md).
+// No Factory code writes these, so they live here rather than with the
+// Factory's parsers.
 
-// Who signed a comment: the role, from `— <Role> (<Team name>)`, or
-// "Claude Code", from the Owner's Claude Code session's `— Claude Code`.
-// Undefined for an unsigned comment: from `trenddreamer`, the Owner's own
-// (README, "Trust"). The signature is the comment's last non-empty line.
-export const signature = (body: string): string | undefined => {
-  const last = body.trim().split("\n").at(-1)!;
+export type Role = "Scout" | "Lead" | "Designer" | "Chief" | "Inspector";
+
+// Who signed a comment: a Team bot's role, "Claude Code" for the Owner's
+// Claude Code session, or undefined for an unsigned comment (the Owner's).
+// The signature is the last non-empty line, `— <Role> (Marketplace Team)`
+// or `— Claude Code`, after an em dash.
+export const signature = (body: string): Role | "Claude Code" | undefined => {
+  const last = body.trimEnd().split("\n").at(-1)?.trim() ?? "";
   if (last === "— Claude Code") return "Claude Code";
-  return /^— (\w+) \([^()]+\)$/.exec(last)?.[1];
+  return last.match(/^— (Scout|Lead|Designer|Chief|Inspector) \(Marketplace Team\)$/)?.[1] as
+    Role | undefined;
 };
+
+// The run a bot's note on the Team log is for: its first line, `Run: <run>`,
+// named as in docs/team/schedule.yml.
+export const runNoted = (body: string): string | undefined =>
+  body.split("\n")[0]?.match(/^Run:\s*(.+?)\s*$/)?.[1];
 
 const firstLine = (body: string): string => body.trimStart().split("\n")[0]!;
 

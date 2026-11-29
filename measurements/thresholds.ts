@@ -8,4 +8,7 @@ export const THRESHOLDS = {
   readyQueue: { under: 3, over: 10 },
   // An **Owner:** question unanswered for more than this many hours.
   ownerQuestionHours: 24,
+  // A bot with no note on the Team log this many minutes after a run it was
+  // due has missed it.
+  teamLogNoteWithinMinutes: 60,
 };

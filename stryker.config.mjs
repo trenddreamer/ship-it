@@ -26,6 +26,8 @@ export default {
     "measurements/owner-decisions/owner-decisions.ts",
     "measurements/team-comments.ts",
     ".sandcastle/agent-workflows/shared/factory-branch.ts",
+    "measurements/schedule-times.ts",
+    "measurements/team-log/team-log.ts",
     ".sandcastle/agent-workflows/shared/status-comment.ts",
     ".sandcastle/agent-workflows/route/route.ts",
     ".sandcastle/agent-workflows/shared/evidence.ts",
