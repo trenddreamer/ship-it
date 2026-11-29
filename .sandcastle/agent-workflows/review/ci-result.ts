@@ -50,24 +50,53 @@ const failures = (runs: CiRun[]): string[] =>
 const link = (runs: CiRun[]): string =>
   runs.map((run) => `[${run.name}](${run.html_url})`).join(", ");
 
+// Each state's heading in the verdict: `## CI: <heading>`. The review
+// workflow writes `## CI: UNKNOWN` itself when it couldn't read CI.
+const HEADINGS: Record<CiState, string> = {
+  failed: "FAILED",
+  running: "RUNNING",
+  passed: "PASSED",
+  unfinished: "DID NOT FINISH",
+  none: "NOT STARTED",
+};
+
 // The verdict's `## CI:` section. verdict.ts reads `## CI: FAILED` as
 // changes requested, so a review never passes a commit whose CI is red.
 export const ciSection = (sha: string, runs: CiRun[]): string => {
   const commit = `\`${sha.slice(0, 7)}\``;
-  switch (ciState(runs)) {
+  const state = ciState(runs);
+  const heading = `## CI: ${HEADINGS[state]}`;
+  switch (state) {
     case "failed":
       return [
-        "## CI: FAILED",
+        heading,
         `CI failed on ${commit}, the commit this review read, so it can't pass:`,
         ...failures(runs),
       ].join("\n");
     case "running":
-      return `## CI: RUNNING\nCI was still running on ${commit}, the commit this review read, when the review finished: ${link(runs)}. Its result decides the merge.`;
+      return `${heading}\nCI was still running on ${commit}, the commit this review read, when the review finished: ${link(runs)}. Its result decides the merge.`;
     case "passed":
-      return `## CI: PASSED\nCI passed on ${commit}, the commit this review read.`;
+      return `${heading}\nCI passed on ${commit}, the commit this review read.`;
     case "unfinished":
-      return `## CI: DID NOT FINISH\nCI on ${commit}, the commit this review read, was cancelled before it finished: ${link(runs)}.`;
+      return `${heading}\nCI on ${commit}, the commit this review read, was cancelled before it finished: ${link(runs)}.`;
     case "none":
-      return `## CI: NOT STARTED\nNo CI run had started on ${commit}, the commit this review read, when the review finished.`;
+      return `${heading}\nNo CI run had started on ${commit}, the commit this review read, when the review finished.`;
   }
+};
+
+// What a posted verdict's `## CI:` section says: the state, and the short
+// commit it names (the commit the review read). `unknown` is the workflow's
+// UNKNOWN section, which names none. A verdict from before the section
+// existed (#95) has none, and reads as undefined.
+export type VerdictCi = { state: CiState; sha: string } | { state: "unknown" };
+
+const SECTION = /^## CI: ([A-Z ]+?)\s*$/m;
+const COMMIT = /`([0-9a-f]{7,40})`/;
+
+export const verdictCi = (verdict: string): VerdictCi | undefined => {
+  const section = SECTION.exec(verdict);
+  if (!section) return undefined;
+  const state = (Object.keys(HEADINGS) as CiState[]).find((key) => HEADINGS[key] === section[1]);
+  const sha = COMMIT.exec(verdict.slice(section.index))?.[1];
+  return state && sha ? { state, sha } : { state: "unknown" };
 };
