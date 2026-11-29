@@ -56,6 +56,9 @@ jobs:
       - name: Formatting, lint, typecheck and tests
         run: npm run check
 
+      - name: Probe
+        run: echo ${{ steps.nope.outputs.x }} $UNQUOTED
+
       - name: Lint the workflows and shell scripts
         # Only a live run tests a workflow, so this is the one check before
         # it. actionlint reads the workflows: expressions, step outputs,
