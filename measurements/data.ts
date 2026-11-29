@@ -33,12 +33,47 @@ export type Run = {
 // A comment on an issue or a pull request (`GET …/issues/comments`).
 export type Comment = IssueComment & { html_url: string };
 
+// An issue (`GET …/issues`): every one open now, and every one updated in
+// the periods. Pull requests are left out.
+export type Issue = {
+  number: number;
+  html_url: string;
+  state: string;
+  labels: { name: string }[];
+};
+
+// A label, close or other event on an issue or a pull request
+// (`GET …/issues/events`). `label` is the label added or removed;
+// `state_reason` is how a `closed` event closed it (`not_planned`, …).
+export type IssueEvent = {
+  event: string;
+  created_at: string;
+  actor: { login: string; type: string } | null;
+  label: { name: string } | null;
+  state_reason: string | null;
+  issue: { number: number; html_url: string };
+};
+
+// A pull request (`GET …/pulls`) updated in the periods, with the paths it
+// changes (`GET …/pulls/{n}/files`) when no Factory branch names its Ticket.
+export type PullRequest = {
+  number: number;
+  html_url: string;
+  created_at: string;
+  merged_at: string | null;
+  head: { ref: string };
+  files: string[];
+};
+
 // One repo's data: an Enrolled repo, or the Home repo. Each family of
 // measures adds the data it reads here, and to fetch-data.ts's fetchers.
 export type RepoData = {
   repo: string;
   runs: Run[];
   comments: Comment[];
+  issues: Issue[];
+  events: IssueEvent[];
+  pulls: PullRequest[];
 };
 
 // `home` is the Home repo, where the Tickets are. It is in `repos` too.

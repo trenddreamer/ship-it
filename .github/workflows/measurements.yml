@@ -54,11 +54,12 @@ name: Measurements
 #   job holds only what it writes:
 #     measure    Contents: write, for the `measurements` branch only: the
 #                job pushes to no other branch, and `main`'s ruleset refuses
-#                it. Actions: read and Issues: read, to read the Home repo's
-#                runs and comments. It reads the Enrolled repos with the same
-#                token, which works only while they are public: when they go
-#                private (#56), the fetching switches to the Factory App's
-#                token (#56's checklist).
+#                it. Actions: read, Issues: read and Pull requests: read, to
+#                read the Home repo's runs, issues, comments, label events,
+#                and pull requests with their files. It reads the Enrolled
+#                repos with the same token, which works only while they are
+#                public: when they go private (#56), the fetching switches to
+#                the Factory App's token (#56's checklist).
 #     team-log   Issues: write, for the Team log only: to create the
 #                `team-log` label if it is missing, and to open, reopen,
 #                comment on and close the Team log issues. It checks out no
@@ -92,7 +93,8 @@ jobs:
     permissions:
       contents: write # the `measurements` branch only
       actions: read # the Home repo's runs and jobs
-      issues: read # the Home repo's comments
+      issues: read # the Home repo's issues, their comments and label events
+      pull-requests: read # the Home repo's pull requests and their files
     env:
       GH_TOKEN: ${{ github.token }}
     steps:

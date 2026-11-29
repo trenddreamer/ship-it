@@ -6,6 +6,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { Data, RepoData } from "./data.ts";
+import type { Flag } from "./family.ts";
 import { type Measurements, measure } from "./measure.ts";
 
 export const HOME = "trenddreamer/ship-it";
@@ -21,6 +22,9 @@ export const repo = (name: string, data: Partial<Omit<RepoData, "repo">> = {}): 
   repo: name,
   runs: [],
   comments: [],
+  issues: [],
+  events: [],
+  pulls: [],
   ...data,
 });
 
@@ -78,3 +82,8 @@ export const measureAt = (
   };
   return measure({ data, schedule, now: new Date(now) });
 };
+
+// The Flags of one kind, so a test of one Flag isn't upset by another, such
+// as the ready queue's, which an empty repo raises.
+export const flagged = (measurements: Measurements, flag: string): Flag[] =>
+  measurements.flags.filter((raised) => raised.flag === flag);

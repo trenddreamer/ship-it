@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Comment, Run } from "../data.ts";
-import { HOME, MARKETPLACE, fixture, measureAt, repo } from "../test-data.ts";
+import { HOME, MARKETPLACE, fixture, flagged, measureAt, repo } from "../test-data.ts";
 
 // A real run with its jobs, recorded from GitHub.
 const recorded = (name: string): Run => fixture<Run>(`factory-runs/fixtures/${name}.json`);
@@ -379,7 +379,7 @@ describe("the Flag for the same failure cause", () => {
       }),
     });
 
-    expect(measurements.flags).toEqual([
+    expect(flagged(measurements, "Same failure cause")).toEqual([
       {
         flag: "Same failure cause",
         text: "`explore / apply › Check the plan` failed 2 runs in the 24 hours.",
@@ -396,7 +396,7 @@ describe("the Flag for the same failure cause", () => {
       marketplace: repo(MARKETPLACE, { runs: [recorded("ship-it-marketplace-46171822355")] }),
     });
 
-    expect(measurements.flags).toEqual([]);
+    expect(flagged(measurements, "Same failure cause")).toEqual([]);
   });
 
   it("isn't raised by two failures in the week that aren't both in the 24 hours", () => {
@@ -410,6 +410,6 @@ describe("the Flag for the same failure cause", () => {
     });
 
     expect(marketplace(measurements)?.week.factoryRuns.failures[0]?.runs).toHaveLength(2);
-    expect(measurements.flags).toEqual([]);
+    expect(flagged(measurements, "Same failure cause")).toEqual([]);
   });
 });

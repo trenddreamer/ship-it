@@ -11,7 +11,8 @@
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
-import type { Comment, Job, RepoData, Run } from "./data.ts";
+import { factoryBranch } from "../.sandcastle/agent-workflows/shared/factory-branch.ts";
+import type { Comment, Issue, IssueEvent, Job, PullRequest, RepoData, Run } from "./data.ts";
 import { periods } from "./periods.ts";
 
 const API = "https://api.github.com";
@@ -45,6 +46,24 @@ const list = async <T>(path: string, key?: string): Promise<T[]> => {
     const page = (await response.json()) as T[] | Record<string, T[]>;
     items.push(...(Array.isArray(page) ? page : (page[key ?? ""] ?? [])));
     url = response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+  }
+  return items;
+};
+
+// The pages of a list GitHub gives newest first with no `since`, up to the
+// first item older than `since`, by the time `at` reads from it.
+const listSince = async <T>(path: string, since: Date, at: (item: T) => string): Promise<T[]> => {
+  const items: T[] = [];
+  let url: string | undefined = `${API}/${path}${path.includes("?") ? "&" : "?"}per_page=100`;
+  while (url) {
+    const response = await get(url);
+    const page = (await response.json()) as T[];
+    const recent = page.filter((item) => Date.parse(at(item)) >= since.getTime());
+    items.push(...recent);
+    url =
+      recent.length < page.length
+        ? undefined
+        : response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
   }
   return items;
 };
@@ -103,12 +122,63 @@ const fetchComments = async (repo: string, since: Date): Promise<Comment[]> =>
     user: comment.user && pick(comment.user, ["login", "type"]),
   }));
 
+// Every issue open now (the ready queue), and every one updated since then
+// (an Idea declined, a design Ticket its PR closed). Not pull requests.
+const fetchIssues = async (repo: string, since: Date): Promise<Issue[]> => {
+  const found = [
+    ...(await list<Issue & { pull_request?: unknown }>(`repos/${repo}/issues?state=open`)),
+    ...(await list<Issue & { pull_request?: unknown }>(
+      `repos/${repo}/issues?state=all&since=${encodeURIComponent(since.toISOString())}`,
+    )),
+  ].filter((issue) => !issue.pull_request);
+  return [...new Map(found.map((issue) => [issue.number, issue])).values()].map((issue) => ({
+    ...pick(issue, ["number", "html_url", "state"]),
+    labels: issue.labels.map(({ name }) => ({ name })),
+  }));
+};
+
+// Label, close and merge events on issues and pull requests since then.
+const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> =>
+  (
+    await listSince<IssueEvent>(`repos/${repo}/issues/events`, since, (event) => event.created_at)
+  ).map((event) => ({
+    ...pick(event, ["event", "created_at", "state_reason"]),
+    actor: event.actor && pick(event.actor, ["login", "type"]),
+    label: event.label && { name: event.label.name },
+    issue: pick(event.issue, ["number", "html_url"]),
+  }));
+
+// Pull requests updated since then. Only one no Factory branch names a
+// Ticket for gets its files read: a `DESIGN.md` PR is known by them.
+const fetchPulls = async (repo: string, since: Date): Promise<PullRequest[]> => {
+  const pulls = await listSince<PullRequest & { updated_at: string }>(
+    `repos/${repo}/pulls?state=all&sort=updated&direction=desc`,
+    since,
+    (pull) => pull.updated_at,
+  );
+  const withFiles: PullRequest[] = [];
+  for (const pull of pulls)
+    withFiles.push({
+      ...pick(pull, ["number", "html_url", "created_at", "merged_at"]),
+      head: { ref: pull.head.ref },
+      files: factoryBranch(pull.head.ref)
+        ? []
+        : (await list<{ filename: string }>(`repos/${repo}/pulls/${pull.number}/files`)).map(
+            ({ filename }) => filename,
+          ),
+    });
+  return withFiles;
+};
+
 // One fetcher for each field of RepoData.
 const FETCHERS: {
   [Key in keyof Omit<RepoData, "repo">]: (repo: string, since: Date) => Promise<RepoData[Key]>;
 } = {
   runs: fetchRuns,
   comments: fetchComments,
+  issues: fetchIssues,
+  events: fetchEvents,
+  pulls: fetchPulls,
 };
 
 const fetchRepo = async (repo: string, since: Date): Promise<RepoData> => ({

@@ -4,4 +4,8 @@
 export const THRESHOLDS = {
   // The same failure cause this many times or more in the 24 hours.
   sameFailureCause: 2,
+  // Fewer Tickets than `under` at `ready-for-agent`, or more than `over`.
+  readyQueue: { under: 3, over: 10 },
+  // An **Owner:** question unanswered for more than this many hours.
+  ownerQuestionHours: 24,
 };

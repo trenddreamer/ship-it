@@ -3,13 +3,19 @@
 // refuses one without the other.
 import type { Family } from "./family.ts";
 import { type FactoryRuns, factoryRuns } from "./factory-runs/factory-runs.ts";
+import { type OwnerDecisions, ownerDecisions } from "./owner-decisions/owner-decisions.ts";
+import { type TeamWork, teamWork } from "./team-work/team-work.ts";
 
 // What one section holds for one period: each family's counts, by its key.
 // This is what measurements.json carries under `day` and `week`.
 export type Counts = {
   factoryRuns: FactoryRuns;
+  teamWork: TeamWork;
+  ownerDecisions: OwnerDecisions;
 };
 
 export const FAMILIES: { [Key in keyof Counts]: Family<Counts[Key]> } = {
   factoryRuns,
+  teamWork,
+  ownerDecisions,
 };
