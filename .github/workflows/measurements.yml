@@ -1,10 +1,27 @@
 name: Measurements
 
 # The Measurements of how the Factory and the Teams are working (GLOSSARY.md,
-# "Measurements"; spec #118). For now it does one thing: it keeps the Team
-# log.
+# "Measurements"; spec #118). It does two things: each day it works out the
+# Measurements, and each week it keeps the Team log.
 #
-# THE TEAM LOG
+# THE MEASUREMENTS (job `measure`)
+#   Reads GitHub for the Home repo and every Enrolled repo in the Registry
+#   (repos.yml), works out the Measurements for the 24 hours to 05:00 SAST
+#   and the week so far (Monday to Sunday, SAST), and writes them to the
+#   `measurements` branch of the Home repo:
+#
+#     measurements.md     the report: the Flags first, then each repo's
+#                         section and the total of every repo.
+#     measurements.json   the same, as data.
+#
+#   Each run replaces the day before's two files with a new commit, so the
+#   branch's history keeps every day. The branch is never merged, and sits
+#   outside `main`'s ruleset, so the daily write needs no pull request and no
+#   CI. The rules, with their tests, are in measurements/ (measure.ts); the
+#   two CLIs here only fetch and write. docs/team/schedule.yml and repos.yml
+#   reach them as JSON, through `yq`, which comes with GitHub's Ubuntu images.
+#
+# THE TEAM LOG (job `team-log`)
 #   Each week has one Team log: an issue in the Home repo labelled
 #   `team-log`, titled `Team log: week of <Monday>`, where every bot of the
 #   Team notes each run it makes, even one with nothing to do, so a bot that
@@ -19,38 +36,128 @@ name: Measurements
 #   retried run and a run by hand are all safe.
 #
 # WHAT STARTS IT
-#   schedule  Monday 00:00 SAST (Sunday 22:00 UTC), as the week begins, so
-#             the night's first runs (Chief's at 22:00 on Sunday is the last
-#             of the old week) find the new log. GitHub can start a scheduled
-#             run late; the bots run no earlier than 02:45 on a Monday
-#             (docs/team/schedule.yml).
-#   by hand   `gh workflow run measurements.yml`, e.g. to open the first log.
+#   schedule  Daily at 05:00 SAST (03:00 UTC): `measure`. Its 24 hours end
+#             at 05:00, so it has finished before Lead's 06:00 run and
+#             Chief's 06:30 digest even when GitHub starts it late.
+#   schedule  Monday 00:00 SAST (Sunday 22:00 UTC): `team-log`, as the week
+#             begins, so the night's first runs (Chief's at 22:00 on Sunday
+#             is the last of the old week) find the new log. The bots run no
+#             earlier than 02:45 on a Monday (docs/team/schedule.yml).
+#   by hand   `gh workflow run measurements.yml` runs both jobs: today's
+#             Measurements, and the Team log, which a second run leaves as
+#             it is.
+#   GitHub's schedules are best-effort, and GitHub turns them off in a
+#   public repo after 60 days with no commits.
 #
 # TOKENS
-#   The workflow's own GITHUB_TOKEN, with Issues: write and nothing else,
-#   for the Team log only: to create the `team-log` label if it is missing,
-#   and to open, reopen, comment on and close the Team log issues. It runs
-#   no agent, checks out no code and reads nothing from any Enrolled repo.
+#   The workflow's own GITHUB_TOKEN, and no other. It runs no agent. Each
+#   job holds only what it writes:
+#     measure    Contents: write, for the `measurements` branch only: the
+#                job pushes to no other branch, and `main`'s ruleset refuses
+#                it. Actions: read and Issues: read, to read the Home repo's
+#                runs and comments. It reads the Enrolled repos with the same
+#                token, which works only while they are public: when they go
+#                private (#56), the fetching switches to the Factory App's
+#                token (#56's checklist).
+#     team-log   Issues: write, for the Team log only: to create the
+#                `team-log` label if it is missing, and to open, reopen,
+#                comment on and close the Team log issues. It checks out no
+#                code and reads nothing from any Enrolled repo.
+#   An issue or a push made with GITHUB_TOKEN starts no other workflow.
 #
 # WHAT IT NEEDS
-#   Nothing: the `team-log` label is created on the first run.
+#   Nothing: the `team-log` label and the `measurements` branch are created
+#   on the first run.
 
 on:
   schedule:
+    - cron: "0 3 * * *"
     - cron: "0 22 * * 0"
   workflow_dispatch:
 
-permissions:
-  issues: write
+# A ceiling on the GITHUB_TOKEN. Each job asks for what it needs below.
+permissions: {}
 
-# Two runs at once could both find no log and open two.
+# Two runs at once could both find no log and open two, or both push to the
+# `measurements` branch.
 concurrency:
   group: measurements
   cancel-in-progress: false
 
 jobs:
-  team-log:
+  measure:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 3 * * *'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # the `measurements` branch only
+      actions: read # the Home repo's runs and jobs
+      issues: read # the Home repo's comments
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # zod checks the schedule file. HUSKY=0: no git hooks on a runner.
+      - name: Install dependencies
+        run: npm ci
+        env:
+          HUSKY: "0"
+
+      # The Home repo is never in the Registry, so it is passed on its own.
+      - name: Fetch the repos' runs and comments
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/measurements"
+          yq -o=json repos.yml > "$RUNNER_TEMP/measurements/registry.json"
+          node measurements/fetch-data.ts "$RUNNER_TEMP/measurements/registry.json" \
+            "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/measurements/data.json"
+
+      - name: Work out the Measurements
+        run: |
+          set -euo pipefail
+          yq -o=json docs/team/schedule.yml > "$RUNNER_TEMP/measurements/schedule.json"
+          node measurements/write-measurements.ts "$RUNNER_TEMP/measurements/data.json" \
+            "$RUNNER_TEMP/measurements/schedule.json" "$RUNNER_TEMP/measurements/out"
+
+      # A clone of the branch alone, outside the checkout. The token goes in
+      # a header on each command, never into .git/config.
+      - name: Write them to the measurements branch
+        run: |
+          set -euo pipefail
+          branch="$RUNNER_TEMP/measurements/branch"
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git init -q "$branch"
+          cd "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git -c http.extraheader="$auth" ls-remote --exit-code --heads "$remote" measurements > /dev/null; then
+            git -c http.extraheader="$auth" fetch -q --depth 1 "$remote" measurements
+            git checkout -q -b measurements FETCH_HEAD
+          else
+            git checkout -q --orphan measurements
+          fi
+          cp "$RUNNER_TEMP/measurements/out/measurements.md" \
+            "$RUNNER_TEMP/measurements/out/measurements.json" .
+          git add measurements.md measurements.json
+          git commit -q --allow-empty -m "Measurements for $(TZ=Africa/Johannesburg date +'%-d %b %Y')"
+          git -c http.extraheader="$auth" push -q "$remote" HEAD:refs/heads/measurements
+          echo "::notice::Wrote the Measurements to the measurements branch."
+
+  team-log:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 22 * * 0'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # the Team log only
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,7 @@
+// Every Flag's threshold, in one place (spec #118, "The Flags and their
+// thresholds"), so an audit can tune one with a one-line change. The rule
+// that raises each Flag is in its family's folder.
+export const THRESHOLDS = {
+  // The same failure cause this many times or more in the 24 hours.
+  sameFailureCause: 2,
+};

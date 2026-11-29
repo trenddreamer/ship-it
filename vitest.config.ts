@@ -6,10 +6,10 @@ import { defineConfig } from "vitest/config";
 process.env.TZ = "UTC";
 
 // The Factory's scripts: the pure rules in .sandcastle/agent-workflows/, each
-// with its tests next to it.
+// with its tests next to it, and the Measurements' rules in measurements/.
 export default defineConfig({
   test: {
-    include: [".sandcastle/**/*.test.ts"],
+    include: [".sandcastle/**/*.test.ts", "measurements/**/*.test.ts"],
     environment: "node",
   },
 });

@@ -1,3 +1,5 @@
+import { STATUS_MARKER } from "./status-comment.ts";
+
 // A comment on an issue, as GitHub's REST API returns it
 // (`GET /repos/{owner}/{repo}/issues/{n}/comments`), cut down to the fields
 // read here. REST, not `gh issue view --json`: only REST gives a bot's full
@@ -17,9 +19,6 @@ export type SteeringComment = {
 };
 
 const WRITE_ACCESS = ["OWNER", "MEMBER", "COLLABORATOR"];
-
-// Every status line the Factory posts ("Building", "run failed") carries it.
-const STATUS_MARKER = "<!-- factory:status -->";
 
 const mayAdvise = (
   user: NonNullable<IssueComment["user"]>,

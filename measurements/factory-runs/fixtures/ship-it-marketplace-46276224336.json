@@ -1,0 +1,199 @@
+{
+  "id": 46276224336,
+  "name": "Factory",
+  "html_url": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46276224336",
+  "event": "workflow_dispatch",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-11-29T15:03:28Z",
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "name": "explore / explore",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-11-29T15:03:32Z",
+      "completed_at": "2026-11-29T15:06:44Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mint the Factory App's token",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out the Enrolled repo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Read the batch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up the agent scripts from the Home repo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the Enrolled repo (the Contract's install)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the agent's tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Keep the comments that may steer the agent",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Explore",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Hand the plan to the apply job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Hand the screenshots to the apply job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Install the agent's tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up the agent scripts from the Home repo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out the Enrolled repo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Mint the Factory App's token",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "started_at": "2026-11-29T15:03:30Z",
+      "completed_at": "2026-11-29T15:03:30Z",
+      "steps": []
+    },
+    {
+      "name": "implement-spec",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "started_at": "2026-11-29T15:03:30Z",
+      "completed_at": "2026-11-29T15:03:30Z",
+      "steps": []
+    },
+    {
+      "name": "implement",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "started_at": "2026-11-29T15:03:30Z",
+      "completed_at": "2026-11-29T15:03:30Z",
+      "steps": []
+    },
+    {
+      "name": "explore / apply",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-11-29T15:06:46Z",
+      "completed_at": "2026-11-29T15:07:14Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mint the Factory App's tokens",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Take the screenshots from the explore job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish the screenshots",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Take the plan from the explore job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check the plan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Apply the plan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mark blocked on failure",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Always remove in-progress",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Publish the screenshots",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Mint the Factory App's tokens",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

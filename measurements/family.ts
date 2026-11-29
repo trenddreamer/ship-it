@@ -1,0 +1,32 @@
+// A family of measures: one kind of thing the Measurements count, such as
+// the Factory's runs. Each lives in a folder of its own, with its tests and
+// its recorded data, and is listed in families.ts. `measure` counts every
+// family for each repo and for all repos together, over each period, and the
+// renderer shows each in turn.
+import type { Data } from "./data.ts";
+import type { Period, Periods } from "./periods.ts";
+import type { Schedule } from "./schedule.ts";
+
+// Everything a family may read, whichever repos it counts.
+export type Context = { data: Data; schedule: Schedule; now: Date; periods: Periods };
+
+// What one count covers: `repos` is one repo for its section, or every repo
+// for the total. `context.data` holds them all, as a count may need to look
+// across repos (a run in an Enrolled repo is reported on a Ticket in the Home
+// repo).
+export type Scope = { context: Context; repos: readonly string[]; period: Period };
+
+// A Measurement past its threshold (GLOSSARY.md, "Flag"). `links` lead to
+// what raised it.
+export type Flag = { flag: string; text: string; links: string[] };
+
+export type Family<Counts> = {
+  // The heading of the family's part of each section.
+  title: string;
+  count: (scope: Scope) => Counts;
+  // Markdown lines, for one section: the day's counts and the week's.
+  render: (day: Counts, week: Counts) => string[];
+  // The Flags it raises, from the total of every repo. The thresholds are in
+  // thresholds.ts.
+  flags?: (total: { day: Counts; week: Counts }, context: Context) => Flag[];
+};
