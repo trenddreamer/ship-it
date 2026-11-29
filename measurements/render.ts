@@ -1,9 +1,12 @@
 // measurements.md: the Measurements for people (the Owner, Chief). The
 // Flags come first, then each repo's section and the total, with each
-// family's part in the order families.ts lists them. The numbers are
+// family's part in the order families.ts lists them, and on a Monday the
+// comparison of last week with the week before. The numbers are
 // measure's; nothing is counted here.
+import type { Comparison } from "./comparison.ts";
+import { families } from "./families.ts";
 import type { Flag } from "./family.ts";
-import { type Measurements, type Section, families } from "./measure.ts";
+import type { Measurements, Section } from "./measure.ts";
 
 const SAST = "Africa/Johannesburg";
 
@@ -52,6 +55,34 @@ const section = (heading: string, { day, week }: Section): string[] => [
   ]),
 ];
 
+// The change from the week before to last week, to a tenth, as the minutes
+// are. A rise has its sign.
+const change = (weekBefore: number, lastWeek: number): string => {
+  const by = Math.round((lastWeek - weekBefore) * 10) / 10;
+  return by > 0 ? `+${by}` : `${by}`;
+};
+
+const compared = ({ lastWeek, weekBefore, measures }: Comparison): string[] => [
+  "## Monday's comparison",
+  "",
+  `Last week, from ${when(lastWeek.start)} to ${when(lastWeek.end)}, against the week before, ` +
+    `from ${when(weekBefore.start)}, for every repo together.`,
+  "",
+  ...[...new Set(measures.map(({ family }) => family))].flatMap((title) => [
+    `### ${title}`,
+    "",
+    "| | Week before | Last week | Change |",
+    "|---|---|---|---|",
+    ...measures
+      .filter(({ family }) => family === title)
+      .map(
+        ({ measure, weekBefore: before, lastWeek: last }) =>
+          `| ${measure} | ${before} | ${last} | ${change(before, last)} |`,
+      ),
+    "",
+  ]),
+];
+
 export const render = (measurements: Measurements): string =>
   [
     "# Measurements",
@@ -64,4 +95,5 @@ export const render = (measurements: Measurements): string =>
     "",
     ...measurements.repos.flatMap(({ repo, ...counts }) => section(repo, counts)),
     ...section("All repos", measurements.total),
+    ...(measurements.comparison ? compared(measurements.comparison) : []),
   ].join("\n");
