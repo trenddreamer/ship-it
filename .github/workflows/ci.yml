@@ -9,10 +9,11 @@ name: CI
 #   files: their size, formatting and lint. Everything that grows with the
 #   codebase runs here instead, on every pull request, whoever opened it.
 #
-# MAKE IT REQUIRED
-#   Settings → Branches → a rule for `main` → "Require status checks to
-#   pass" → add `check`. Until then a red run warns but doesn't block a
-#   merge.
+# REQUIRED
+#   The ruleset "main: CI must pass" refuses a merge into `main` until `check`
+#   passes. The repo's admin, the Owner, may bypass it and push to `main`
+#   directly (the Home repo's ADR-0005). CI doesn't run on that push, so run
+#   it on `main` by hand afterwards: `gh workflow run ci.yml --ref main`.
 #
 # LEAN CI (ADR-0003)
 #   Actions minutes are shared with every Enrolled repo's CI and with the
@@ -24,6 +25,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
