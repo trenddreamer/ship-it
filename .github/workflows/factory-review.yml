@@ -356,6 +356,9 @@ jobs:
       - name: Review the pull request
         # The script and its prompt come from the Home repo's clone; the
         # working directory is the Enrolled checkout.
+        # stop-at-usage-limit.ts stops the agent once Claude's usage limit
+        # shows, and sets `usage-limit` to Claude's message.
+        id: agent
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           OUTPUT_DIR: ${{ runner.temp }}
@@ -365,6 +368,8 @@ jobs:
           CHECK: ${{ inputs.check }}
         run: |
           "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
+            "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/shared/stop-at-usage-limit.ts" \
+            "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
             "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/review/review.ts"
 
       - name: Read CI on the reviewed commit
@@ -579,12 +584,18 @@ jobs:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
           ENROLLED_TOKEN: ${{ steps.factory.outputs.enrolled-token }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
+          USAGE_LIMIT: ${{ steps.agent.outputs.usage-limit }}
         run: |
           gh label create "agent:blocked" -R "$HOME_REPO" --color B60205 \
             --description "An agent run failed here. Its comment says how to retry" || true
           gh issue edit "$TICKET" -R "$HOME_REPO" --add-label "agent:blocked" || true
           [ -z "$PR_NUMBER" ] || GH_TOKEN="$ENROLLED_TOKEN" \
             gh pr edit "$PR_NUMBER" -R "$ENROLLED_REPO" --add-label "agent:blocked" || true
+          if [ -n "$USAGE_LIMIT" ]; then
+            gh label create "agent:limit" -R "$HOME_REPO" --color B60205 \
+              --description "Claude's usage limit stopped the run. Its comment says when it resets" || true
+            gh issue edit "$TICKET" -R "$HOME_REPO" --add-label "agent:limit" || true
+          fi
 
       - name: Report back on the Ticket
         # On the Ticket in the Home repo, with full links: a bare `#n` there
@@ -597,12 +608,14 @@ jobs:
           PR_URL: ${{ steps.pr.outputs.url }}
           VERDICT_URL: ${{ steps.verdict.outputs.url }}
           FALLBACK_URL: ${{ steps.fallback.outputs.url }}
+          USAGE_LIMIT: ${{ steps.agent.outputs.usage-limit }}
         run: |
           case "$OUTCOME" in
             pass) said="**passed**" ;;
             changes-requested) said="**changes requested**, labelled \`agent:blocked\` for a person to read" ;;
             *) said="**${JOB_STATUS}**, with no verdict" ;;
           esac
+          [ -n "$USAGE_LIMIT" ] && said="**stopped by Claude's usage limit**, with no verdict: \"${USAGE_LIMIT}\". Labelled \`agent:limit\`"
           if [ -z "$PR_URL" ]; then
             body="Review run **${JOB_STATUS}**: it found no open pull request in \`${ENROLLED_REPO}\` to review for this Ticket — [logs](${RUN_URL}). Add \`agent:review\` to this Ticket to retry once it has one."
           else
@@ -610,7 +623,11 @@ jobs:
             [ -n "$VERDICT_URL" ] && body+=" [The verdict](${VERDICT_URL})."
             body+=" [Logs](${RUN_URL})."
             [ -n "$FALLBACK_URL" ] && body+=" The fixes could not be pushed to its branch, so they are in ${FALLBACK_URL}: keep one of the two."
-            [ "$JOB_STATUS" = "failure" ] && body+=" Add \`agent:review\` to this Ticket to retry."
+            if [ -n "$USAGE_LIMIT" ]; then
+              body+=" Add \`agent:review\` to this Ticket after the reset to retry."
+            elif [ "$JOB_STATUS" = "failure" ]; then
+              body+=" Add \`agent:review\` to this Ticket to retry."
+            fi
           fi
           # Tagged, so the next run on this Ticket leaves it out of the Ticket.
           gh issue comment "$TICKET" -R "$HOME_REPO" --body "${body} <!-- factory:status -->"

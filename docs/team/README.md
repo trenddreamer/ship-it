@@ -38,8 +38,9 @@ You start the Factory with labels on a Ticket, and it reports back on the Ticket
 
 Also:
 
-- **Retry** a run by putting its label back on (`agent:explore`, `agent:implement` or `agent:review`). The routing job takes `agent:blocked` off when it claims the Ticket.
+- **Retry** a run by putting its label back on (`agent:explore`, `agent:implement` or `agent:review`). The routing job takes `agent:blocked` and `agent:limit` off when it claims the Ticket.
 - **`agent:blocked`** means a run failed, a verdict failed, or a push was rejected. The Ticket's newest comment from the Factory says which, and links the run.
+- **`agent:limit`** comes with `agent:blocked` when Claude's usage limit stopped the run. The comment quotes Claude's message, which says when the limit resets. Every Factory run shares that limit, so no run gets further until then.
 - **A spec** is for a feature too big for one PR. A spec issue with `repo:marketplace` and `agent:implement-spec` is split into tickets, which are then built in order. A schedule picks up the newest spec every 15 minutes.
 - **The Factory can't change `.github/`.** A Ticket that needs to is the Owner's.
 - **Feedback** arrives as a Ticket with `feedback`, filed by the Feedback App, already labelled `agent:explore`.
@@ -54,6 +55,7 @@ Also:
 | `agent:explore`, `agent:implement`, `agent:review`, `agent:implement-spec` | Start a Factory run.                              | Chief, and Inspector to send work back |
 | `agent:in-progress`, `agent:queued`, `agent:built`                         | The Factory's own state.                          | The Factory only                       |
 | `agent:blocked`                                                            | Stopped. See the newest comment.                  | The Factory                            |
+| `agent:limit`                                                              | Stopped by Claude's usage limit, until its reset. | The Factory                            |
 | `needs-a-human`                                                            | A decision is needed before building.             | Explore, and any role escalating       |
 | `ready-for-human`                                                          | Work only the Owner can do.                       | Any role                               |
 | `wontfix`                                                                  | Won't be done. Close it as not planned.           | Lead                                   |

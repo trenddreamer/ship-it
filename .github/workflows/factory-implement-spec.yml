@@ -134,6 +134,9 @@ jobs:
       group: agent-decompose-${{ inputs.spec }}
       cancel-in-progress: false
 
+    outputs:
+      usage-limit: ${{ steps.agent.outputs.usage-limit }}
+
     env:
       SPEC: ${{ inputs.spec }}
       RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -154,7 +157,9 @@ jobs:
         # that waited behind another on the same spec.
         env:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
-        run: gh issue edit "$SPEC" -R "$HOME_REPO" --add-label "agent:in-progress"
+        run: |
+          gh issue edit "$SPEC" -R "$HOME_REPO" --add-label "agent:in-progress"
+          gh issue edit "$SPEC" -R "$HOME_REPO" --remove-label "agent:limit" || true
 
       - name: Check out the Enrolled repo
         uses: actions/checkout@v4
@@ -190,11 +195,16 @@ jobs:
       - name: Decompose the spec into a queue
         # Reads only. The queue comes back as queue.json, shaped and validated
         # by .sandcastle/agent-workflows/implement-spec/decomposition-schema.ts.
+        # stop-at-usage-limit.ts stops the agent once Claude's usage limit
+        # shows, and sets `usage-limit` to Claude's message.
+        id: agent
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           OUTPUT_DIR: ${{ runner.temp }}
         run: |
           "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
+            "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/shared/stop-at-usage-limit.ts" \
+            "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
             "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/implement-spec/decompose.ts"
 
       - name: Hand the queue to the file job
@@ -349,12 +359,22 @@ jobs:
         if: failure() || cancelled() || needs.decompose.result != 'success'
         env:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
+          USAGE_LIMIT: ${{ needs.decompose.outputs.usage-limit }}
         run: |
           gh label create "agent:blocked" -R "$HOME_REPO" --color B60205 \
             --description "An agent run failed here. Its comment says how to retry" || true
           gh issue edit "$SPEC" -R "$HOME_REPO" --add-label "agent:blocked" || true
+          said="**${{ needs.decompose.result != 'success' && needs.decompose.result || job.status }}**"
+          retry=""
+          if [ -n "$USAGE_LIMIT" ]; then
+            gh label create "agent:limit" -R "$HOME_REPO" --color B60205 \
+              --description "Claude's usage limit stopped the run. Its comment says when it resets" || true
+            gh issue edit "$SPEC" -R "$HOME_REPO" --add-label "agent:limit" || true
+            said="**stopped by Claude's usage limit** (\"${USAGE_LIMIT}\")"
+            retry=" after the reset"
+          fi
           gh issue comment "$SPEC" -R "$HOME_REPO" --body \
-            "Decompose run **${{ needs.decompose.result != 'success' && needs.decompose.result || job.status }}** in \`${GITHUB_REPOSITORY}\` — [logs](${RUN_URL}). Parked. Take \`agent:blocked\` off to put the spec back in the queue. <!-- factory:status -->" || true
+            "Decompose run ${said} in \`${GITHUB_REPOSITORY}\` — [logs](${RUN_URL}). Parked${USAGE_LIMIT:+, and labelled \`agent:limit\`}. Take \`agent:blocked\` off${retry} to put the spec back in the queue. <!-- factory:status -->" || true
 
       - name: Always remove in-progress
         # After the park, so the survey never sees the spec free and unparked.
@@ -424,6 +444,7 @@ jobs:
           set -euo pipefail
           gh issue edit "$TICKET" -R "$HOME_REPO" \
             --remove-label "agent:queued" --add-label "agent:in-progress"
+          gh issue edit "$TICKET" -R "$HOME_REPO" --remove-label "agent:limit" || true
           gh issue comment "$TICKET" -R "$HOME_REPO" \
             --body "Building in \`${ENROLLED_REPO}\` — [logs](${RUN_URL}). <!-- factory:status -->"
 
@@ -506,11 +527,16 @@ jobs:
           cat /tmp/ticket.md
 
       - name: Build the ticket
+        # stop-at-usage-limit.ts stops the agent once Claude's usage limit
+        # shows, and sets `usage-limit` to Claude's message.
+        id: agent
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CHECK: ${{ inputs.check }}
         run: |
           "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
+            "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/shared/stop-at-usage-limit.ts" \
+            "$RUNNER_TEMP/factory/node_modules/.bin/tsx" \
             "$RUNNER_TEMP/factory/.sandcastle/agent-workflows/implement-spec/build.ts"
 
       - name: Check the agent committed
@@ -609,6 +635,7 @@ jobs:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
           JOB_STATUS: ${{ job.status }}
           PR_URL: ${{ steps.pr.outputs.url }}
+          USAGE_LIMIT: ${{ steps.agent.outputs.usage-limit }}
         run: |
           if [ -n "$PR_URL" ]; then
             # Left open, `agent:built`. The pull request's `Closes` closes it
@@ -629,8 +656,17 @@ jobs:
             gh label create "agent:blocked" -R "$HOME_REPO" --color B60205 \
               --description "An agent run failed here. Its comment says how to retry" || true
             gh issue edit "$TICKET" -R "$HOME_REPO" --add-label "agent:blocked"
+            said="**${JOB_STATUS}**"
+            retry=""
+            if [ -n "$USAGE_LIMIT" ]; then
+              gh label create "agent:limit" -R "$HOME_REPO" --color B60205 \
+                --description "Claude's usage limit stopped the run. Its comment says when it resets" || true
+              gh issue edit "$TICKET" -R "$HOME_REPO" --add-label "agent:limit" || true
+              said="**stopped by Claude's usage limit**: \"${USAGE_LIMIT}\""
+              retry=" after the reset"
+            fi
             gh issue comment "$TICKET" -R "$HOME_REPO" --body \
-              "The chain could not build this one (**${JOB_STATUS}**) in \`${ENROLLED_REPO}\` — [logs](${RUN_URL}). Left open and parked. The queue will skip past it. Take \`agent:blocked\` off to put it back in the queue. <!-- factory:status -->"
+              "The chain could not build this one (${said}) in \`${ENROLLED_REPO}\` — [logs](${RUN_URL}). Left open and parked${USAGE_LIMIT:+, and labelled \`agent:limit\`}. The queue will skip past it. Take \`agent:blocked\` off${retry} to put it back in the queue. <!-- factory:status -->"
           fi
 
       - name: Always remove in-progress

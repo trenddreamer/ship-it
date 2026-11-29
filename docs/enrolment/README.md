@@ -20,7 +20,7 @@ The Home repo needs these whatever repos are enrolled. They are already done for
 
 - **The Factory App** exists and is installed on the Home repo, and the Home repo holds its secrets `FACTORY_APP_ID` and `FACTORY_APP_PRIVATE_KEY`. The routing job and the spec queue use them. `scripts/set-factory-secrets.sh trenddreamer/ship-it` sets them.
 - **Access to the shared workflows.** While the Home repo is private, other repos can only call its workflows, and the actions they use, if it allows them to. In the Home repo: **Settings → Actions → General → Access**, choose **"Accessible from repositories owned by the 'trenddreamer' user"**, and save. Without it, every caller workflow fails at once, before any job starts. This only works for private repos, so every Enrolled repo must be private too.
-- **The `agent:*` labels** exist in the Home repo: `agent:explore`, `agent:implement`, `agent:review` and `agent:implement-spec`. The Factory creates the rest (`agent:in-progress`, `agent:blocked`, `agent:queued`, `agent:built`, `spec:<n>`) when it first needs them.
+- **The `agent:*` labels** exist in the Home repo: `agent:explore`, `agent:implement`, `agent:review` and `agent:implement-spec`. The Factory creates the rest (`agent:in-progress`, `agent:blocked`, `agent:limit`, `agent:queued`, `agent:built`, `spec:<n>`) when it first needs them.
 
 ## The steps
 

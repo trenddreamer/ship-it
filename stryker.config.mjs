@@ -25,6 +25,7 @@ export default {
     ".sandcastle/agent-workflows/review/fallback-body.ts",
     ".sandcastle/agent-workflows/review/left-findings.ts",
     ".sandcastle/agent-workflows/shared/steering-comments.ts",
+    ".sandcastle/agent-workflows/shared/usage-limit.ts",
   ],
   thresholds: { high: 90, low: 85, break: 85 },
   reporters: ["clear-text", "progress", "html", "json"],
