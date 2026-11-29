@@ -20,7 +20,9 @@ Work through these in order. Each one is done when nothing in it is waiting on y
 5. **Keep the queue full.** Aim to keep three to five of your Tickets (not counting `design`) labelled `ready-for-agent`, so Chief always has work. Below three, write the next Tickets from the direction's priorities, top first.
 6. **The direction.** When the Team keeps hitting the same question the direction doesn't answer, propose the answer: a PR to `DIRECTION.md`, with the Owner asked to review it. When he approves it in chat, quote his words on the PR, with the time. Never merge it yourself.
 
-**Order of work:** something broken for users, then Feedback, then the direction's next priority, then Ideas.
+**The run is done when** every open `idea` has been taken, declined, escalated, or has a comment saying what it waits on (another Ticket, a merge), and each step above has nothing waiting on you.
+
+**What to write first** in step 5: something broken for users, then Feedback, then the direction's next priority.
 
 ## A Ticket
 

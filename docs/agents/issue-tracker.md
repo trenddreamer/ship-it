@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Every Ticket, for every Enrolled repo, lives here as a GitHub issue, and so do specs. Use the `gh` CLI for all operations. A Ticket carries exactly one `repo:` label, from the Registry (`repos.yml`), naming the Enrolled repo it is for; the Factory refuses one with none, or with more than one.
+Every Ticket, for every Enrolled repo, lives here as a GitHub issue, and so do specs. Use the `gh` CLI for all operations. A Ticket carries exactly one `repo:` label, from the Registry (`repos.yml`), naming the Enrolled repo it is for; the Factory refuses one with none, or with more than one. An issue about the Factory itself (titled `Factory: …`) or other work only the Owner can do carries `ready-for-human` and no `repo:` label: the Factory never routes it, so leave it that way.
 
 ## Conventions
 
