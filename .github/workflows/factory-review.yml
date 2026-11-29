@@ -34,7 +34,10 @@ name: Factory — Review A Pull Request
 #     1. the diff              — what actually changed
 #     2. CODING_STANDARDS.md   — the rules, at the Enrolled repo's root
 #     3. the Ticket            — what was asked for, read from the Ticket in
-#                                the Home repo, not from the PR description
+#                                the Home repo, not from the PR description,
+#                                with the comments that settle its open
+#                                questions: explore's findings and the
+#                                Decisions. Never the implementer's words.
 #
 #   That independence is the whole value. An implementer that has argued
 #   itself into a shortcut will argue a reviewer that shares its context into
@@ -263,14 +266,45 @@ jobs:
         #    it is now, three-dot, so anything pushed to the base since the
         #    PR opened is not blamed on the PR.
         # 2. The standards: CODING_STANDARDS.md, in the checkout.
-        # 3. The spec: this.
+        # 3. The spec: this, and the next step.
+        # This step only fetches, with `gh`. The next one filters, without
+        # the token. REST, not `gh issue view --json comments`: only REST
+        # gives a bot's full `<slug>[bot]` login and says it is a bot.
         env:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
         run: |
           set -euo pipefail
-          gh issue view "$TICKET" -R "$HOME_REPO" --json number,title,body \
-            --jq '"# Ticket '"$HOME_REPO"'#" + (.number|tostring) + ": " + .title + "\n\n" + .body' \
-            > /tmp/review-spec.md
+          gh issue view "$TICKET" -R "$HOME_REPO" --json number,title,body > /tmp/ticket.json
+          gh api --paginate "repos/$HOME_REPO/issues/$TICKET/comments" --jq '.[]' \
+            | jq -s . > /tmp/all-comments.json
+
+      - name: Keep the comments that may steer the review
+        # The Ticket's Decisions are part of the spec: explore's findings, and
+        # the answers the Owner (or a Team role, through his account) gave to
+        # its questions. Without them the review undid Decisions it couldn't
+        # see, and asked again what they had settled (#91). The same filter
+        # implement and explore use: a comment from someone with write access
+        # to the Home repo, or from the Factory's own bot. The Factory's status
+        # lines are dropped, and every comment implement posts is one, so
+        # nothing the implementer wrote reaches the review.
+        # The rule and its tests:
+        # .sandcastle/agent-workflows/shared/steering-comments.ts.
+        env:
+          FACTORY_BOT: ${{ steps.factory.outputs.bot-login }}
+        run: |
+          set -euo pipefail
+          factory="$RUNNER_TEMP/factory"
+          "$factory/node_modules/.bin/tsx" \
+            "$factory/.sandcastle/agent-workflows/shared/keep-steering-comments.ts" "$FACTORY_BOT" \
+            < /tmp/all-comments.json > /tmp/comments.json
+          rm /tmp/all-comments.json
+          jq -r --arg home "$HOME_REPO" --slurpfile comments /tmp/comments.json '
+            "# Ticket " + $home + "#" + (.number|tostring) + ": " + .title + "\n\n" + .body
+            + (if ($comments[0] | length) > 0
+               then "\n\n## Comments\n"
+                 + ([$comments[0][] | "\n### " + .author + " (" + .createdAt + ")\n\n" + .body + "\n"] | join(""))
+               else "" end)
+          ' /tmp/ticket.json > /tmp/review-spec.md
           cat /tmp/review-spec.md
 
       - name: Install the Enrolled repo (the Contract's install)
@@ -430,7 +464,7 @@ jobs:
             echo "---"
             echo ""
             echo "Reviewed by the Factory's review workflow, for ${HOME_REPO}#${TICKET} — [logs](${RUN_URL})."
-            echo "This run saw the diff, the standards and the Ticket, and nothing else."
+            echo "This run saw the diff, the standards and the Ticket with its Decisions, and nothing else."
           } >> /tmp/review-verdict.md
           # Points each /tmp/evidence path at the screenshot published above.
           [ -z "${EVIDENCE_CLI:-}" ] || node "$EVIDENCE_CLI" embed "$EVIDENCE_MAP" /tmp/review-verdict.md ||

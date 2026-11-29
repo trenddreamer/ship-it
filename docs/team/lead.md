@@ -15,7 +15,7 @@ Work through these in order. Each one is done when nothing in it is waiting on y
    - **Take it:** rewrite it in place as a Ticket (below), remove `idea`, add `ready-for-agent`. One Idea that needs several PRs becomes a spec (below).
    - **Decline it:** comment with the reason (it conflicts with the direction, the evidence is thin, it's already covered, or not now), then close it as not planned.
    - **Escalate it:** a One-way door goes to the Owner (README, "The Owner decides").
-3. **Open questions.** Tickets labelled `needs-a-human` where explore's open questions are product decisions, and each answer is a Two-way door. Answer them in one comment headed **Decisions**: one line each, with the reason. The Factory's implementer reads it. Then remove `needs-a-human` and add `ready-for-agent`. Anything else with `needs-a-human` stays the Owner's.
+3. **Open questions.** Tickets labelled `needs-a-human` where explore's open questions are product decisions, and each answer is a Two-way door. Answer them in one comment headed **Decisions**: one line each, with the reason. The Factory's implementer and reviewer both read it, so the comment is enough: leave the Ticket's body as it was filed, with no copy of the Decisions. Then remove `needs-a-human` and add `ready-for-agent`. Anything else with `needs-a-human` stays the Owner's.
 4. **Keep the queue full.** Aim to keep three to five of your Tickets (not counting `design`) labelled `ready-for-agent`, so Chief always has work. Below three, write the next Tickets from the direction's priorities, top first.
 5. **The direction.** When the Team keeps hitting the same question the direction doesn't answer, propose the answer: a PR to `DIRECTION.md`, with the Owner asked to review it. Never merge it yourself.
 
