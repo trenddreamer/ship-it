@@ -76,6 +76,10 @@ _Avoid_: Manager, coordinator
 The Team's quality lead. It checks each finished pull request against its Ticket, merges Two-way door changes that pass, and sends One-way doors to the Owner.
 _Avoid_: Reviewer, QA (the Factory's own reviewer is a different thing)
 
+**Slot**:
+A time when a Team may start Factory work, with a budget of Tickets. Slots sit outside the Owner's working day and five hours apart, so each has a Claude usage window of its own and the Owner keeps his. The Marketplace Team's are in `docs/team/README.md`.
+_Avoid_: Shift, batch, run window
+
 **Sister product**:
 Another of the Owner's products that a Team learns from but never changes. Midlands What's On is the Marketplace's. What's live on a sister product counts as approved by the Owner.
 _Avoid_: Partner app, related project

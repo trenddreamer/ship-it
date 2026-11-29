@@ -45,6 +45,22 @@ Also:
 - **The Factory can't change `.github/`.** A Ticket that needs to is the Owner's.
 - **Feedback** arrives as a Ticket with `feedback`, filed by the Feedback App, already labelled `agent:explore`.
 
+## Slots
+
+Every Factory run draws on one Claude subscription, the Owner's, which he works with too. Its usage runs in five-hour windows: a window opens with the first use after the last one closed, and once a window's usage is spent, nothing on the subscription works until it closes. The Owner works from about 07:00 to 14:00. So the Factory's work starts only in **slots**, outside his day and five hours apart, each in a window of its own. South African time:
+
+| Days                | Slots        | Budget per slot                                 |
+| ------------------- | ------------ | ----------------------------------------------- |
+| Every day           | 17:00, 22:00 | 2 Tickets                                       |
+| Monday to Friday    | 03:00        | 1 Ticket, so its window is barely used by 07:00 |
+| Saturday and Sunday | 07:00, 12:00 | 2 Tickets                                       |
+
+- **Work starts only in a slot,** within its budget: Chief's new Tickets and retries, a Ticket Inspector sent back (back at `ready-for-agent`, for Chief), and a re-review Inspector asks for. The budget counts every Ticket running, however it started (chief.md, "The slot's budget").
+- **What a run starts by itself carries on:** explore handing over to implement, implement starting the review, a merge moving a spec chain on. A slot's budget is sized for that.
+- **Between slots** the Team works as usual: Ideas, Tickets, Decisions, answers. It starts nothing.
+- **Outside the rule:** the Owner's own labels, and Feedback, which the Factory explores as it arrives.
+- **The budget is measured, not guessed.** The weekly report counts the usage limits the Factory hit, by slot (Measurements). Chief proposes a change: a slot that hit the limit drops by one, and a slot that ran full for a week with no limit can go up by one.
+
 ## Labels
 
 | Label                                                                      | Means                                                                                             | Put on by                              |
@@ -162,4 +178,5 @@ Chief reports these once a week, with the week before for comparison:
 - rounds per merged PR;
 - how long the Owner's decisions waited;
 - Factory runs, how many failed, and their total minutes;
+- usage limits hit, each with its slot, and whether it was the five-hour or the weekly limit;
 - anything the Owner had to correct, and the charter change that fixed it.
