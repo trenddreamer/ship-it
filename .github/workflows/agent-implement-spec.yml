@@ -117,9 +117,11 @@ on:
   # 3. The clock, once a day, as a safety net for a missed event. GitHub
   #    schedules are best-effort: a `*/15` cron here fired three times a day,
   #    not 96, so no chain may wait on it. GitHub also disables schedules in
-  #    a repository with no commits for sixty days.
+  #    a repository with no commits for sixty days. 15:17 UTC is 17:17 in
+  #    South Africa: inside the Team's 17:00 slot (docs/team/README.md,
+  #    "Slots"), clear of the Owner's own Claude use in his working day.
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 15 * * *"
 
   # 3. The button, and the chain. `workflow_dispatch` is how a human starts it
   #    without labelling anything — and it is how the last step of each loop,
