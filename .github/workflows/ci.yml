@@ -1,7 +1,8 @@
 name: CI
 
 # The gate every change to the Home repo goes through: formatting, lint,
-# typecheck, and the tests of the Factory's scripts in .sandcastle/.
+# typecheck, the tests of the Factory's scripts in .sandcastle/, and a lint
+# of the workflows and shell scripts.
 #
 # WHY IT EXISTS
 #   The pre-commit hook is kept under 3 seconds, so it checks only staged
@@ -54,3 +55,23 @@ jobs:
 
       - name: Formatting, lint, typecheck and tests
         run: npm run check
+
+      - name: Lint the workflows and shell scripts
+        # Only a live run tests a workflow, so this is the one check before
+        # it. actionlint reads the workflows: expressions, step outputs,
+        # `needs`, and each `run:` block through shellcheck, which the runner
+        # image has. shellcheck reads scripts/*.sh too. actionlint is the
+        # official release, pinned by its checksum: bumping it is an edit here.
+        if: ${{ !cancelled() }}
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          set -euo pipefail
+          tarball="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${tarball}"
+          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
+          shellcheck scripts/*.sh

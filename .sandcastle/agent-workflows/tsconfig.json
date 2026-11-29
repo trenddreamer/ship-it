@@ -7,6 +7,9 @@
     "lib": ["DOM", "DOM.Iterable", "ES2023"],
     // So a script Node runs as it is, with no `npm ci`, can import another:
     // Node needs the `.ts` on the path. route/route-tickets.ts does.
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    // Node strips types and nothing else, so typecheck fails on syntax it
+    // can't run: enums, namespaces, parameter properties.
+    "erasableSyntaxOnly": true
   }
 }

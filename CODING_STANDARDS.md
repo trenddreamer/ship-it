@@ -10,7 +10,7 @@ Each rule is a heading. Reviewers cite a rule by its heading. A breach of any ru
 
 ### A script Node runs as it is uses only TypeScript Node can strip
 
-The workflows run some scripts with plain `node`, with no `npm ci` (e.g. `finish-pr-body.ts`, `evidence-cli.ts`). Such a script imports only Node's builtins and other `.ts` files, with the `.ts` on the path. Node strips types and nothing else, so it fails on syntax that needs compiling: parameter properties (`constructor(readonly status: number)`), enums and namespaces. Vitest compiles them happily, so run a new or changed script with `node` once before committing it.
+The workflows run some scripts with plain `node`, with no `npm ci` (e.g. `finish-pr-body.ts`, `evidence-cli.ts`). Such a script imports only Node's builtins and other `.ts` files, with the `.ts` on the path. Node strips types and nothing else; `erasableSyntaxOnly` in `.sandcastle/agent-workflows/tsconfig.json` makes typecheck fail on the syntax it can't run. Node also needs the `.ts` on each import path, which Vitest doesn't, so run a new or changed script with `node` once before committing it.
 
 ### Validate what an agent hands back with Zod
 
