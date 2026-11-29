@@ -294,10 +294,9 @@ jobs:
         # the answers the Owner (or a Team role, through his account) gave to
         # its questions. Without them the review undid Decisions it couldn't
         # see, and asked again what they had settled (#91). The same page
-        # implement reads, without the token: a comment from someone with
-        # write access to the Home repo, or from the Factory's own bot. The
-        # Factory's status lines are dropped, and every comment implement
-        # posts is one, so nothing the implementer wrote reaches the review.
+        # implement reads, written without the token. Every comment implement
+        # posts is a status line, which the page leaves out, so nothing the
+        # implementer wrote reaches the review.
         # The rules and their tests:
         # .sandcastle/agent-workflows/shared/ticket-spec.ts.
         env:

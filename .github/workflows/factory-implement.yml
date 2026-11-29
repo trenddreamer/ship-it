@@ -266,13 +266,10 @@ jobs:
             | jq -s . > /tmp/all-comments.json
 
       - name: Write the ticket the agent reads
-        # Its body, then the comments that may steer the agent: from someone
-        # with write access to the Home repo, or from the Factory's own bot,
-        # whose comments GitHub gives CONTRIBUTOR or NONE -- without that rule
-        # explore's findings, what the implementer most needs to see, would be
-        # lost. Any other bot, the Feedback App's above all, never gets in, and
-        # the Factory's status lines are dropped. Run without the token, from
-        # the Home repo's clone. The rules and their tests:
+        # Its body, then the comments that may steer the agent: from people
+        # with write access to the Home repo, and the Factory's own findings.
+        # Run without the token, from the Home repo's clone. The rules and
+        # their tests:
         # .sandcastle/agent-workflows/shared/ticket-spec.ts.
         env:
           FACTORY_BOT: ${{ steps.factory.outputs.bot-login }}
