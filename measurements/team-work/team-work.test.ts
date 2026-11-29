@@ -361,3 +361,41 @@ describe("The ready queue", () => {
     expect(flagsWith(queueOf(10))).toEqual([]);
   });
 });
+
+describe("Monday's comparison", () => {
+  it("sets each count of the Team's work over last week against the week before", () => {
+    // Real: last week's three Ideas, #103, and PR #10. Made up: #87 taken
+    // and #88 declined on Saturday, #103 merged, and PR #4 as if from the
+    // week before.
+    const events = [
+      ...EVENTS,
+      labelled(87, "ready-for-agent", "2026-11-28T18:00:00Z"),
+      unlabelled(87, "idea", "2026-11-28T18:00:02Z"),
+      closed(88, "not_planned", "2026-11-28T18:10:00Z"),
+    ];
+    const merged = { ...pull(12), head: { ref: "agent/issue-103-46300000000" } };
+    const earlier = {
+      ...pull(4),
+      created_at: "2026-11-18T10:00:00Z",
+      merged_at: "2026-11-18T11:00:00Z",
+    };
+    const measurements = measureAt(MONDAY_MORNING, {
+      home: repo(HOME, { events, issues: ISSUES }),
+      marketplace: repo(MARKETPLACE, { pulls: [pull(10), earlier, merged] }),
+    });
+
+    expect(
+      measurements.comparison?.measures
+        .filter(({ family }) => family === "The Team's work")
+        .map(({ measure: name, weekBefore, lastWeek }) => [name, weekBefore, lastWeek]),
+    ).toEqual([
+      ["Ideas filed", 0, 3],
+      ["Ideas turned into Tickets", 0, 1],
+      ["Ideas declined", 0, 1],
+      ["Design Tickets filed", 0, 1],
+      ["Design Tickets merged", 0, 1],
+      ["DESIGN.md PRs opened", 1, 1],
+      ["DESIGN.md PRs merged", 1, 1],
+    ]);
+  });
+});

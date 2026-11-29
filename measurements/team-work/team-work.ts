@@ -127,6 +127,18 @@ const count = (scope: Scope): TeamWork => {
   };
 };
 
+// Each count over a period, as a number. The ready queue is left out: it is
+// how many wait now, the same for any two weeks set side by side.
+const numbers = ({ ideas, design, designPrs }: TeamWork): Record<string, number> => ({
+  "Ideas filed": ideas.filed.length,
+  "Ideas turned into Tickets": ideas.taken.length,
+  "Ideas declined": ideas.declined.length,
+  "Design Tickets filed": design.filed.length,
+  "Design Tickets merged": design.merged.length,
+  "DESIGN.md PRs opened": designPrs.opened.length,
+  "DESIGN.md PRs merged": designPrs.merged.length,
+});
+
 // The ready queue, in every repo, under THRESHOLDS.readyQueue.under or over
 // THRESHOLDS.readyQueue.over.
 const flags = ({ day }: { day: TeamWork }): Flag[] => {
@@ -152,6 +164,7 @@ const flags = ({ day }: { day: TeamWork }): Flag[] => {
 export const teamWork: Family<TeamWork> = {
   title: "The Team's work",
   count,
+  numbers,
   render: renderTeamWork,
   flags,
 };

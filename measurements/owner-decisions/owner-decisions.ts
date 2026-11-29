@@ -91,6 +91,18 @@ const count = ({ context, repos, period }: Scope): OwnerDecisions => {
   };
 };
 
+// Each count over a period, as a number, with the longest wait among the
+// decisions made. The questions waiting now are left out: they are the same
+// for any two weeks set side by side.
+const numbers = ({ sent, answered }: OwnerDecisions): Record<string, number> => ({
+  "Tickets sent to the Owner": sent.length,
+  "Decisions made": answered.length,
+  "Longest wait for a decision, in hours": Math.max(
+    0,
+    ...answered.map(({ hours: waited }) => waited),
+  ),
+});
+
 // Each question unanswered for more than THRESHOLDS.ownerQuestionHours.
 const flags = ({ day }: { day: OwnerDecisions }): Flag[] =>
   day.waiting
@@ -104,6 +116,7 @@ const flags = ({ day }: { day: OwnerDecisions }): Flag[] =>
 export const ownerDecisions: Family<OwnerDecisions> = {
   title: "The Owner's decisions",
   count,
+  numbers,
   render: renderOwnerDecisions,
   flags,
 };

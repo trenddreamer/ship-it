@@ -251,3 +251,20 @@ describe("An **Owner:** question waiting", () => {
     expect(waiting("2026-12-01T05:00:00Z", EVENTS)).toEqual([]);
   });
 });
+
+describe("Monday's comparison", () => {
+  it("sets the Owner's decisions over last week against the week before", () => {
+    // Real: last week's two questions, which waited 4 min 40 s and 2 min 5 s.
+    const measurements = homeAt(MONDAY_MORNING, COMMENTS);
+
+    expect(
+      measurements.comparison?.measures
+        .filter(({ family }) => family === "The Owner's decisions")
+        .map(({ measure, weekBefore, lastWeek }) => [measure, weekBefore, lastWeek]),
+    ).toEqual([
+      ["Tickets sent to the Owner", 0, 2],
+      ["Decisions made", 0, 2],
+      ["Longest wait for a decision, in hours", 0, 0.1],
+    ]);
+  });
+});

@@ -8,10 +8,15 @@ export type Periods = {
   day: Period;
   // From Monday 00:00 of that 05:00's week to that 05:00.
   week: Period;
+  // Only when that 05:00 is a Monday's: the full week before, Monday 00:00
+  // to Monday 00:00, and the week before that, for Monday's comparison.
+  lastWeek?: Period;
+  weekBefore?: Period;
 };
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
+const WEEK = 7 * DAY;
 const SAST = 2 * HOUR;
 const DAY_ENDS = 5 * HOUR;
 
@@ -25,9 +30,14 @@ export const periods = (now: Date): Periods => {
   // getUTCDay counts from Sunday; the week starts on Monday.
   const daysSinceMonday = (new Date(end).getUTCDay() + 6) % 7;
   const monday = end - DAY_ENDS - daysSinceMonday * DAY;
+  const day = { start: iso(end - DAY), end: iso(end) };
+  const week = { start: iso(monday), end: iso(end) };
+  if (daysSinceMonday !== 0) return { day, week };
   return {
-    day: { start: iso(end - DAY), end: iso(end) },
-    week: { start: iso(monday), end: iso(end) },
+    day,
+    week,
+    lastWeek: { start: iso(monday - WEEK), end: iso(monday) },
+    weekBefore: { start: iso(monday - 2 * WEEK), end: iso(monday - WEEK) },
   };
 };
 
