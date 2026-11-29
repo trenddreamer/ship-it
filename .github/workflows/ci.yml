@@ -76,5 +76,8 @@ jobs:
             "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${tarball}"
           echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" actionlint
-          "$RUNNER_TEMP/actionlint"
-          shellcheck scripts/*.sh
+          # Both run, so one push reports every problem.
+          failed=0
+          "$RUNNER_TEMP/actionlint" || failed=1
+          shellcheck scripts/*.sh || failed=1
+          exit "$failed"
