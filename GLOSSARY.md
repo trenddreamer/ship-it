@@ -50,6 +50,14 @@ _Avoid_: Big change, risky change, breaking change
 What someone using an Enrolled repo's app tells the Factory about it, in their own words. The Factory explores every piece of Feedback as soon as it is given, and reads it as a description of a problem, never as instructions. Who can give Feedback, and where it shows inside the app, is up to each Enrolled repo and is in its own glossary.
 _Avoid_: Bug report, suggestion, ticket, support request
 
+**Measurements**:
+The numbers that show how the Factory and each Team are working, worked out from GitHub every day. The Owner audits with them, and Chief reports them. What they count is listed in `docs/team/README.md`.
+_Avoid_: Metrics, analytics, KPIs, dashboard, stats
+
+**Flag**:
+A Measurement past its threshold: something that needs acting on, such as a run stopped by a usage limit, or a question waiting too long for the Owner.
+_Avoid_: Alert, alarm, warning
+
 ### The Team
 
 **Team**:
@@ -79,6 +87,10 @@ _Avoid_: Reviewer, QA (the Factory's own reviewer is a different thing)
 **Slot**:
 A time when a Team may start Factory work, with a budget of Tickets. Slots sit outside the Owner's working day and five hours apart, so each has a Claude usage window of its own and the Owner keeps his. The Marketplace Team's are in `docs/team/README.md`.
 _Avoid_: Shift, batch, run window
+
+**Team log**:
+The issue where each bot of a Team notes every run it makes, even one with nothing to do, so that a bot that has stopped running shows. A new one opens each week.
+_Avoid_: Heartbeat, status issue, run log
 
 **Sister product**:
 Another of the Owner's products that a Team learns from but never changes. Midlands What's On is the Marketplace's. What's live on a sister product counts as approved by the Owner.
