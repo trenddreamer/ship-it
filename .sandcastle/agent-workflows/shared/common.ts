@@ -30,6 +30,12 @@ export const writeJson = (filename: string, value: unknown): void => {
 // Sandcastle runs every agent with its permission checks skipped, so it can
 // use any tool. Claude Code also accepts `permissionMode: "auto"` here for
 // AI-mediated approvals instead (Claude only; other agents don't offer it).
+//
+// Every run uses this model and Claude Code's default effort, with one
+// exception: review's two axis sub-agents run on Sonnet (review/prompt.md).
+// The extraction pass (run-with-extraction.ts) resumes the run's session, so
+// it stays on this model: reading the session from this model's cache costs
+// less than a smaller model reading it fresh.
 export const claudeAgent = () =>
   sandcastle.claudeCode("claude-opus-5-5", {
     env: {

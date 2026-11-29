@@ -7,6 +7,9 @@ Review it with the `code-review` skill:
 - spec: /tmp/review-spec.md
 - standards: CODING_STANDARDS.md, if this repository has one, and, for a
   change that shows in the UI, DESIGN.md, if it has one
+- the two axis sub-agents run on Sonnet: pass `model: "sonnet"` when you
+  start each one. You stay on your own model: you weigh their findings, fix,
+  and write the verdict.
 
 The spec is the ticket and the comments under it: explore's findings, and
 the **Decisions** that answer its questions. A Decision amends the ticket:
