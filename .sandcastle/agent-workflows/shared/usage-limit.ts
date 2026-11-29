@@ -28,6 +28,20 @@ const find = (text: string, limit: RegExp): string | null => {
 // Claude's message in the text, or null when the limit doesn't show.
 export const usageLimit = (text: string): string | null => find(text, LIMIT);
 
+// Which limit Claude's message in the text names: the five-hour window's or
+// the week's ("You've hit your weekly limit"). Claude may name another, as
+// an Opus limit. Null when no limit shows. The Measurements count each kind.
+export type LimitKind = "five-hour" | "weekly" | "other";
+
+const KINDS: Record<string, LimitKind> = { "5-hour": "five-hour", weekly: "weekly" };
+
+export const limitKind = (text: string): LimitKind | null => {
+  const message = usageLimit(text);
+  if (message === null) return null;
+  const named = message.match(/hit your (.*) limit/)?.[1] ?? "";
+  return KINDS[named] ?? "other";
+};
+
 // Reads an agent's output a chunk at a time, as it streams, and returns
 // Claude's message from the chunk the limit shows in. A chunk can end
 // mid-line, so the unfinished line is kept for the next one.

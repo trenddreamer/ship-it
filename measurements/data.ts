@@ -33,12 +33,24 @@ export type Run = {
 // A comment on an issue or a pull request (`GET …/issues/comments`).
 export type Comment = IssueComment & { html_url: string };
 
+// Something done to an issue or a pull request (`GET …/issues/events`), such
+// as a label put on it. `actor` is the account that did it: the Owner's
+// (which the Team and the Owner's Claude Code act as too), or an App's bot.
+export type IssueEvent = {
+  event: string;
+  created_at: string;
+  actor: { login: string; type: string } | null;
+  label?: { name: string } | null;
+  issue: { number: number };
+};
+
 // One repo's data: an Enrolled repo, or the Home repo. Each family of
 // measures adds the data it reads here, and to fetch-data.ts's fetchers.
 export type RepoData = {
   repo: string;
   runs: Run[];
   comments: Comment[];
+  events: IssueEvent[];
 };
 
 // `home` is the Home repo, where the Tickets are. It is in `repos` too.

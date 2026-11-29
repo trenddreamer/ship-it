@@ -22,10 +22,13 @@ describe("measurements.md", () => {
       "## Flags",
       `## ${HOME}`,
       "### Factory runs",
+      "### Slots and usage limits",
       `## ${MARKETPLACE}`,
       "### Factory runs",
+      "### Slots and usage limits",
       "## All repos",
       "### Factory runs",
+      "### Slots and usage limits",
     ]);
   });
 

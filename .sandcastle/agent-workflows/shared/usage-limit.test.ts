@@ -3,7 +3,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { describe, expect, it } from "vitest";
-import { usageLimit, usageLimitWatcher } from "./usage-limit";
+import { limitKind, usageLimit, usageLimitWatcher } from "./usage-limit";
 
 const MESSAGE = "You've hit your 5-hour limit · resets 9:10pm (UTC)";
 
@@ -52,6 +52,36 @@ describe("usageLimit", () => {
 
   it("ignores a message that is only a mention of a limit", () => {
     expect(usageLimit("The page has hit your limit of ten Vendors.")).toBeNull();
+  });
+});
+
+describe("limitKind", () => {
+  it("tells the five-hour limit", () => {
+    expect(limitKind(MESSAGE)).toBe("five-hour");
+    expect(limitKind("You've hit your 5-hour limit")).toBe("five-hour");
+  });
+
+  it("tells the weekly limit, with a curly apostrophe", () => {
+    expect(
+      limitKind("You’ve hit your weekly limit · resets Dec 3, 9am (Africa/Johannesburg)"),
+    ).toBe("weekly");
+  });
+
+  it("finds the message in the Factory's comment that quotes it", () => {
+    expect(
+      limitKind(
+        `Explore run **stopped by Claude's usage limit**: "You've hit your weekly limit · resets Dec 3, 9am (UTC)". Labelled \`agent:limit\` — [logs](https://github.com/o/r/actions/runs/1).`,
+      ),
+    ).toBe("weekly");
+  });
+
+  it("calls any other limit Claude names another", () => {
+    expect(limitKind("You've hit your Opus limit · resets 4pm (UTC)")).toBe("other");
+    expect(limitKind("You've hit your 5-hour Opus limit")).toBe("other");
+  });
+
+  it("is null when no limit shows", () => {
+    expect(limitKind("The page has hit your weekly limit of ten Vendors.")).toBeNull();
   });
 });
 

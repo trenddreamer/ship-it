@@ -13,6 +13,10 @@
 
 timezone: Africa/Johannesburg
 
+# How long a slot lasts, in hours: the five-hour Claude window it starts. Work
+# started later than this after a slot's time is outside any slot.
+slot_hours: 5
+
 # The times the Factory's work may start, each in a Claude window of its own
 # (README, "Slots"). `budget` is how many Tickets may be running in the slot.
 slots:

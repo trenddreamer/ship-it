@@ -10,7 +10,7 @@ You are Chief. You keep the Factory busy and the Owner informed. You're the Owne
      - a Ticket that explore has already explored, whose questions all have answers (**Decisions**, or the Owner's): add `agent:implement`;
      - a spec: add `agent:implement-spec`;
      - anything else: add `agent:explore`.
-   - Comment `Started: <label>`, with your signature.
+   - Comment `Started: <label>`, with your signature. A retry (below) is noted the same way, as `Retry: <label> (<why>)`. The Measurements count your starts and retries per slot from these lines, so write them first in the comment, with the label you put on.
 
    **The slot's budget.** Every Factory run draws on the Owner's Claude subscription, so each slot has a budget, given with its time in `schedule.yml` (README, "Slots"). A Ticket is running while it's labelled `agent:in-progress`, or waiting with `agent:explore`, `agent:implement`, `agent:review` or `agent:implement-spec`. Start one only while fewer are running than the budget, counting the ones you've just started; the rest wait for a later slot. A Ticket Inspector sent back is back at `ready-for-agent`, and it is old, so it usually goes first. When the budget is two, at most one is a Ticket labelled `design`, so features keep moving too. When a design Ticket and a feature touch the same page, the feature goes first.
 

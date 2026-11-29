@@ -11,7 +11,7 @@
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
-import type { Comment, Job, RepoData, Run } from "./data.ts";
+import type { Comment, IssueEvent, Job, RepoData, Run } from "./data.ts";
 import { periods } from "./periods.ts";
 
 const API = "https://api.github.com";
@@ -36,15 +36,24 @@ const get = async (url: string): Promise<Response> => {
 };
 
 // Every page of a list. `key` names the list when GitHub wraps it in an
-// object (`{ workflow_runs: [...] }`).
-const list = async <T>(path: string, key?: string): Promise<T[]> => {
+// object (`{ workflow_runs: [...] }`). `done` stops it after the page in
+// which an item meets it, for a list that is newest first and takes no
+// `since`.
+const list = async <T>(
+  path: string,
+  key?: string,
+  done: (item: T) => boolean = () => false,
+): Promise<T[]> => {
   const items: T[] = [];
   let url: string | undefined = `${API}/${path}${path.includes("?") ? "&" : "?"}per_page=100`;
   while (url) {
     const response = await get(url);
     const page = (await response.json()) as T[] | Record<string, T[]>;
-    items.push(...(Array.isArray(page) ? page : (page[key ?? ""] ?? [])));
-    url = response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+    const pageItems = Array.isArray(page) ? page : (page[key ?? ""] ?? []);
+    items.push(...pageItems);
+    url = pageItems.some(done)
+      ? undefined
+      : response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
   }
   return items;
 };
@@ -103,12 +112,31 @@ const fetchComments = async (repo: string, since: Date): Promise<Comment[]> =>
     user: comment.user && pick(comment.user, ["login", "type"]),
   }));
 
+// Every repo's label, close and merge events since then. GitHub lists them
+// newest first and can't filter by time.
+const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> =>
+  (
+    await list<IssueEvent>(
+      `repos/${repo}/issues/events`,
+      undefined,
+      (event) => Date.parse(event.created_at) < since.getTime(),
+    )
+  )
+    .filter((event) => Date.parse(event.created_at) >= since.getTime())
+    .map((event) => ({
+      ...pick(event, ["event", "created_at"]),
+      actor: event.actor && pick(event.actor, ["login", "type"]),
+      label: event.label && pick(event.label, ["name"]),
+      issue: pick(event.issue, ["number"]),
+    }));
+
 // One fetcher for each field of RepoData.
 const FETCHERS: {
   [Key in keyof Omit<RepoData, "repo">]: (repo: string, since: Date) => Promise<RepoData[Key]>;
 } = {
   runs: fetchRuns,
   comments: fetchComments,
+  events: fetchEvents,
 };
 
 const fetchRepo = async (repo: string, since: Date): Promise<RepoData> => ({

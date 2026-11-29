@@ -62,6 +62,10 @@ describe("the schedule file", () => {
     ["no slots", { slots: [] }],
     ["another time zone", { timezone: "UTC" }],
     ["a field it doesn't know", { slot_length: 5 }],
+    ["slots of no length", { slot_hours: 0 }],
+    ["slots longer than a day", { slot_hours: 25 }],
+    ["slots of part of an hour", { slot_hours: 4.5 }],
+    ["no slot length", { slot_hours: undefined }],
     ["a routine at no time", { routines: { lead: [{ run: "triage", days: ["mon"] }] } }],
     ["a routine with no name", { routines: { lead: [{ run: "", at: "slots" }] } }],
     [
