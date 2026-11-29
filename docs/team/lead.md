@@ -22,7 +22,7 @@ Work through these in order. Each one is done when nothing in it is waiting on y
 
 **The run is done when** every open `idea` has been taken, declined, escalated, or has a comment saying what it waits on (another Ticket, a merge), and each step above has nothing waiting on you.
 
-**What to write first** in step 5: something broken for users, then Feedback, then the direction's next priority.
+**What to write first** in step 5: something broken for users, then Feedback, then the direction's next priority. Label a Ticket `priority` when it unblocks other work or fixes something broken for users: Chief starts it first.
 
 ## A Ticket
 

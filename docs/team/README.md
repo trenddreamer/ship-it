@@ -47,18 +47,19 @@ Also:
 
 ## Labels
 
-| Label                                                                      | Means                                             | Put on by                              |
-| -------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------- |
-| `idea`                                                                     | An Idea, not yet judged.                          | Scout                                  |
-| `design`                                                                   | A design Ticket, about how the Marketplace looks. | Designer                               |
-| `ready-for-agent`                                                          | A Ticket ready to build, waiting for Chief.       | Lead, Designer                         |
-| `agent:explore`, `agent:implement`, `agent:review`, `agent:implement-spec` | Start a Factory run.                              | Chief, and Inspector to send work back |
-| `agent:in-progress`, `agent:queued`, `agent:built`                         | The Factory's own state.                          | The Factory only                       |
-| `agent:blocked`                                                            | Stopped. See the newest comment.                  | The Factory                            |
-| `agent:limit`                                                              | Stopped by Claude's usage limit, until its reset. | The Factory                            |
-| `needs-a-human`                                                            | A decision is needed before building.             | Explore, and any role escalating       |
-| `ready-for-human`                                                          | Work only the Owner can do.                       | Any role                               |
-| `wontfix`                                                                  | Won't be done. Close it as not planned.           | Lead                                   |
+| Label                                                                      | Means                                                                                             | Put on by                              |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `idea`                                                                     | An Idea, not yet judged.                                                                          | Scout                                  |
+| `design`                                                                   | A design Ticket, about how the Marketplace looks.                                                 | Designer                               |
+| `ready-for-agent`                                                          | A Ticket ready to build, waiting for Chief.                                                       | Lead, Designer                         |
+| `priority`                                                                 | Start it before other ready Tickets: it unblocks other work, or fixes something broken for users. | Lead, the Owner                        |
+| `agent:explore`, `agent:implement`, `agent:review`, `agent:implement-spec` | Start a Factory run.                                                                              | Chief, and Inspector to send work back |
+| `agent:in-progress`, `agent:queued`, `agent:built`                         | The Factory's own state.                                                                          | The Factory only                       |
+| `agent:blocked`                                                            | Stopped. See the newest comment.                                                                  | The Factory                            |
+| `agent:limit`                                                              | Stopped by Claude's usage limit, until its reset.                                                 | The Factory                            |
+| `needs-a-human`                                                            | A decision is needed before building.                                                             | Explore, and any role escalating       |
+| `ready-for-human`                                                          | Work only the Owner can do.                                                                       | Any role                               |
+| `wontfix`                                                                  | Won't be done. Close it as not planned.                                                           | Lead                                   |
 
 ## The loop
 
