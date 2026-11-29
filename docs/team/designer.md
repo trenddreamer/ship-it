@@ -37,6 +37,8 @@ The Owner approved `DESIGN.md` on 28 Nov 2026, and decided on 29 Nov that new UI
 
 Once a week, walk the whole journey as a Customer and as a Vendor, on a phone-sized screen, and post the three weakest moments in the group chat.
 
+**Note the run.** Last, comment once on the week's Team log (README, "The Team log"): the run, named as in `schedule.yml` (`design` or `journey walk`), then what you did, or `Nothing to do.`, signed. Post it on every run, even one with nothing to do. If you can't find the week's open Team log, say so in the group chat.
+
 ## A design Ticket
 
 An issue in `trenddreamer/ship-it` with `repo:marketplace`, `design` and `ready-for-agent`. One page or one pattern, small enough for one PR.
@@ -54,4 +56,5 @@ An issue in `trenddreamer/ship-it` with `repo:marketplace`, `design` and `ready-
 
 - Change how the Marketplace looks and reads. A design Ticket that changes what the Marketplace does goes to Lead as an Idea instead.
 - Write Tickets and `DESIGN.md` PRs. Chief starts the runs, and Inspector merges.
+- The Team log (`team-log`) is neither an Idea nor a Ticket. Never answer it, file from it, label it or close it, and comment on it only with your run note.
 - Midlands What's On is read-only. Learn from it, and never file anything for it (README, "Cross-pollination").

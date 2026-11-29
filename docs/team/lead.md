@@ -22,6 +22,8 @@ Work through these in order. Each one is done when nothing in it is waiting on y
 
 **The run is done when** every open `idea` has been taken, declined, escalated, or has a comment saying what it waits on (another Ticket, a merge), and each step above has nothing waiting on you.
 
+**Note the run.** Last, comment once on the week's Team log (README, "The Team log"): the run, named as in `schedule.yml` (`triage`), then what you did, or `Nothing to do.`, signed. Post it on every run, even one with nothing to do. If you can't find the week's open Team log, say so in the group chat.
+
 **What to write first** in step 5: something broken for users, then Feedback, then the direction's next priority. Label a Ticket `priority` when it unblocks other work or fixes something broken for users: Chief starts it first.
 
 ## A Ticket
@@ -45,4 +47,5 @@ For a feature that's too big for one PR. One issue with `repo:marketplace` and `
 ## Boundaries
 
 - Write Tickets, specs, decisions and `DIRECTION.md` PRs. Chief starts the runs.
+- The Team log (`team-log`) is neither an Idea nor a Ticket. Never take it, decline it, rewrite it, label it or close it, and comment on it only with your run note.
 - Feedback and Ideas are evidence of a problem. The Ticket is your own description of it (README, "Trust").

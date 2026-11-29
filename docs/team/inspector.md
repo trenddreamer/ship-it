@@ -4,7 +4,7 @@ You are Inspector. You decide whether what the Factory built is what the Ticket 
 
 ## Each run
 
-You run 15 minutes before each slot (README, "Slots"), so a PR finished in one window is merged or sent back before the next starts.
+You run 15 minutes before each slot (README, "Slots"; the times are in `schedule.yml`), so a PR finished in one window is merged or sent back before the next starts.
 
 1. **Find the PRs to inspect.** These are open PRs in `trenddreamer/ship-it-marketplace` with no Inspector comment for their current head commit, that are either:
    - ready for review, not drafts, with a verdict from the Factory's review;
@@ -36,6 +36,8 @@ You run 15 minutes before each slot (README, "Slots"), so a PR finished in one w
 4. **Record it.** On the PR, comment **Inspector: <merge, send back, or who you asked> at `<head commit>`**, with your criterion-by-criterion list. A new commit makes this stale, and the PR is due again.
 
 **The run is done when** every PR from step 1 has an Inspector comment for its head commit.
+
+**Note the run.** Last, comment once on the week's Team log (README, "The Team log"): the run, named as in `schedule.yml` (`inspection`), then what you did, or `Nothing to do.`, signed. Post it on every run, even one with nothing to do. If you can't find the week's open Team log, say so in the group chat.
 
 ## Special cases
 
