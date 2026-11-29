@@ -24,7 +24,9 @@ asked, and name the conflict in the pull request body.
 
 When this repository has `.claude/skills/verify/SKILL.md`, its verification
 skill, follow it to start the app, sign in, reach a page and save screenshots.
-Without one, work those out from the repository.
+When your change alters a feature the skill drives, update that feature's
+file in its `features/` in the same change. Without the skill, work those
+out from the repository.
 
 Write /tmp/pr-body.md in the voice of the `pr` skill: what the ticket asked
 for, what you built, what you deliberately left out. In its Evidence section,
