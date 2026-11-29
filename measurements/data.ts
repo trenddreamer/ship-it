@@ -54,15 +54,26 @@ export type IssueEvent = {
   issue: { number: number; html_url: string };
 };
 
-// A pull request (`GET …/pulls`) updated in the periods, with the paths it
-// changes (`GET …/pulls/{n}/files`) when no Factory branch names its Ticket.
-export type PullRequest = {
+// A pull request (`GET …/pulls?state=all`), open or closed. `merged_at` is
+// null for one closed unmerged.
+export type Pull = {
   number: number;
   html_url: string;
-  created_at: string;
-  merged_at: string | null;
   head: { ref: string };
-  files: string[];
+  created_at: string;
+  closed_at: string | null;
+  merged_at: string | null;
+  // The paths it changes (`GET …/pulls/{n}/files`), read only for one no
+  // implement branch names a Ticket for: a `DESIGN.md` PR is known by them.
+  files?: string[];
+};
+
+// A commit on the default branch that touched the Team's charters
+// (`GET …/commits?path=docs/team`). `committer.date` is when it landed.
+export type Commit = {
+  sha: string;
+  html_url: string;
+  commit: { message: string; committer: { date: string } };
 };
 
 // A Team log (GLOSSARY.md): the week's issue labelled `team-log`, where each
@@ -84,7 +95,8 @@ export type RepoData = {
   comments: Comment[];
   issues: Issue[];
   events: IssueEvent[];
-  pulls: PullRequest[];
+  pulls: Pull[];
+  charterCommits: Commit[];
   teamLogs: TeamLogIssue[];
 };
 

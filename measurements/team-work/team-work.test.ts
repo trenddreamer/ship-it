@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Issue, IssueEvent, PullRequest } from "../data.ts";
+import type { Issue, IssueEvent, Pull } from "../data.ts";
 import { measure } from "../measure.ts";
 import { HOME, MARKETPLACE, SCHEDULE, fixture, flagged, measureAt, repo } from "../test-data.ts";
 
@@ -13,8 +13,8 @@ const ISSUES = fixture<Issue[]>("team-work/fixtures/home-issues.json");
 
 // The Marketplace's pull requests: the two `DESIGN.md` PRs (#4, #10), the
 // `DIRECTION.md` PR (#3), and two the Factory built (#12 merged, #7 closed).
-const PULLS = fixture<PullRequest[]>("team-work/fixtures/marketplace-pulls.json");
-const pull = (number: number): PullRequest => PULLS.find((pr) => pr.number === number)!;
+const PULLS = fixture<Pull[]>("team-work/fixtures/marketplace-pulls.json");
+const pull = (number: number): Pull => PULLS.find((pr) => pr.number === number)!;
 
 // Sunday 29 Nov 2026, 05:30 SAST: the 24 hours are Saturday 28 Nov's, and
 // the week so far runs from Monday 23 Nov.
@@ -297,6 +297,15 @@ describe("DESIGN.md PRs", () => {
     });
 
     expect(measurements.total.day.teamWork.design.merged).toEqual([]);
+  });
+
+  it("doesn't count a PR whose files weren't read", () => {
+    const { files: _, ...unread } = pull(4);
+    const measurements = measureAt(SUNDAY_MORNING, {
+      marketplace: repo(MARKETPLACE, { pulls: [unread] }),
+    });
+
+    expect(measurements.total.day.teamWork.designPrs.opened).toEqual([]);
   });
 
   it("doesn't count a Factory PR that changes DESIGN.md, which has its Ticket", () => {

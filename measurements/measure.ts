@@ -2,6 +2,7 @@
 // are working, worked out from GitHub's data. `measure` is the one way in.
 // Its result is exactly what measurements.json holds, and render.ts turns it
 // into measurements.md.
+import { type Candidates, candidates } from "./candidates/candidates.ts";
 import type { Data } from "./data.ts";
 import { type Comparison, comparison } from "./comparison.ts";
 import { type Counts, families } from "./families.ts";
@@ -20,6 +21,8 @@ export type Measurements = {
   repos: (Section & { repo: string })[];
   // Every repo together.
   total: Section;
+  // What needs judgement, with links, for Chief or an audit.
+  candidates: Candidates;
   // Only on a Monday: last week against the week before, for every repo
   // together.
   comparison?: Comparison;
@@ -65,6 +68,7 @@ export const measure = ({
     ),
     repos: data.repos.map(({ repo }) => ({ repo, ...section(context, [repo]) })),
     total,
+    candidates: candidates(context),
     ...(compared && { comparison: compared }),
   };
 };

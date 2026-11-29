@@ -4,7 +4,7 @@
 // report leads to what it counts. Each counts in the repo it happened in:
 // Ideas and Tickets in the Home repo, where they are filed, and PRs in the
 // repo they merge into.
-import { factoryBranch } from "../../.sandcastle/agent-workflows/shared/factory-branch.ts";
+import { implementBranch } from "../../.sandcastle/agent-workflows/implement/branch.ts";
 import type { Issue, IssueEvent, RepoData } from "../data.ts";
 import type { Context, Family, Flag, Scope } from "../family.ts";
 import { within } from "../periods.ts";
@@ -94,7 +94,7 @@ const count = (scope: Scope): TeamWork => {
   );
   const pulls = repos.flatMap(({ pulls: repoPulls }) => repoPulls);
   const designPrs = pulls.filter(
-    (pull) => !factoryBranch(pull.head.ref) && pull.files.includes("DESIGN.md"),
+    (pull) => !implementBranch(pull.head.ref) && (pull.files ?? []).includes("DESIGN.md"),
   );
   const merged = (pull: { merged_at: string | null }): boolean =>
     pull.merged_at !== null && within(period, pull.merged_at);
@@ -108,7 +108,7 @@ const count = (scope: Scope): TeamWork => {
       filed: at((events) => firstLabelled(events, "design")),
       merged: pulls
         .filter((pull) => {
-          const branch = factoryBranch(pull.head.ref);
+          const branch = implementBranch(pull.head.ref);
           return branch !== undefined && designTickets.has(branch.ticket) && merged(pull);
         })
         .map(({ html_url }) => html_url),

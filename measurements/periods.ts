@@ -12,6 +12,9 @@ export type Periods = {
   // to Monday 00:00, and the week before that, for Monday's comparison.
   lastWeek?: Period;
   weekBefore?: Period;
+  // What the candidates for judgement cover: the week so far, and on a
+  // Monday the whole week before too, for Chief's weekly report.
+  candidates: Period;
 };
 
 const HOUR = 60 * 60 * 1000;
@@ -32,12 +35,13 @@ export const periods = (now: Date): Periods => {
   const monday = end - DAY_ENDS - daysSinceMonday * DAY;
   const day = { start: iso(end - DAY), end: iso(end) };
   const week = { start: iso(monday), end: iso(end) };
-  if (daysSinceMonday !== 0) return { day, week };
+  if (daysSinceMonday !== 0) return { day, week, candidates: week };
   return {
     day,
     week,
     lastWeek: { start: iso(monday - WEEK), end: iso(monday) },
     weekBefore: { start: iso(monday - 2 * WEEK), end: iso(monday - WEEK) },
+    candidates: { start: iso(monday - WEEK), end: iso(end) },
   };
 };
 

@@ -12,13 +12,14 @@
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
-import { factoryBranch } from "../.sandcastle/agent-workflows/shared/factory-branch.ts";
+import { implementBranch } from "../.sandcastle/agent-workflows/implement/branch.ts";
 import type {
   Comment,
+  Commit,
   Issue,
   IssueEvent,
   Job,
-  PullRequest,
+  Pull,
   RepoData,
   Run,
   TeamLogIssue,
@@ -47,33 +48,24 @@ const get = async (url: string): Promise<Response> => {
 };
 
 // Every page of a list. `key` names the list when GitHub wraps it in an
-// object (`{ workflow_runs: [...] }`).
-const list = async <T>(path: string, key?: string): Promise<T[]> => {
+// object (`{ workflow_runs: [...] }`). For a list GitHub sorts newest first
+// with no `since` filter, `older` stops at the first item from before the
+// window, and leaves it and the rest out.
+const list = async <T>(
+  path: string,
+  key?: string,
+  older: (item: T) => boolean = () => false,
+): Promise<T[]> => {
   const items: T[] = [];
   let url: string | undefined = `${API}/${path}${path.includes("?") ? "&" : "?"}per_page=100`;
   while (url) {
     const response = await get(url);
     const page = (await response.json()) as T[] | Record<string, T[]>;
-    items.push(...(Array.isArray(page) ? page : (page[key ?? ""] ?? [])));
-    url = response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
-  }
-  return items;
-};
-
-// The pages of a list GitHub gives newest first with no `since`, up to the
-// first item older than `since`, by the time `at` reads from it.
-const listSince = async <T>(path: string, since: Date, at: (item: T) => string): Promise<T[]> => {
-  const items: T[] = [];
-  let url: string | undefined = `${API}/${path}${path.includes("?") ? "&" : "?"}per_page=100`;
-  while (url) {
-    const response = await get(url);
-    const page = (await response.json()) as T[];
-    const recent = page.filter((item) => Date.parse(at(item)) >= since.getTime());
-    items.push(...recent);
+    const all = Array.isArray(page) ? page : (page[key ?? ""] ?? []);
+    const stop = all.findIndex(older);
+    items.push(...(stop === -1 ? all : all.slice(0, stop)));
     url =
-      recent.length < page.length
-        ? undefined
-        : response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+      stop === -1 ? response.headers.get("link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1] : undefined;
   }
   return items;
 };
@@ -168,10 +160,15 @@ const fetchIssues = async (repo: string, since: Date): Promise<Issue[]> => {
   }));
 };
 
-// Label, close and merge events on issues and pull requests since then.
+// Label, close and merge events on issues and pull requests since then,
+// newest first.
 const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> =>
   (
-    await listSince<IssueEvent>(`repos/${repo}/issues/events`, since, (event) => event.created_at)
+    await list<IssueEvent>(
+      `repos/${repo}/issues/events`,
+      undefined,
+      (event) => Date.parse(event.created_at) < since.getTime(),
+    )
   ).map((event) => ({
     ...pick(event, ["event", "created_at", "state_reason"]),
     actor: event.actor && pick(event.actor, ["login", "type"]),
@@ -179,27 +176,50 @@ const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> =>
     issue: pick(event.issue, ["number", "html_url"]),
   }));
 
-// Pull requests updated since then. Only one no Factory branch names a
+// Pull requests updated since then, most recently updated first: any closed
+// or merged since then is among them. Only one no implement branch names a
 // Ticket for gets its files read: a `DESIGN.md` PR is known by them.
-const fetchPulls = async (repo: string, since: Date): Promise<PullRequest[]> => {
-  const pulls = await listSince<PullRequest & { updated_at: string }>(
-    `repos/${repo}/pulls?state=all&sort=updated&direction=desc`,
-    since,
-    (pull) => pull.updated_at,
-  );
-  const withFiles: PullRequest[] = [];
+const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> => {
+  const pulls = (
+    await list<Pull & { updated_at: string }>(
+      `repos/${repo}/pulls?state=all&sort=updated&direction=desc`,
+      undefined,
+      (pull) => Date.parse(pull.updated_at) < since.getTime(),
+    )
+  ).map((pull) => ({
+    ...pick(pull, ["number", "html_url", "created_at", "closed_at", "merged_at"]),
+    head: pick(pull.head, ["ref"]),
+  }));
+  const withFiles: Pull[] = [];
+  // One at a time: GitHub limits bursts of requests from one token.
   for (const pull of pulls)
-    withFiles.push({
-      ...pick(pull, ["number", "html_url", "created_at", "merged_at"]),
-      head: { ref: pull.head.ref },
-      files: factoryBranch(pull.head.ref)
-        ? []
-        : (await list<{ filename: string }>(`repos/${repo}/pulls/${pull.number}/files`)).map(
-            ({ filename }) => filename,
-          ),
-    });
+    withFiles.push(
+      implementBranch(pull.head.ref)
+        ? pull
+        : {
+            ...pull,
+            files: (
+              await list<{ filename: string }>(`repos/${repo}/pulls/${pull.number}/files`)
+            ).map(({ filename }) => filename),
+          },
+    );
   return withFiles;
 };
+
+// Commits to the Team's charters, docs/team/, on the default branch since
+// then. A repo with no such folder has none.
+const fetchCharterCommits = async (repo: string, since: Date): Promise<Commit[]> =>
+  (
+    await list<Commit>(
+      `repos/${repo}/commits?path=docs/team&since=${encodeURIComponent(since.toISOString())}`,
+    )
+  ).map((commit) => ({
+    ...pick(commit, ["sha", "html_url"]),
+    commit: {
+      message: commit.commit.message,
+      committer: pick(commit.commit.committer, ["date"]),
+    },
+  }));
 
 // One fetcher for each field of RepoData.
 const FETCHERS: {
@@ -210,6 +230,7 @@ const FETCHERS: {
   issues: fetchIssues,
   events: fetchEvents,
   pulls: fetchPulls,
+  charterCommits: fetchCharterCommits,
   teamLogs: fetchTeamLogs,
 };
 
