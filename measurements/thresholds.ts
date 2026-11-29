@@ -4,6 +4,9 @@
 export const THRESHOLDS = {
   // The same failure cause this many times or more in the 24 hours.
   sameFailureCause: 2,
+  // A passed PR with no decision from Inspector after this many of
+  // Inspector's runs have come due since its verdict.
+  inspectorRunsDue: 1,
   // A bot with no note on the Team log this many minutes after a run it was
   // due has missed it.
   teamLogNoteWithinMinutes: 60,

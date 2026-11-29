@@ -34,7 +34,7 @@ export type Run = {
 export type Comment = IssueComment & { html_url: string };
 
 // A pull request (`GET …/pulls?state=all`), open or closed. `merged_at` is
-// null for one closed unmerged.
+// null for one closed unmerged, and `closed_at` for one still open.
 export type Pull = {
   number: number;
   html_url: string;
@@ -42,6 +42,16 @@ export type Pull = {
   created_at: string;
   closed_at: string | null;
   merged_at: string | null;
+};
+
+// A check-run on a commit a review's verdict read (`GET
+// …/commits/{sha}/check-runs`): CI's jobs, and other apps' checks.
+export type CheckRun = {
+  name: string;
+  head_sha: string;
+  status: string;
+  conclusion: string | null;
+  html_url: string;
 };
 
 // A commit on the default branch that touched the Team's charters
@@ -70,6 +80,7 @@ export type RepoData = {
   runs: Run[];
   comments: Comment[];
   pulls: Pull[];
+  checkRuns: CheckRun[];
   charterCommits: Commit[];
   teamLogs: TeamLogIssue[];
 };

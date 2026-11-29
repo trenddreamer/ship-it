@@ -22,12 +22,15 @@ describe("measurements.md", () => {
       "## Flags",
       `## ${HOME}`,
       "### Factory runs",
+      "### Merge step",
       "### The Team's runs",
       `## ${MARKETPLACE}`,
       "### Factory runs",
+      "### Merge step",
       "### The Team's runs",
       "## All repos",
       "### Factory runs",
+      "### Merge step",
       "### The Team's runs",
       "## Candidates",
       "### Rounds",
@@ -111,11 +114,13 @@ describe("measurements.md", () => {
       }),
     );
 
-    expect(headings(monday).slice(-10, -5)).toEqual([
+    expect(headings(monday).slice(-12, -5)).toEqual([
       "### Factory runs",
+      "### Merge step",
       "### The Team's runs",
       "## Monday's comparison",
       "### Factory runs",
+      "### Merge step",
       "### The Team's runs",
     ]);
     expect(monday).toContain(
@@ -168,5 +173,31 @@ describe("measurements.md", () => {
       ].join("\n"),
     );
     expect(render(measurements)).toContain("Failures by cause in the 24 hours: none.");
+  });
+
+  it("shows a repo's merges and each wait for Inspector", () => {
+    const merges = render(
+      measureAt("2026-11-29T03:30:00Z", {
+        marketplace: repo(MARKETPLACE, {
+          pulls: fixture<Pull[]>("merge-step/fixtures/pulls.json"),
+          comments: fixture<Comment[]>("merge-step/fixtures/pr-comments.json"),
+        }),
+      }),
+    );
+    expect(merges).toContain(
+      [
+        "| Pull requests merged | 4 | 4 |",
+        "| Waits for Inspector ended | 1 | 1 |",
+        "| Longest wait for Inspector | 1 h 45 min | 1 h 45 min |",
+        "| Passing verdicts on red CI | 0 | 0 |",
+        "| Passing verdicts not judged (no CI section) | 4 | 4 |",
+        "",
+        "Waits for Inspector in the week so far:",
+        "",
+        "- [#2](https://github.com/trenddreamer/ship-it-marketplace/pull/2): 1 h 45 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7242719660) to [Owner](https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7244065817)",
+        "",
+        "Passing verdicts on red CI in the week so far: none.",
+      ].join("\n"),
+    );
   });
 });

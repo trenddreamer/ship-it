@@ -3,17 +3,20 @@
 // refuses one without the other.
 import type { Family } from "./family.ts";
 import { type FactoryRuns, factoryRuns } from "./factory-runs/factory-runs.ts";
+import { type MergeStep, mergeStep } from "./merge-step/merge-step.ts";
 import { type TeamLog, teamLog } from "./team-log/team-log.ts";
 
 // What one section holds for one period: each family's counts, by its key.
 // This is what measurements.json carries under `day` and `week`.
 export type Counts = {
   factoryRuns: FactoryRuns;
+  mergeStep: MergeStep;
   teamLog: TeamLog;
 };
 
 export const FAMILIES: { [Key in keyof Counts]: Family<Counts[Key]> } = {
   factoryRuns,
+  mergeStep,
   teamLog,
 };
 
