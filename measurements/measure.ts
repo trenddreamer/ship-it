@@ -3,8 +3,9 @@
 // Its result is exactly what measurements.json holds, and render.ts turns it
 // into measurements.md.
 import type { Data } from "./data.ts";
-import { type Counts, FAMILIES } from "./families.ts";
-import type { Context, Family, Flag } from "./family.ts";
+import { type Comparison, comparison } from "./comparison.ts";
+import { type Counts, families } from "./families.ts";
+import type { Context, Flag } from "./family.ts";
 import { type Period, type Periods, periods } from "./periods.ts";
 import { parseSchedule } from "./schedule.ts";
 
@@ -19,13 +20,10 @@ export type Measurements = {
   repos: (Section & { repo: string })[];
   // Every repo together.
   total: Section;
+  // Only on a Monday: last week against the week before, for every repo
+  // together.
+  comparison?: Comparison;
 };
-
-type AnyFamily = [keyof Counts, Family<unknown>];
-
-// Each family with its key. Its counts' type is lost here, but each family
-// only ever gets back the counts it made.
-export const families = (): AnyFamily[] => Object.entries(FAMILIES) as unknown as AnyFamily[];
 
 const count = (context: Context, repos: readonly string[], period: Period): Counts =>
   Object.fromEntries(
@@ -57,6 +55,7 @@ export const measure = ({
     context,
     data.repos.map(({ repo }) => repo),
   );
+  const compared = comparison(context);
   return {
     now: now.toISOString(),
     periods: context.periods,
@@ -66,5 +65,6 @@ export const measure = ({
     ),
     repos: data.repos.map(({ repo }) => ({ repo, ...section(context, [repo]) })),
     total,
+    ...(compared && { comparison: compared }),
   };
 };
