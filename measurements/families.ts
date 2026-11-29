@@ -4,6 +4,7 @@
 import type { Family } from "./family.ts";
 import { type FactoryRuns, factoryRuns } from "./factory-runs/factory-runs.ts";
 import { type Slots, slots } from "./slots/slots.ts";
+import { type MergeStep, mergeStep } from "./merge-step/merge-step.ts";
 import { type TeamLog, teamLog } from "./team-log/team-log.ts";
 
 // What one section holds for one period: each family's counts, by its key.
@@ -11,12 +12,14 @@ import { type TeamLog, teamLog } from "./team-log/team-log.ts";
 export type Counts = {
   factoryRuns: FactoryRuns;
   slots: Slots;
+  mergeStep: MergeStep;
   teamLog: TeamLog;
 };
 
 export const FAMILIES: { [Key in keyof Counts]: Family<Counts[Key]> } = {
   factoryRuns,
   slots,
+  mergeStep,
   teamLog,
 };
 

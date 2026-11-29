@@ -12,7 +12,9 @@
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
 import * as fs from "node:fs";
+import { verdictCi } from "../.sandcastle/agent-workflows/review/ci-result.ts";
 import type {
+  CheckRun,
   Comment,
   Commit,
   IssueEvent,
@@ -159,6 +161,25 @@ const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> =>
     issue: pick(event.issue, ["number"]),
   }));
 
+// The check-runs on each commit a review's verdict, posted since then,
+// says CI was read on (ci-result.ts reads the verdict's CI section).
+const fetchCheckRuns = async (repo: string, since: Date): Promise<CheckRun[]> => {
+  const shas = new Set(
+    (await fetchComments(repo, since)).flatMap(({ body }) => {
+      const ci = verdictCi(body);
+      return ci && "sha" in ci ? [ci.sha] : [];
+    }),
+  );
+  const checkRuns: CheckRun[] = [];
+  for (const sha of shas)
+    checkRuns.push(
+      ...(await list<CheckRun>(`repos/${repo}/commits/${sha}/check-runs`, "check_runs")).map(
+        (check) => pick(check, ["name", "head_sha", "status", "conclusion", "html_url"]),
+      ),
+    );
+  return checkRuns;
+};
+
 // Pull requests updated since then, most recently updated first: any closed
 // or merged since then is among them.
 const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> =>
@@ -196,6 +217,7 @@ const FETCHERS: {
   comments: fetchComments,
   events: fetchEvents,
   pulls: fetchPulls,
+  checkRuns: fetchCheckRuns,
   charterCommits: fetchCharterCommits,
   teamLogs: fetchTeamLogs,
 };

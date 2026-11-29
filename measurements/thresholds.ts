@@ -11,6 +11,9 @@ export const THRESHOLDS = {
   startsOutsideSlot: 1,
   // Tickets a slot started past its budget, this many or more.
   startsOverBudget: 1,
+  // A passed PR with no decision from Inspector after this many of
+  // Inspector's runs have come due since its verdict.
+  inspectorRunsDue: 1,
   // A bot with no note on the Team log this many minutes after a run it was
   // due has missed it.
   teamLogNoteWithinMinutes: 60,
