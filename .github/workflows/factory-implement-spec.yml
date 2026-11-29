@@ -492,7 +492,7 @@ jobs:
           fi
 
       - name: Read the ticket and its spec
-        # Only fetches; the next step filters, without the token. REST, for a
+        # Only fetches; the next step writes the page, without the token. REST, for a
         # bot's full `<slug>[bot]` login.
         env:
           GH_TOKEN: ${{ steps.factory.outputs.home-token }}
@@ -504,26 +504,18 @@ jobs:
           gh issue view "$SPEC" -R "$HOME_REPO" --json number,title,body \
             --jq '"# Spec: " + .title + "\n\n" + .body' > /tmp/spec.md
 
-      - name: Keep the comments that may steer the agent
-        # The same filter as factory-implement.yml:
-        # .sandcastle/agent-workflows/shared/steering-comments.ts, run from the
-        # Home repo's clone.
+      - name: Write the ticket the agent reads
+        # The same page as factory-implement.yml writes, without the token:
+        # .sandcastle/agent-workflows/shared/ticket-spec.ts.
         env:
           FACTORY_BOT: ${{ steps.factory.outputs.bot-login }}
         run: |
           set -euo pipefail
           factory="$RUNNER_TEMP/factory"
           "$factory/node_modules/.bin/tsx" \
-            "$factory/.sandcastle/agent-workflows/shared/keep-steering-comments.ts" "$FACTORY_BOT" \
-            < /tmp/all-comments.json > /tmp/comments.json
+            "$factory/.sandcastle/agent-workflows/shared/write-ticket-spec.ts" \
+            "$HOME_REPO" "$FACTORY_BOT" /tmp/ticket.json /tmp/all-comments.json > /tmp/ticket.md
           rm /tmp/all-comments.json
-          jq -r --slurpfile comments /tmp/comments.json '
-            "# " + .title + "\n\n" + .body
-            + (if ($comments[0] | length) > 0
-               then "\n\n## Comments\n"
-                 + ([$comments[0][] | "\n### " + .author + " (" + .createdAt + ")\n\n" + .body + "\n"] | join(""))
-               else "" end)
-          ' /tmp/ticket.json > /tmp/ticket.md
           cat /tmp/ticket.md
 
       - name: Build the ticket

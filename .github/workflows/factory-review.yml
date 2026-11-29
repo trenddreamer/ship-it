@@ -278,7 +278,7 @@ jobs:
         #    PR opened is not blamed on the PR.
         # 2. The standards: CODING_STANDARDS.md, in the checkout.
         # 3. The spec: this, and the next step.
-        # This step only fetches, with `gh`. The next one filters, without
+        # This step only fetches, with `gh`. The next one writes the page, without
         # the token. REST, not `gh issue view --json comments`: only REST
         # gives a bot's full `<slug>[bot]` login and says it is a bot.
         env:
@@ -289,33 +289,25 @@ jobs:
           gh api --paginate "repos/$HOME_REPO/issues/$TICKET/comments" --jq '.[]' \
             | jq -s . > /tmp/all-comments.json
 
-      - name: Keep the comments that may steer the review
+      - name: Write the spec the review reads
         # The Ticket's Decisions are part of the spec: explore's findings, and
         # the answers the Owner (or a Team role, through his account) gave to
         # its questions. Without them the review undid Decisions it couldn't
-        # see, and asked again what they had settled (#91). The same filter
-        # implement and explore use: a comment from someone with write access
-        # to the Home repo, or from the Factory's own bot. The Factory's status
-        # lines are dropped, and every comment implement posts is one, so
-        # nothing the implementer wrote reaches the review.
-        # The rule and its tests:
-        # .sandcastle/agent-workflows/shared/steering-comments.ts.
+        # see, and asked again what they had settled (#91). The same page
+        # implement reads, written without the token. Every comment implement
+        # posts is a status line, which the page leaves out, so nothing the
+        # implementer wrote reaches the review.
+        # The rules and their tests:
+        # .sandcastle/agent-workflows/shared/ticket-spec.ts.
         env:
           FACTORY_BOT: ${{ steps.factory.outputs.bot-login }}
         run: |
           set -euo pipefail
           factory="$RUNNER_TEMP/factory"
           "$factory/node_modules/.bin/tsx" \
-            "$factory/.sandcastle/agent-workflows/shared/keep-steering-comments.ts" "$FACTORY_BOT" \
-            < /tmp/all-comments.json > /tmp/comments.json
+            "$factory/.sandcastle/agent-workflows/shared/write-ticket-spec.ts" \
+            "$HOME_REPO" "$FACTORY_BOT" /tmp/ticket.json /tmp/all-comments.json > /tmp/review-spec.md
           rm /tmp/all-comments.json
-          jq -r --arg home "$HOME_REPO" --slurpfile comments /tmp/comments.json '
-            "# Ticket " + $home + "#" + (.number|tostring) + ": " + .title + "\n\n" + .body
-            + (if ($comments[0] | length) > 0
-               then "\n\n## Comments\n"
-                 + ([$comments[0][] | "\n### " + .author + " (" + .createdAt + ")\n\n" + .body + "\n"] | join(""))
-               else "" end)
-          ' /tmp/ticket.json > /tmp/review-spec.md
           cat /tmp/review-spec.md
 
       - name: Install the Enrolled repo (the Contract's install)
