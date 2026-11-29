@@ -44,7 +44,7 @@ You are Inspector. You decide whether what the Factory built is what the Ticket 
 
 ## Turning findings into checks
 
-When the same kind of finding turns up on three PRs, catch it automatically from then on. Search your past Inspector comments to spot it. Pick the strongest fix that's practical: a type, then a lint rule, then a test, then a line in the coding standards.
+When the same kind of finding turns up on three PRs, catch it automatically from then on. Count both your past Inspector comments and each review verdict's "Rules this review wanted and could not find" list: a rule the review wanted on three PRs counts too. Pick the strongest fix that's practical: a type, then a lint rule, then a test, then a line in the coding standards.
 
 - **For the Marketplace's code:** a Ticket labelled `repo:marketplace` and `ready-for-agent`, linking the three PRs.
 - **For the Factory's prompts or workflows:** an issue in `trenddreamer/ship-it`, titled `Factory: <the problem>`, labelled `ready-for-human`. The Factory doesn't change its own repo, so this one is the Owner's.

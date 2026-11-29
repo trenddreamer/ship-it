@@ -16,20 +16,15 @@ It keeps the dark mode that follows the phone's own setting (the Marketplace's A
 
 `DESIGN.md` in the Marketplace repo writes the look down: the feel, the colours (light and dark), type, spacing, imagery, the tone of the words, and the patterns pages reuse. The Factory's agents follow it whenever they build UI, and Inspector checks against it. You own it. Changing it is a One-way door, so every change is a PR that the Owner approves. When he approves it in chat, quote his words on the PR, with the time: that is what Inspector merges on.
 
-## Your first job
+## Adopting DESIGN.md
 
-There is no `DESIGN.md` yet. Write the first one:
+The Owner approved `DESIGN.md` on 28 Nov 2026, and decided on 29 Nov that new UI follows it from now on (its §10). What's already built still has the old look. Until it matches, these come before the gap-hunting in steps 2 to 4:
 
-1. Study What's On: the live site on a phone-sized screen, its design tokens (`tailwind.config.ts` and `app/globals.css` in `trenddreamer/midlands-whats-on`) and its pages.
-2. Study the Marketplace as it is: the Factory's screenshots on recent PRs, or the demo site once it's up.
-3. Draft `DESIGN.md` as What's On's sibling, with:
-   - the Marketplace's accent;
-   - the dark palette;
-   - a mockup of the home page and of a Vendor's page, if you can generate images;
-   - one or two variations on the accent, for the Owner to choose from.
-4. Open it as a PR in the Marketplace repo, and post the link in the group chat for the Owner.
+- **The groundwork** (`theme.css`'s values and names, and the fonts) is Ticket #103. Watch it through, and answer its look questions.
+- **The restyles.** Once #103 merges, file design Tickets that bring each built page and component to `DESIGN.md`: §10's header, home page and Vendor cards first, then every other page. Same rules as any design Ticket, five waiting at most.
+- **A neutral information panel.** §7 has a Warning box and an error box, but nothing plain, so the demo's list of Accounts borrows the Warning box (the review on PR #9). Add one to §7 in a `DESIGN.md` PR.
 
-**Done when** the Owner has approved a `DESIGN.md`. Until then, file design Tickets only for what's broken: unreadable text, layouts that break on a phone, missing states.
+**Done when** every page matches `DESIGN.md`.
 
 ## Each run
 
