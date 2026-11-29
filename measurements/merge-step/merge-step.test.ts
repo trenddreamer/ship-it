@@ -244,6 +244,40 @@ describe("The merge step", () => {
       expect(measurements.flags).toEqual([WAITING]);
     });
 
+    it("is flagged when Inspector decided only before the verdict, whatever came after it", () => {
+      // Made up: a decision on PR #12 before its verdict, and Claude Code's
+      // comment after it.
+      const earlier: Comment = {
+        ...recorded("7250828265"),
+        html_url: `https://github.com/${MARKETPLACE}/pull/12#issuecomment-7250000000`,
+        created_at: "2026-11-29T15:00:00Z",
+        body: "**Inspector: send back at `269403af132ff4950ead68dcfc8029db77af3d98`**\n\n— Inspector (Marketplace Team)",
+      };
+      const later: Comment = {
+        ...recorded("7253376654"),
+        html_url: `https://github.com/${MARKETPLACE}/pull/12#issuecomment-7260000002`,
+        created_at: "2026-11-29T16:00:00Z",
+      };
+      const measurements = measureAt(MONDAY_MORNING, {
+        marketplace: waiting([...COMMENTS, earlier, later]),
+      });
+
+      expect(measurements.flags).toEqual([WAITING]);
+    });
+
+    it("counts only Inspector's runs, not another bot's", () => {
+      // Made up: PR #12's verdict at 12:31 SAST, measured at 16:30. Lead
+      // and the Designer were due at 13:00; Inspector not until 16:45.
+      const verdict: Comment = { ...recorded("7257962634"), created_at: "2026-11-29T10:31:00Z" };
+      const measurements = measureAt("2026-11-29T14:30:00Z", {
+        marketplace: waiting(
+          COMMENTS.map((comment) => (comment.html_url === verdict.html_url ? verdict : comment)),
+        ),
+      });
+
+      expect(measurements.flags).toEqual([]);
+    });
+
     it("isn't flagged before Inspector's next run is due", () => {
       // 21:30 SAST on Sunday.
       const measurements = measureAt("2026-11-29T19:30:00Z", { marketplace: waiting(COMMENTS) });
