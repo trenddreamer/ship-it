@@ -22,10 +22,13 @@ describe("measurements.md", () => {
       "## Flags",
       `## ${HOME}`,
       "### Factory runs",
+      "### The Team's runs",
       `## ${MARKETPLACE}`,
       "### Factory runs",
+      "### The Team's runs",
       "## All repos",
       "### Factory runs",
+      "### The Team's runs",
       "## Candidates",
       "### Rounds",
       "### Reviews against a Decision",
@@ -108,10 +111,12 @@ describe("measurements.md", () => {
       }),
     );
 
-    expect(headings(monday).slice(-8, -5)).toEqual([
+    expect(headings(monday).slice(-10, -5)).toEqual([
       "### Factory runs",
+      "### The Team's runs",
       "## Monday's comparison",
       "### Factory runs",
+      "### The Team's runs",
     ]);
     expect(monday).toContain(
       [

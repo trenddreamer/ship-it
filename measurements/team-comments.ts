@@ -1,23 +1,24 @@
-// The Team's own comment formats, from its charters (docs/team/). The Team
-// writes them through the Owner's account, and no Factory code writes or
-// reads them, so their readers live here, with the Measurements. They are
-// tested through `measure`, by the families and the candidates that use them.
+// Readers of the Marketplace Team's own comment formats (docs/team/README.md).
+// No Factory code writes these, so they live here rather than with the
+// Factory's parsers.
 
-export const ROLES = ["Scout", "Lead", "Designer", "Chief", "Inspector"] as const;
-export type Role = (typeof ROLES)[number];
+export type Role = "Scout" | "Lead" | "Designer" | "Chief" | "Inspector";
 
-// Who signed a comment (docs/team/README.md, "Trust"): its last non-empty
-// line is `— <Role> (Marketplace Team)` from a Team bot, or `— Claude Code`
-// from the Owner's Claude Code session. Undefined for a comment with
-// neither, which from the Owner's account is the Owner's own.
+// Who signed a comment: a Team bot's role, "Claude Code" for the Owner's
+// Claude Code session, or undefined for an unsigned comment (the Owner's).
+// The signature is the last non-empty line, `— <Role> (Marketplace Team)`
+// or `— Claude Code`, after an em dash.
 export const signature = (body: string): Role | "Claude Code" | undefined => {
-  const last = body
-    .split("\n")
-    .map((line) => line.trim())
-    .findLast((line) => line !== "");
+  const last = body.trimEnd().split("\n").at(-1)?.trim() ?? "";
   if (last === "— Claude Code") return "Claude Code";
-  return ROLES.find((role) => last === `— ${role} (Marketplace Team)`);
+  return last.match(/^— (Scout|Lead|Designer|Chief|Inspector) \(Marketplace Team\)$/)?.[1] as
+    Role | undefined;
 };
+
+// The run a bot's note on the Team log is for: its first line, `Run: <run>`,
+// named as in docs/team/schedule.yml.
+export const runNoted = (body: string): string | undefined =>
+  body.split("\n")[0]?.match(/^Run:\s*(.+?)\s*$/)?.[1];
 
 // What Inspector decided (docs/team/inspector.md, "Record it"; "Send
 // back"), from a comment's first line: `**Inspector: <decision> at

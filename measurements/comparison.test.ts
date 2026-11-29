@@ -54,7 +54,9 @@ describe("Monday's comparison", () => {
       }),
     });
 
-    expect(measurements.comparison?.measures).toEqual([
+    expect(
+      measurements.comparison?.measures.filter(({ family }) => family === "Factory runs"),
+    ).toEqual([
       { family: "Factory runs", measure: "Explore runs", weekBefore: 0, lastWeek: 2 },
       { family: "Factory runs", measure: "Explore runs failed", weekBefore: 0, lastWeek: 1 },
       { family: "Factory runs", measure: "Explore minutes", weekBefore: 0, lastWeek: 2.2 },
