@@ -1,5 +1,8 @@
 {
   "enabledPlugins": {
     "mattpocock-skills@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": ["Bash(actionlint:*)", "Bash(shellcheck:*)", "Bash(npm run lint:workflows)"]
   }
 }
