@@ -8,6 +8,12 @@ Review it with the `code-review` skill:
 - standards: CODING_STANDARDS.md, if this repository has one, and, for a
   change that shows in the UI, DESIGN.md, if it has one
 
+The spec is the ticket and the comments under it: explore's findings, and
+the **Decisions** that answer its questions. A Decision amends the ticket:
+where the two differ, the later one is the spec. Behaviour a Decision
+settled is decided. When you think a Decision is wrong, leave a finding
+that names it; the code stays as the Decision says.
+
 A split that the repository's own file-size limit forced (a pre-commit hook,
 say) is in scope for any ticket: tell both axes so. Check moved code with
 `git diff --color-moved=plain --color-moved-ws=allow-indentation-change origin/{{BASE_REF}}...HEAD`,
