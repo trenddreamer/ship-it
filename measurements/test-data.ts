@@ -21,6 +21,7 @@ export const repo = (name: string, data: Partial<Omit<RepoData, "repo">> = {}): 
   repo: name,
   runs: [],
   comments: [],
+  teamLogs: [],
   ...data,
 });
 
