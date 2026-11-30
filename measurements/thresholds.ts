@@ -21,4 +21,7 @@ export const THRESHOLDS = {
   // A bot with no note on the Team log this many minutes after a run it was
   // due has missed it.
   teamLogNoteWithinMinutes: 60,
+  // This week's Team log not open this many minutes after Monday 00:00 SAST,
+  // when the workflow opens it.
+  teamLogOpenWithinMinutes: 60,
 };

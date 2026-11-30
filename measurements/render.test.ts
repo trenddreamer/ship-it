@@ -109,7 +109,20 @@ describe("measurements.md", () => {
 
   it("says when there are no Flags", () => {
     // The nine Tickets waiting on 29 Nov: a ready queue that raises no Flag.
-    const home = repo(HOME, { issues: fixture<Issue[]>("team-work/fixtures/home-issues.json") });
+    // Made up: the week's Team log, opened late, on Sunday at 05:00 SAST, so
+    // no run of the 24 hours was due on it.
+    const home = repo(HOME, {
+      issues: fixture<Issue[]>("team-work/fixtures/home-issues.json"),
+      teamLogs: [
+        {
+          number: 131,
+          title: "Team log: week of 23 Nov 2026",
+          html_url: `https://github.com/${HOME}/issues/131`,
+          created_at: "2026-11-29T03:00:00Z",
+          comments: [],
+        },
+      ],
+    });
 
     expect(render(measureAt("2026-11-29T03:30:00Z", { home }))).toContain("## Flags\n\nNone.\n");
   });

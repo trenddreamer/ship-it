@@ -18,17 +18,39 @@ const note = (role: string, run: string, created_at: string): Comment => ({
   body: `Run: ${run}\nNothing to do.\n\n— ${role} (Marketplace Team)`,
 });
 
-// Made up: a Team log as the workflow opens it, on Monday 23 Nov at 00:00
-// SAST. The tests' notes all go on it, whatever their week.
-const teamLog = (comments: Comment[]): TeamLogIssue => ({
-  number: 131,
-  title: "Team log: week of 23 Nov 2026",
-  html_url: `https://github.com/${HOME}/issues/131`,
-  created_at: "2026-11-22T22:00:04Z",
-  comments,
-});
+// Made up: the Team logs as the workflow opens them, at 00:00 SAST on Monday
+// 23 Nov (#131) and Monday 30 Nov (#140).
+const WEEK_OF_23_NOV = "2026-11-22T22:00:04Z";
+const WEEK_OF_30_NOV = "2026-11-29T22:00:04Z";
+const teamLog = (opened: string, comments: Comment[]): TeamLogIssue => {
+  const number = opened === WEEK_OF_23_NOV ? 131 : 140;
+  return {
+    number,
+    title: `Team log: week of ${opened === WEEK_OF_23_NOV ? "23" : "30"} Nov 2026`,
+    html_url: `https://github.com/${HOME}/issues/${number}`,
+    created_at: opened,
+    comments,
+  };
+};
 
-const home = (comments: Comment[]) => repo(HOME, { teamLogs: [teamLog(comments)] });
+// Both weeks' Team logs, each note on the one open when it was made, as a
+// bot makes it.
+const home = (comments: Comment[]) =>
+  repo(HOME, {
+    teamLogs: [
+      teamLog(
+        WEEK_OF_23_NOV,
+        comments.filter(({ created_at }) => created_at < WEEK_OF_30_NOV),
+      ),
+      teamLog(
+        WEEK_OF_30_NOV,
+        comments.filter(({ created_at }) => created_at >= WEEK_OF_30_NOV),
+      ),
+    ],
+  });
+const LOG_131 = `https://github.com/${HOME}/issues/131`;
+const LOG_140 = `https://github.com/${HOME}/issues/140`;
+const NO_LOG = "No Team log";
 
 // Wednesday 2 Dec 2026, 05:30 SAST: the 24 hours are from Tuesday 05:00.
 const WEDNESDAY_MORNING = "2026-12-02T03:30:00Z";
@@ -95,7 +117,7 @@ describe("The Team's schedule against the Team log", () => {
     expect(measurements.flags).toContainEqual({
       flag: "Bot missing from the Team log",
       text: "Lead has no note on the Team log within 60 minutes of 1 run it was due: triage at Tue 1 Dec 06:00.",
-      links: [`https://github.com/${HOME}/issues/131`],
+      links: [LOG_140],
     });
   });
 
@@ -221,14 +243,14 @@ describe("The Team's schedule against the Team log", () => {
     expect(measurements.flags).toContainEqual({
       flag: "Bot missing from the Team log",
       text: "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Tue 1 Dec 06:00, triage at Tue 1 Dec 13:00.",
-      links: [`https://github.com/${HOME}/issues/131`],
+      links: [LOG_140],
     });
   });
 
   it("does not count the runs due before the first Team log was opened", () => {
     // Made up: the first Team log, opened on Monday 30 Nov at 00:00 SAST.
     const first = repo(HOME, {
-      teamLogs: [{ ...teamLog([]), created_at: "2026-11-29T22:00:04Z" }],
+      teamLogs: [teamLog(WEEK_OF_30_NOV, [])],
     });
 
     // Measured on Monday at 05:30: Inspector's run at 02:45 on Monday, not
@@ -241,6 +263,72 @@ describe("The Team's schedule against the Team log", () => {
     });
     expect(flagged(measureAt(SUNDAY_MORNING, { home: first }), MISSING)).toEqual([]);
     expect(flagged(measureAt(SUNDAY_MORNING, {}), MISSING)).toEqual([]);
+  });
+
+  it("counts a note only on the Team log of the week the run was due", () => {
+    // Lead's triage due Monday 30 Nov at 06:00 SAST, noted at 06:20 on last
+    // week's log, then on this week's.
+    const lead = note("Lead", "triage", "2026-11-30T04:20:00Z");
+    const onLastWeeks = repo(HOME, {
+      teamLogs: [teamLog(WEEK_OF_23_NOV, [lead]), teamLog(WEEK_OF_30_NOV, [])],
+    });
+    const onThisWeeks = repo(HOME, {
+      teamLogs: [teamLog(WEEK_OF_23_NOV, []), teamLog(WEEK_OF_30_NOV, [lead])],
+    });
+
+    expect(bot(measureAt(WEDNESDAY_MORNING, { home: onLastWeeks }), "lead", "week")?.ran).toBe(0);
+    expect(bot(measureAt(WEDNESDAY_MORNING, { home: onThisWeeks }), "lead", "week")?.ran).toBe(1);
+  });
+
+  it("links the Team log of the week a missed run was due", () => {
+    // Monday 30 Nov, 05:30 SAST: the 24 hours hold Sunday's runs, on last
+    // week's log, and Monday's 02:45 inspection, on this week's.
+    const measurements = measureAt("2026-11-30T03:30:00Z", { home: home([]) });
+
+    expect(flagged(measurements, MISSING)).toContainEqual(
+      expect.objectContaining({
+        text: expect.stringMatching(/^Inspector /),
+        links: [LOG_131, LOG_140],
+      }),
+    );
+    expect(flagged(measurements, MISSING)).toContainEqual(
+      expect.objectContaining({ text: expect.stringMatching(/^Lead /), links: [LOG_131] }),
+    );
+  });
+
+  it("flags no Team log for the week, once, instead of every run due in it", () => {
+    // Wednesday 2 Dec with only last week's log: Tuesday's runs had no log
+    // to be noted on.
+    const measurements = measureAt(WEDNESDAY_MORNING, {
+      home: repo(HOME, { teamLogs: [teamLog(WEEK_OF_23_NOV, [])] }),
+    });
+
+    expect(flagged(measurements, NO_LOG)).toEqual([
+      {
+        flag: NO_LOG,
+        text: "This week's Team log, `Team log: week of 30 Nov 2026`, isn't open, so the runs due this week can't be noted, and none is counted as missed.",
+        links: [`https://github.com/${HOME}/actions/workflows/measurements.yml`],
+      },
+    ]);
+    expect(flagged(measurements, MISSING)).toEqual([]);
+    expect(bot(measurements, "lead", "day")).toEqual({ bot: "lead", due: 0, ran: 0, missed: [] });
+  });
+
+  it("doesn't flag no Team log while this week's is open, or in its first hour", () => {
+    expect(flagged(measureAt(WEDNESDAY_MORNING, { home: home([]) }), NO_LOG)).toEqual([]);
+    // Monday 30 Nov, 00:59 SAST, with no log yet; and at 01:00.
+    const lastWeeks = repo(HOME, { teamLogs: [teamLog(WEEK_OF_23_NOV, [])] });
+    expect(flagged(measureAt("2026-11-29T22:59:00Z", { home: lastWeeks }), NO_LOG)).toEqual([]);
+    expect(flagged(measureAt("2026-11-29T23:00:00Z", { home: lastWeeks }), NO_LOG)).toHaveLength(1);
+  });
+
+  it("doesn't take another week's Team log, or one opened after now, for this week's", () => {
+    // Made up: the 30 Nov log opened only on Wednesday at 06:00 SAST.
+    const late = repo(HOME, {
+      teamLogs: [{ ...teamLog(WEEK_OF_30_NOV, []), created_at: "2026-12-02T04:00:00Z" }],
+    });
+
+    expect(flagged(measureAt(WEDNESDAY_MORNING, { home: late }), NO_LOG)).toHaveLength(1);
   });
 
   it("shows each bot's runs in a table, and the runs it missed", () => {
