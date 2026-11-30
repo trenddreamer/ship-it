@@ -122,5 +122,25 @@ describe("wantedRules", () => {
 
   it("finds none in a verdict with no such list", () => {
     expect(wantedRules("## Standards: PASS\n- `abc123`: fixed.\n")).toEqual([]);
+    expect(wantedRules("- `abc123`: fixed.\n## Standards: PASS\n")).toEqual([]);
+  });
+
+  it("reads a list that ends the verdict, with no line after it", () => {
+    expect(wantedRules(withRules("- Wanted.", "- Also wanted.").trimEnd())).toEqual([
+      "Wanted.",
+      "Also wanted.",
+    ]);
+  });
+
+  it("ends the list only at a line that starts a heading or is the footer's `---`", () => {
+    expect(
+      wantedRules(withRules("- A rule on `## ` headings.", "-----", "- A rule after a rule.")),
+    ).toEqual(["A rule on `## ` headings.", "A rule after a rule."]);
+  });
+
+  it("keeps a rule that only mentions none, and trims each item", () => {
+    expect(
+      wantedRules(withRules("- None of the modules share fixtures.", "- Use none", "-   None.  ")),
+    ).toEqual(["None of the modules share fixtures.", "Use none"]);
   });
 });

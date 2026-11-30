@@ -8,6 +8,6 @@ export type ImplementBranch = { ticket: number; run: number };
 const BRANCH = /^agent\/issue-(\d+)-(\d+)(?:-\d+)?$/;
 
 export const implementBranch = (ref: string): ImplementBranch | undefined => {
-  const [, ticket, run] = BRANCH.exec(ref) ?? [];
-  return ticket && run ? { ticket: Number(ticket), run: Number(run) } : undefined;
+  const branch = BRANCH.exec(ref);
+  return branch ? { ticket: Number(branch[1]), run: Number(branch[2]) } : undefined;
 };
