@@ -57,10 +57,11 @@ routines:
     - run: design
       days: [mon, tue, wed, thu, fri, sat, sun]
       times: ["06:00", "13:00"]
-    # The weekly walk through the whole journey. It has no set time.
+    # The weekly walk through the whole journey, after the 13:00 design run,
+    # so its three weakest moments reach the group chat in the Owner's day.
     - run: journey walk
       days: [wed]
-      times: []
+      times: ["13:30"]
   chief:
     - run: slot
       at: slots
