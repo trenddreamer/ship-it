@@ -5,8 +5,8 @@
 // Ideas and Tickets in the Home repo, where they are filed, and PRs in the
 // repo they merge into.
 import { implementBranch } from "../../.sandcastle/agent-workflows/implement/branch.ts";
-import type { Issue, IssueEvent, RepoData } from "../data.ts";
-import type { Context, Family, Flag, Scope } from "../family.ts";
+import type { Issue, IssueEvent } from "../data.ts";
+import { type Family, type Flag, type Scope, repoData, reposIn } from "../family.ts";
 import { within } from "../periods.ts";
 import { THRESHOLDS } from "../thresholds.ts";
 import { renderTeamWork } from "./render.ts";
@@ -66,15 +66,9 @@ const declined = (events: IssueEvent[], issue: Issue | undefined): string | unde
   return wasIdea ? close.created_at : undefined;
 };
 
-const inScope = ({ context, repos }: Scope): RepoData[] =>
-  context.data.repos.filter(({ repo }) => repos.includes(repo));
-
-const homeIssues = (context: Context): Issue[] =>
-  context.data.repos.find(({ repo }) => repo === context.data.home)?.issues ?? [];
-
 const count = (scope: Scope): TeamWork => {
   const { period } = scope;
-  const repos = inScope(scope);
+  const repos = reposIn(scope);
   // The issues whose rule gives a time in the period.
   const at = (rule: (events: IssueEvent[], issue: Issue | undefined) => string | undefined) =>
     repos.flatMap(({ events, issues }) =>
@@ -88,8 +82,8 @@ const count = (scope: Scope): TeamWork => {
       }),
     );
   const designTickets = new Set(
-    homeIssues(scope.context)
-      .filter((issue) => hasLabel(issue, "design"))
+    repoData(scope.context, scope.context.data.home)
+      .issues.filter((issue) => hasLabel(issue, "design"))
       .map(({ number }) => number),
   );
   const pulls = repos.flatMap(({ pulls: repoPulls }) => repoPulls);

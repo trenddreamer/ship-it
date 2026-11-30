@@ -9,8 +9,9 @@ import {
 } from "../../.sandcastle/agent-workflows/review/ci-result.ts";
 import { verdictOutcome } from "../../.sandcastle/agent-workflows/review/verdict.ts";
 import type { CheckRun, Comment, RepoData } from "../data.ts";
-import type { Context, Family, Flag, Scope } from "../family.ts";
+import { type Context, type Family, type Flag, type Scope, reposIn } from "../family.ts";
 import { type Period, within } from "../periods.ts";
+import { minutesBetween, sast } from "../sast.ts";
 import { dueRuns } from "../schedule-times.ts";
 import { inspectorDecision } from "../team-comments.ts";
 import { THRESHOLDS } from "../thresholds.ts";
@@ -59,9 +60,6 @@ const byPullRequest = (comments: Comment[]): Map<string, Comment[]> => {
   }
   return pulls;
 };
-
-const minutesBetween = (from: string, to: string): number =>
-  Math.round((Date.parse(to) - Date.parse(from)) / 60_000);
 
 // A verdict that passes waits for Inspector; one that asks for changes
 // ends that wait, as the pull request is no longer passed. A comment that
@@ -133,8 +131,9 @@ const verdictsOnCi = (
   };
 };
 
-const count = ({ context, repos, period }: Scope): MergeStep => {
-  const data = context.data.repos.filter(({ repo }) => repos.includes(repo));
+const count = (scope: Scope): MergeStep => {
+  const { period } = scope;
+  const data = reposIn(scope);
   const onCi = data.map((repo) => verdictsOnCi(repo, period));
   return {
     merged: data
@@ -152,10 +151,6 @@ const count = ({ context, repos, period }: Scope): MergeStep => {
 
 // `owner/repo#n`, from a pull request's URL.
 const reference = (pr: string): string => pr.replace(/^https:\/\/github\.com\/(.*)\/pull\//, "$1#");
-
-// "2026-11-29 21:45 SAST".
-const sast = (time: string): string =>
-  `${new Date(Date.parse(time) + 2 * 60 * 60_000).toISOString().slice(0, 16).replace("T", " ")} SAST`;
 
 // Each open pull request whose last verdict passed it, with no decision
 // from Inspector since, after THRESHOLDS.inspectorRunsDue of Inspector's

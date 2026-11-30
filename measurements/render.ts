@@ -8,8 +8,7 @@ import type { Comparison } from "./comparison.ts";
 import { families } from "./families.ts";
 import type { Flag } from "./family.ts";
 import type { Measurements, Section } from "./measure.ts";
-
-const SAST = "Africa/Johannesburg";
+import { TIME_ZONE as SAST } from "./sast.ts";
 
 const dayName = new Intl.DateTimeFormat("en-GB", {
   timeZone: SAST,

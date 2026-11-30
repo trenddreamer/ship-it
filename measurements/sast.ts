@@ -21,8 +21,9 @@ const DAY_AND_TIME = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
-// A GitHub timestamp as SAST, as the report says it: "Tue 1 Dec 17:40". en-GB
-// puts a comma after the weekday and before the time.
+// A GitHub timestamp as SAST, as the report says it: "Tue 1 Dec 17:40". A
+// slot is named by its start: "Tue 1 Dec 17:00". en-GB puts a comma after
+// the weekday and before the time.
 export const sast = (time: string): string =>
   DAY_AND_TIME.format(new Date(time)).replaceAll(",", "");
 

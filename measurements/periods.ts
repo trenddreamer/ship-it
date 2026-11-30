@@ -1,6 +1,8 @@
 // The stretches of time the Measurements count over. Every boundary is in
 // South African time (SAST, UTC+2, with no daylight saving), whatever the
 // time zone of the machine that runs them.
+import { DAY, HOUR, SAST, WEEK } from "./sast.ts";
+
 export type Period = { start: string; end: string };
 
 export type Periods = {
@@ -17,10 +19,6 @@ export type Periods = {
   candidates: Period;
 };
 
-const HOUR = 60 * 60 * 1000;
-const DAY = 24 * HOUR;
-const WEEK = 7 * DAY;
-const SAST = 2 * HOUR;
 const DAY_ENDS = 5 * HOUR;
 
 // The arithmetic is on SAST times written as if they were UTC.

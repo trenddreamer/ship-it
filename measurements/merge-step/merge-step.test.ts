@@ -273,7 +273,7 @@ describe("The merge step", () => {
       repo(MARKETPLACE, { pulls: open, comments, checkRuns: CHECK_RUNS });
     const WAITING = {
       flag: "Passed PR waiting for Inspector",
-      text: `${MARKETPLACE}#12 passed review and still waits for Inspector after its run due at 2026-11-29 21:45 SAST.`,
+      text: `${MARKETPLACE}#12 passed review and still waits for Inspector after its run due at Sun 29 Nov 21:45.`,
       links: [
         `https://github.com/${MARKETPLACE}/pull/12`,
         `https://github.com/${MARKETPLACE}/pull/12#issuecomment-7257962634`,

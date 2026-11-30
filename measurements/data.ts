@@ -115,6 +115,20 @@ export type RepoData = {
   teamLogs: TeamLogIssue[];
 };
 
+// A repo with no data. A family that adds a field to RepoData adds its
+// empty default here.
+export const emptyRepo = (repo: string): RepoData => ({
+  repo,
+  runs: [],
+  comments: [],
+  issues: [],
+  events: [],
+  pulls: [],
+  checkRuns: [],
+  charterCommits: [],
+  teamLogs: [],
+});
+
 // `home` is the Home repo, where the Tickets are. It is in `repos` too.
 export type Data = {
   home: string;

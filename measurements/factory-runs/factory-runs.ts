@@ -3,7 +3,7 @@
 import { statusRuns } from "../../.sandcastle/agent-workflows/shared/status-comment.ts";
 import { usageLimit } from "../../.sandcastle/agent-workflows/shared/usage-limit.ts";
 import type { Comment, Job, Run } from "../data.ts";
-import type { Context, Family, Flag, Scope } from "../family.ts";
+import { type Context, type Family, type Flag, type Scope, reposIn } from "../family.ts";
 import { within } from "../periods.ts";
 import { THRESHOLDS } from "../thresholds.ts";
 import { renderFactoryRuns } from "./render.ts";
@@ -104,12 +104,11 @@ const failures = (
     .toSorted((a, b) => b.runs.length - a.runs.length);
 };
 
-const count = ({ context, repos, period }: Scope): FactoryRuns => {
-  const runs = context.data.repos
-    .filter(({ repo }) => repos.includes(repo))
-    .flatMap(({ repo, runs: repoRuns }) =>
-      repoRuns.filter((run) => within(period, run.created_at)).map((run) => ({ repo, run })),
-    );
+const count = (scope: Scope): FactoryRuns => {
+  const { context, period } = scope;
+  const runs = reposIn(scope).flatMap(({ repo, runs: repoRuns }) =>
+    repoRuns.filter((run) => within(period, run.created_at)).map((run) => ({ repo, run })),
+  );
   const factory = runs.flatMap(({ repo, run }) => {
     const kind = kindOf(run);
     return kind ? [{ repo, run, kind }] : [];

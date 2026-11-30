@@ -3,7 +3,7 @@
 // its recorded data, and is listed in families.ts. `measure` counts every
 // family for each repo and for all repos together, over each period, and the
 // renderer shows each in turn.
-import type { Data } from "./data.ts";
+import { type Data, type RepoData, emptyRepo } from "./data.ts";
 import type { Period, Periods } from "./periods.ts";
 import type { Schedule } from "./schedule.ts";
 
@@ -15,6 +15,14 @@ export type Context = { data: Data; schedule: Schedule; now: Date; periods: Peri
 // across repos (a run in an Enrolled repo is reported on a Ticket in the Home
 // repo).
 export type Scope = { context: Context; repos: readonly string[]; period: Period };
+
+// The data of the repos a count covers.
+export const reposIn = ({ context, repos }: Pick<Scope, "context" | "repos">): RepoData[] =>
+  context.data.repos.filter(({ repo }) => repos.includes(repo));
+
+// One repo's data, empty when there is none.
+export const repoData = (context: Context, name: string): RepoData =>
+  context.data.repos.find(({ repo }) => repo === name) ?? emptyRepo(name);
 
 // A Measurement past its threshold (GLOSSARY.md, "Flag"). `links` lead to
 // what raised it.

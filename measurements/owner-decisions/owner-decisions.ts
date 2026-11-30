@@ -5,8 +5,9 @@
 // chat. A question on a PR with no Ticket (a `DESIGN.md` PR) counts in the
 // PR's repo.
 import type { Comment, IssueEvent } from "../data.ts";
-import type { Context, Family, Flag, Scope } from "../family.ts";
+import { type Context, type Family, type Flag, type Scope, reposIn } from "../family.ts";
 import { within } from "../periods.ts";
+import { hoursBetween } from "../sast.ts";
 import { decisions, ownerQuestion, signature } from "../team-comments.ts";
 import { THRESHOLDS } from "../thresholds.ts";
 import { renderOwnerDecisions } from "./render.ts";
@@ -25,8 +26,6 @@ export type OwnerDecisions = {
   // period.
   waiting: Question[];
 };
-
-const HOUR = 60 * 60 * 1000;
 
 // The issue or PR a comment is on: its link, less the comment's anchor.
 const onIssue = (comment: Comment): string => comment.html_url.split("#")[0]!;
@@ -58,23 +57,22 @@ const answeredAt = (
     .filter((time) => time > question.created_at)
     .toSorted()[0];
 
-const hours = (from: string, to: string): number =>
-  Math.round((Date.parse(to) - Date.parse(from)) / (HOUR / 10)) / 10;
-
 const questions = (context: Context, repos: readonly string[]): Question[] =>
-  context.data.repos
-    .filter(({ repo }) => repos.includes(repo))
-    .flatMap(({ comments, events }) =>
-      comments
-        .filter((comment) => ownerQuestion(comment.body))
-        .map((comment) => {
-          const answered = answeredAt(comment, comments, events);
-          const asked = comment.created_at;
-          return answered
-            ? { question: comment.html_url, asked, answered, hours: hours(asked, answered) }
-            : { question: comment.html_url, asked, hours: hours(asked, context.now.toISOString()) };
-        }),
-    );
+  reposIn({ context, repos }).flatMap(({ comments, events }) =>
+    comments
+      .filter((comment) => ownerQuestion(comment.body))
+      .map((comment) => {
+        const answered = answeredAt(comment, comments, events);
+        const asked = comment.created_at;
+        return answered
+          ? { question: comment.html_url, asked, answered, hours: hoursBetween(asked, answered) }
+          : {
+              question: comment.html_url,
+              asked,
+              hours: hoursBetween(asked, context.now.toISOString()),
+            };
+      }),
+  );
 
 const count = ({ context, repos, period }: Scope): OwnerDecisions => {
   const all = questions(context, repos);
