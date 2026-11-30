@@ -1,0 +1,107 @@
+{
+  "id": 46193734877,
+  "name": "CI",
+  "html_url": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46193734877",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-11-28T21:51:53Z",
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "name": "check",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "started_at": "2026-11-28T21:51:55Z",
+      "completed_at": "2026-11-28T21:53:25Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Setup Node.js 22",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Migrate and seed a fresh database",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Formatting, lint, typecheck, module boundaries and tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Playwright version",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Cache Playwright's browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Chromium's system libraries",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Journey",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Upload the journey's traces",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Cache Playwright's browser",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Setup Node.js 22",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

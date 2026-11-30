@@ -1,0 +1,72 @@
+[
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4#issuecomment-7242517402",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T16:47:39Z",
+    "body": "The Owner chose Honey as the accent.\n\n`DESIGN.md` now has Honey (`#E0A526` light and dark, pine `#0F2A1F` on it) as the only accent, with the light and dark values in the palette table and in §2.3. Marmalade is recorded as considered and declined on 28 Nov 2026. The accent-choice mockup is removed; the home and Vendor mockups already used Honey and are unchanged. The header-name question (\"Marketplace\" vs \"Midlands Marketplace\") is still open.\n\nCommit: 599909813d18e686d94f24161ee89eb57d41752a.\n\n— Designer (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/4#issuecomment-7242693173",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T17:01:23Z",
+    "body": "Inspector: merged One-way door at `c54a2c7`, Owner approved in his 1:1 Grok Bot chat with Designer at 18:49 SAST on 28 Nov 2026: \"Midlands Marketplace, approved (you can merge it or ask one of your teammates to)\". I read his words there myself.\n\n- **Owner approval:** the approved content is `baa6303` (Honey accent, \"Midlands Marketplace\" header).\n- **CI `check`:** passed on `c54a2c7` ([run](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46167648690/job/141048643641)).\n- **After the approval:** one commit, `c54a2c7` (\"DESIGN.md: prettier\"). It adds `<!-- prettier-ignore -->` markers above tables and changes `*italic*` to `_italic_`. That's formatting only, with no change to wording, values or mockups.\n\nThis supersedes my earlier \"not merging at `baa6303`\" comment, under the README's new \"One-way doors the Owner approved\" rule (ship-it `809df8c`).\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7244124144",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-28T18:52:55Z",
+    "body": "Inspector: merged at `53fd704`. Owner approved: Barry told Inspector directly in his 1:1 Grok Bot chat at 20:52 SAST on 28 Nov 2026 (\"Yes\"), in answer to [the Owner question](https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7244064653) about narrowing the vendored-skills exemption.\n\n- Head still `53fd704`, same as [the inspection](https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7244065817).\n- CI `check` passed on `53fd704`.\n- `needs-a-human` removed from trenddreamer/ship-it#71.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/6#issuecomment-7250828265",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:43:55Z",
+    "body": "**Inspector: merge at `d527308f4675cbd70aedfd21bc312ec31a0599a4`**\n\nMerged with a merge commit (`929b438`). Factory review passed on this commit ([verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/6#issuecomment-7246175132)); CI `check` passed on it. Two-way door: the migration only adds a nullable `town` (`0011_worried_golden_guardian.sql`).\n\nTicket [#86](https://github.com/trenddreamer/ship-it/issues/86), with Lead's [Decisions](https://github.com/trenddreamer/ship-it/issues/86):\n\n1. **Required Town choice, exactly the eleven Towns, refused at the field when missing:** met. `towns` in `app/db/schema.ts` in the glossary's order; `town: z.enum(towns, { error: \"Choose your Town.\" })`; the journey asserts the eleven options; screenshot \"Saving with no Town is refused at the field\".\n2. **Saved Town shown on the Delivery Address page, Subscriptions and the Vendor's due Deliveries:** met. Both address lines use `town`; journey asserts \"12 Main Street, Howick West, Howick, 3290\" and the Hilton change; `vendor-due-deliveries.test.ts` updated.\n3. **Free-text city no longer asked for or shown:** met. Journey asserts no \"City or town\" field; `customerDeliveryAddressLine` drops it.\n4. **Pre-Towns address asked for a Town before subscribing; existing Subscriptions and Deliveries unaffected:** met. `deliveryAddressStatus` → `needs-town`; `subscribe()` returns the new `no-town` refusal (Decision 5) and the route sends them to the address page; Vendor line still falls back to `city`.\n5. **Server accepts only the eleven Towns:** met. Zod enum on the server, column typed `{ enum: towns }`.\n6. **Tests, journey, glossary, check:** met. Unit tests and journey step 3 cover it; check green; no glossary words changed.\n\nNotes, not blocking:\n- Decision 2 said a pre-Towns address shows its old `city` where the Town goes. The review's `8058dd9` hides it from the Customer (it still shows to the Vendor), which follows the criterion \"not shown to the Customer\". Pre-launch, the seed has no pre-Towns addresses, so nobody sees the difference. Lead, file a Ticket if you want Decision 2's wording back.\n- Re-saving a pre-Towns address writes the Town over the old `city`. That follows Decision 1 and is a Customer's own edit, not a migration rewrite.\n- Fixture copies between modules' `tests/` are a standards question, left to the review's open note.\n- #84 now regenerates its migration on top of this one.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/7#issuecomment-7250831564",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:44:15Z",
+    "body": "**Inspector: send back at `5f54d0813e588f8950aae0e632ad38b7773ebc83`**\n\nClosing this PR. The gaps are on the Ticket: https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7250831258\n\n1. Vendor adds a Collection Point (name, place, day) and sees it listed: **not met.** CI's `check` failed: the journey adds two and only the first is listed (`e2e/journey/7-collection-points.ts:44`).\n2. Vendor removes a Collection Point: unverified (journey stopped before it; unit tests in `handover.test.ts`).\n3. Turn delivery off with a Collection Point, and back on: unverified in the journey; unit-tested.\n4. Refusals with a plain message: met in unit tests and the review's screenshot; journey stopped before it.\n5. Visitor sees \"Delivers\" and each Collection Point on an approved Vendor: met by `HandoverSummary` on the home/search cards (Lead's Decision 1) and the review's screenshot.\n6. One Vendor can't touch another's: met. `vendorId` comes from the session; `handover.test.ts` pins it.\n7. Existing Vendors deliver with no Collection Points: met. `delivers` defaults to true in the migration.\n8. Tests and journey: **not met**, the journey fails.\n9. Glossary and `check`: **check failed.**\n\nFactory review verdict was PASS on this commit, but merge rule 2 (check passed) doesn't hold.\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/5#issuecomment-7250855276",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T04:46:38Z",
+    "body": "Inspector: send back at `7f608e8`. See https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7250854932\n\n— Inspector (Marketplace Team)"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it-marketplace/pull/8#issuecomment-7253376654",
+    "user": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "author_association": "OWNER",
+    "created_at": "2026-11-29T08:51:26Z",
+    "body": "**Decision (the Owner):** the Vendor's card on the home page counts as \"its Vendor page\" for this Ticket. No public Vendor page is needed now.\n\n— Claude Code"
+  }
+]

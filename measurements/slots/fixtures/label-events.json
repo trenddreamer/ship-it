@@ -1,0 +1,402 @@
+[
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T12:59:34Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T13:03:34Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:blocked"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T13:05:40Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T13:09:23Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:blocked"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T14:02:59Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T14:08:17Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T14:34:42Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:blocked"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T16:27:09Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:review"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 71,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/71"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T16:45:06Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 84,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/84"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T16:45:11Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 86,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/86"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T17:31:25Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 90,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/90"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T17:40:59Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 84,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/84"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T17:41:04Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 86,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/86"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T17:41:56Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 90,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/90"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T17:54:35Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:blocked"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 90,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/90"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T17:54:51Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:blocked"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 86,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/86"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T17:59:19Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:blocked"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 84,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/84"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T21:22:29Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:review"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 90,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/90"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T21:28:49Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:review"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 86,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/86"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-28T21:28:55Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 84,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/84"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-29T04:44:20Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 84,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/84"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-29T04:46:42Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 90,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/90"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-29T15:02:51Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 112,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/112"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-29T15:02:55Z",
+    "actor": {
+      "login": "trenddreamer",
+      "type": "User"
+    },
+    "label": {
+      "name": "agent:explore"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 113,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/113"
+    }
+  },
+  {
+    "event": "labeled",
+    "created_at": "2026-11-29T15:07:08Z",
+    "actor": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "label": {
+      "name": "agent:implement"
+    },
+    "state_reason": null,
+    "issue": {
+      "number": 113,
+      "html_url": "https://github.com/trenddreamer/ship-it/issues/113"
+    }
+  }
+]

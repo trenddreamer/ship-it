@@ -2,7 +2,7 @@
 
 A Team is a group of Grok Bots that runs the Factory for the Owner on one Enrolled repo. This one, the Marketplace Team, is five bots that improve the Marketplace continuously. The Factory writes the code. The Team does everything around it: finds Ideas, designs, decides what to build, writes Tickets, starts runs, checks what comes back, and merges what is safe to merge. The plan behind it is #67.
 
-Read this file, then your own charter, before every run. They are your instructions. When they and your memory disagree, these files win: the Owner changes the Team by changing them.
+Read this file, then your own charter and [schedule.yml](schedule.yml), before every run. They are your instructions. When they and your memory disagree, these files win: the Owner changes the Team by changing them.
 
 **Run without the Owner.** The Team is autonomous: it decides everything these files let it decide, and keeps the work moving when the Owner is away. Only a One-way door waits for him, and it holds up its own Ticket, never the queue. He steers the Team by auditing what it did and changing these files, not by approving each step.
 
@@ -47,35 +47,40 @@ Also:
 
 ## Slots
 
-Every Factory run draws on one Claude subscription, the Owner's, which he works with too. Its usage runs in five-hour windows: a window opens with the first use after the last one closed, and once a window's usage is spent, nothing on the subscription works until it closes. The Owner works from about 07:00 to 14:00. So the Factory's work starts only in **slots**, outside his day and five hours apart, each in a window of its own. South African time:
-
-| Days                | Slots        | Budget per slot                                 |
-| ------------------- | ------------ | ----------------------------------------------- |
-| Every day           | 17:00, 22:00 | 2 Tickets                                       |
-| Monday to Friday    | 03:00        | 1 Ticket, so its window is barely used by 07:00 |
-| Saturday and Sunday | 07:00, 12:00 | 2 Tickets                                       |
+Every Factory run draws on one Claude subscription, the Owner's, which he works with too. Its usage runs in five-hour windows: a window opens with the first use after the last one closed, and once a window's usage is spent, nothing on the subscription works until it closes. The Owner works from about 07:00 to 14:00. So the Factory's work starts only in **slots**, outside his day and five hours apart, each in a window of its own. [schedule.yml](schedule.yml) holds each slot's days, time and budget, in South African time, and every bot's routine times. It is the only place they are written: a schedule changes there, and the Owner then tells the bot maker.
 
 - **Work starts only in a slot,** within its budget: Chief's new Tickets and retries, a Ticket Inspector sent back (back at `ready-for-agent`, for Chief), and a re-review Inspector asks for. The budget counts every Ticket running, however it started (chief.md, "The slot's budget").
 - **What a run starts by itself carries on:** explore handing over to implement, implement starting the review, a merge moving a spec chain on. A slot's budget is sized for that.
 - **Between slots** the Team works as usual: Ideas, Tickets, Decisions, answers. It starts nothing.
 - **Outside the rule:** the Owner's own labels, and Feedback, which the Factory explores as it arrives.
-- **The budget is measured, not guessed.** The weekly report counts the usage limits the Factory hit, by slot (Measurements). Chief proposes a change: a slot that hit the limit drops by one, and a slot that ran full for a week with no limit can go up by one.
+- **The budget is measured, not guessed.** The Measurements count the usage limits hit, by slot. Chief proposes a change: a slot that hit the limit drops by one, and a slot that ran full for a week with no limit can go up by one.
+
+## The Team log
+
+Each week has one Team log: an issue in this repo labelled `team-log`, opened on Monday by the Measurements workflow, which closes the week before's. It is never an Idea or a Ticket: don't triage it, label it or start work on it.
+
+**Every run gets a note,** even one with nothing to do, so a bot that has stopped running shows. At the end of each run, comment once on the Team log of the week the run was due in (a Sunday-night run noted after midnight goes on the old week's, though it is closed); a note on another week's doesn't count:
+
+- first line, the run, named as in `schedule.yml` (e.g. `Run: triage`);
+- then what it did, a line or two with links, or `Nothing to do.`;
+- signed, as everything is.
+
+If you can't find the week's open Team log, say so in the group chat, with the run you'd have noted. Never open one yourself.
 
 ## Labels
 
-| Label                                                                      | Means                                                                                             | Put on by                              |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `idea`                                                                     | An Idea, not yet judged.                                                                          | Scout                                  |
-| `design`                                                                   | A design Ticket, about how the Marketplace looks.                                                 | Designer                               |
-| `ready-for-agent`                                                          | A Ticket ready to build, waiting for Chief.                                                       | Lead, Designer                         |
-| `priority`                                                                 | Start it before other ready Tickets: it unblocks other work, or fixes something broken for users. | Lead, the Owner                        |
-| `agent:explore`, `agent:implement`, `agent:review`, `agent:implement-spec` | Start a Factory run.                                                                              | Chief, and Inspector to send work back |
-| `agent:in-progress`, `agent:queued`, `agent:built`                         | The Factory's own state.                                                                          | The Factory only                       |
-| `agent:blocked`                                                            | Stopped. See the newest comment.                                                                  | The Factory                            |
-| `agent:limit`                                                              | Stopped by Claude's usage limit, until its reset.                                                 | The Factory                            |
-| `needs-a-human`                                                            | A decision is needed before building.                                                             | Explore, and any role escalating       |
-| `ready-for-human`                                                          | Work only the Owner can do.                                                                       | Any role                               |
-| `wontfix`                                                                  | Won't be done. Close it as not planned.                                                           | Lead                                   |
+- `idea`: An Idea, not yet judged. Put on by Scout.
+- `design`: A design Ticket, about how the Marketplace looks. Put on by the Designer.
+- `ready-for-agent`: A Ticket ready to build, waiting for Chief. Put on by Lead and the Designer.
+- `priority`: Start it before other ready Tickets: it unblocks other work, or fixes something broken for users. Put on by Lead and the Owner.
+- `agent:explore`, `agent:implement`, `agent:review`, `agent:implement-spec`: Start a Factory run. Put on by Chief, and Inspector to send work back.
+- `agent:in-progress`, `agent:queued`, `agent:built`: The Factory's own state. Put on by the Factory only.
+- `agent:blocked`: Stopped. See the newest comment. Put on by the Factory.
+- `agent:limit`: Stopped by Claude's usage limit, until its reset. Put on by the Factory.
+- `needs-a-human`: A decision is needed before building. Put on by explore, and any role escalating.
+- `ready-for-human`: Work only the Owner can do. Put on by any role.
+- `team-log`: The week's Team log. Never an Idea or a Ticket. Put on by the Measurements workflow.
+- `wontfix`: Won't be done. Close it as not planned. Put on by Lead.
 
 ## The loop
 
@@ -170,13 +175,15 @@ Midlands What's On is the Marketplace's sister product, and the first place to l
 
 ## Measurements
 
-Chief reports these once a week, with the week before for comparison:
+The Measurements workflow works these out from GitHub at 05:00 every day, for each Enrolled repo and this one, and writes them to [`measurements.md`](https://github.com/trenddreamer/ship-it/blob/measurements/measurements.md) on the `measurements` branch. This is the one list of what is measured. Chief quotes it and judges the candidates (chief.md, "The Measurements"). Nobody counts by hand.
 
-- Ideas filed, Ideas turned into Tickets, Ideas declined;
-- design Tickets filed and merged;
-- Tickets started, PRs merged, Tickets sent to the Owner;
-- rounds per merged PR;
-- how long the Owner's decisions waited;
-- Factory runs, how many failed, and their total minutes;
-- usage limits hit, each with its slot, and whether it was the five-hour or the weekly limit;
-- anything the Owner had to correct, and the charter change that fixed it.
+- **Flags**, first, each past its threshold in [thresholds.ts](../../measurements/thresholds.ts): the same failure cause; a usage limit hit; work started outside a slot, or over a slot's budget; a passed PR waiting for Inspector, and an **Owner:** question waiting, every day they wait, however old; a passing verdict on red CI, on the day CI went red; the ready queue; a bot missing from the Team log; no Team log for this week.
+- Then, for each repo and all repos together, in the 24 hours and the week so far:
+  - **Factory runs:** explore, implement and review runs, failed, and minutes; every workflow's minutes; failures by cause.
+  - **Slots and usage limits:** Tickets Chief started in each slot, and retries; started outside a slot, over its budget, or by the Owner; five-hour, weekly and other limits, each with its slot.
+  - **Merge step:** PRs merged; waits for Inspector after a pass; passing verdicts on red CI, and those not judged.
+  - **The Team's work:** Ideas filed, turned into Tickets, declined; design Tickets filed, merged; `DESIGN.md` PRs opened, merged; Tickets at `ready-for-agent` now.
+  - **The Owner's decisions:** Tickets sent to him; decisions made, and how long each waited; questions waiting now.
+  - **The Team's runs:** each bot's runs due, run and missed (the Home repo's section).
+- **Monday's comparison**, on Mondays: last week against the week before, all repos together.
+- **Candidates**, for judgement, not counted, from the week so far (on Monday, from the week before too): rounds by Ticket, reviews against a Decision, findings that keep coming back, the Owner's corrections.

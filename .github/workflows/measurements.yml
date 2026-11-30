@@ -1,0 +1,229 @@
+name: Measurements
+
+# The Measurements of how the Factory and the Teams are working (GLOSSARY.md,
+# "Measurements"; spec #118). It does two things: each day it works out the
+# Measurements, and each week it keeps the Team log.
+#
+# THE MEASUREMENTS (job `measure`)
+#   Reads GitHub for the Home repo and every Enrolled repo in the Registry
+#   (repos.yml), works out the Measurements for the 24 hours to 05:00 SAST
+#   and the week so far (Monday to Sunday, SAST), and on a Monday last week
+#   against the week before, and writes them to the `measurements` branch of
+#   the Home repo:
+#
+#     measurements.md     the report: the Flags first, then each repo's
+#                         section and the total of every repo, then on a
+#                         Monday the comparison, then the candidates for
+#                         judgement.
+#     measurements.json   the same, as data.
+#
+#   Each run replaces the day before's two files with a new commit, so the
+#   branch's history keeps every day. The branch is never merged, and sits
+#   outside `main`'s ruleset, so the daily write needs no pull request and no
+#   CI. The rules, with their tests, are in measurements/ (measure.ts); the
+#   two CLIs here only fetch and write. docs/team/schedule.yml and repos.yml
+#   reach them as JSON, through `yq`, which comes with GitHub's Ubuntu images.
+#
+# THE TEAM LOG (job `team-log`)
+#   Each week has one Team log: an issue in the Home repo labelled
+#   `team-log`, titled `Team log: week of <Monday>`, where every bot of the
+#   Team notes each run it makes, even one with nothing to do, so a bot that
+#   has stopped running shows (docs/team/README.md, "The Team log"). The weeks
+#   run Monday to Sunday in South African time. This workflow:
+#
+#     opens     this week's Team log, unless it is already open. A closed
+#               one with this week's title is reopened, never doubled.
+#     closes    every other open Team log, with a link to this week's.
+#
+#   Running it again in the same week changes nothing, so a late run, a
+#   retried run and a run by hand are all safe.
+#
+# WHAT STARTS IT
+#   schedule  Daily at 05:00 SAST (03:00 UTC): `measure`. Its 24 hours end
+#             at 05:00, so it has finished before Lead's 06:00 run and
+#             Chief's 06:30 digest even when GitHub starts it late.
+#   schedule  Monday 00:00 SAST (Sunday 22:00 UTC): `team-log`, as the week
+#             begins, so the night's first runs (Chief's at 22:00 on Sunday
+#             is the last of the old week) find the new log. The bots run no
+#             earlier than 02:45 on a Monday (docs/team/schedule.yml).
+#   by hand   `gh workflow run measurements.yml` runs both jobs: today's
+#             Measurements, and the Team log, which a second run leaves as
+#             it is.
+#   GitHub's schedules are best-effort, and GitHub turns them off in a
+#   public repo after 60 days with no commits.
+#
+# TOKENS
+#   The workflow's own GITHUB_TOKEN, and no other. It runs no agent. Each
+#   job holds only what it writes:
+#     measure    Contents: write, for the `measurements` branch only: the
+#                job pushes to no other branch, and `main`'s ruleset refuses
+#                it; it also reads the commits to docs/team/ with it.
+#                Actions: read, Issues: read and Pull requests: read, to read
+#                the Home repo's runs, issues, comments, label events and
+#                pull requests (the merge step, the candidates' rounds and
+#                merges, and the files of the Team's own PRs). Checks: read,
+#                to read the check-runs on the commits its reviews read. It
+#                reads the Enrolled repos with the same token, which works
+#                only while they are public: when they go private (#56), the
+#                fetching switches to the Factory App's token (#56's
+#                checklist). Only the fetch and the push hold the token:
+#                `npm ci` runs its packages' install scripts without it.
+#     team-log   Issues: write, for the Team log only: to create the
+#                `team-log` label if it is missing, and to open, reopen,
+#                comment on and close the Team log issues. It checks out no
+#                code and reads nothing from any Enrolled repo.
+#   An issue or a push made with GITHUB_TOKEN starts no other workflow.
+#
+# WHAT IT NEEDS
+#   Nothing: the `team-log` label and the `measurements` branch are created
+#   on the first run.
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "0 22 * * 0"
+  workflow_dispatch:
+
+# A ceiling on the GITHUB_TOKEN. Each job asks for what it needs below.
+permissions: {}
+
+# Two runs at once could both find no log and open two, or both push to the
+# `measurements` branch.
+concurrency:
+  group: measurements
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 3 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # the `measurements` branch only
+      actions: read # the Home repo's runs and jobs
+      issues: read # the Home repo's issues, their comments and label events
+      pull-requests: read # the Home repo's pull requests and their files
+      checks: read # the check-runs on the commits the Home repo's reviews read
+    # GH_TOKEN can push, so only the two steps that use it hold it: not
+    # `npm ci`, whose packages' install scripts run in their step's
+    # environment, nor the step that works out the Measurements.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # zod checks the schedule file. HUSKY=0: no git hooks on a runner.
+      - name: Install dependencies
+        run: npm ci
+        env:
+          HUSKY: "0"
+
+      # The Home repo is never in the Registry, so it is passed on its own.
+      - name: Fetch the repos' runs and comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/measurements"
+          yq -o=json repos.yml > "$RUNNER_TEMP/measurements/registry.json"
+          node measurements/fetch-data.ts "$RUNNER_TEMP/measurements/registry.json" \
+            "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/measurements/data.json"
+
+      - name: Work out the Measurements
+        run: |
+          set -euo pipefail
+          yq -o=json docs/team/schedule.yml > "$RUNNER_TEMP/measurements/schedule.json"
+          node measurements/write-measurements.ts "$RUNNER_TEMP/measurements/data.json" \
+            "$RUNNER_TEMP/measurements/schedule.json" "$RUNNER_TEMP/measurements/out"
+
+      # A clone of the branch alone, outside the checkout. The token goes in
+      # a header on each command, never into .git/config.
+      - name: Write them to the measurements branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="$RUNNER_TEMP/measurements/branch"
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git init -q "$branch"
+          cd "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git -c http.extraheader="$auth" ls-remote --exit-code --heads "$remote" measurements > /dev/null; then
+            git -c http.extraheader="$auth" fetch -q --depth 1 "$remote" measurements
+            git checkout -q -b measurements FETCH_HEAD
+          else
+            git checkout -q --orphan measurements
+          fi
+          cp "$RUNNER_TEMP/measurements/out/measurements.md" \
+            "$RUNNER_TEMP/measurements/out/measurements.json" .
+          git add measurements.md measurements.json
+          git commit -q --allow-empty -m "Measurements for $(TZ=Africa/Johannesburg date +'%-d %b %Y')"
+          git -c http.extraheader="$auth" push -q "$remote" HEAD:refs/heads/measurements
+          echo "::notice::Wrote the Measurements to the measurements branch."
+
+  team-log:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 22 * * 0'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # the Team log only
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create the team-log label if missing
+        run: |
+          set -euo pipefail
+          if ! gh label list --limit 200 --json name --jq '.[].name' | grep -qx 'team-log'; then
+            gh label create team-log --color BFD4F2 \
+              --description "The week's Team log. Never an Idea or a Ticket."
+          fi
+
+      - name: Open this week's Team log and close the others
+        run: |
+          set -euo pipefail
+          # This week's Monday, in South African time.
+          export TZ=Africa/Johannesburg
+          monday=$(date -d "$(( $(date +%u) - 1 )) days ago" +'%-d %b %Y')
+          title="Team log: week of ${monday}"
+
+          number=$(gh issue list --label team-log --state all --limit 100 \
+            --json number,title \
+            --jq "map(select(.title == \"${title}\")) | .[0].number // empty")
+
+          if [ -z "$number" ]; then
+            body=$(cat <<EOF
+          The Marketplace Team's notes for the week of ${monday}, Monday to Sunday, South African time.
+
+          Every bot comments here once at the end of each run, even one with nothing to do (docs/team/README.md, "The Team log"):
+
+          - first line, the run, named as in \`docs/team/schedule.yml\` (e.g. \`Run: triage\`);
+          - then what it did, or \`Nothing to do.\`;
+          - signed, \`— <Role> (Marketplace Team)\`.
+
+          This issue is neither an Idea nor a Ticket. The Measurements workflow opened it, and closes it next Monday.
+          EOF
+            )
+            url=$(gh issue create --title "$title" --label team-log --body "$body")
+            number="${url##*/}"
+            echo "Opened #${number}: ${title}"
+          elif [ "$(gh issue view "$number" --json state --jq .state)" = "CLOSED" ]; then
+            gh issue reopen "$number"
+            echo "Reopened #${number}: ${title}"
+          else
+            echo "#${number} is already open: ${title}"
+          fi
+
+          for old in $(gh issue list --label team-log --state open --limit 100 \
+            --json number --jq ".[] | select(.number != ${number}) | .number"); do
+            gh issue close "$old" --comment "The week is over. This week's Team log is #${number}."
+            echo "Closed #${old}"
+          done

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type CiJob, type CiRun, ciSection, ciState } from "./ci-result.ts";
+import { type CiJob, type CiRun, ciSection, ciState, verdictCi } from "./ci-result.ts";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
 
@@ -134,5 +134,54 @@ describe("ciSection", () => {
     expect(ciSection(SHA, [])).toBe(
       "## CI: NOT STARTED\nNo CI run had started on `0123456`, the commit this review read, when the review finished.",
     );
+  });
+});
+
+describe("verdictCi", () => {
+  // The end of a real verdict, on Marketplace PR #12 (29 Nov 2026), after #95.
+  const PR_12 = [
+    "## Rules this review wanted and could not find",
+    "- **No rule says how a test names a fixture.**",
+    "",
+    "## CI: PASSED",
+    "CI passed on `269403a`, the commit this review read.",
+    "This review pushed fixes, so CI runs again on them.",
+    "",
+    "---",
+    "",
+    "Reviewed by the Factory's review workflow, for trenddreamer/ship-it#113 — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46277152949).",
+  ].join("\n");
+
+  it("reads the state and the commit a real verdict's CI section names", () => {
+    expect(verdictCi(PR_12)).toEqual({ state: "passed", sha: "269403a" });
+  });
+
+  it.each([
+    ["failed", [run({ conclusion: "failure", jobs: [journeyFailed] })]],
+    ["running", [run({ status: "in_progress", conclusion: null })]],
+    ["passed", [run({})]],
+    ["unfinished", [run({ conclusion: "cancelled" })]],
+    ["none", []],
+  ] as const)("reads back the %s section ciSection writes", (state, runs) => {
+    expect(verdictCi(`## Standards: PASS\n\n${ciSection(SHA, [...runs])}\n`)).toEqual({
+      state,
+      sha: "0123456",
+    });
+  });
+
+  it("reads the workflow's UNKNOWN section, which names no commit", () => {
+    expect(
+      verdictCi(
+        "## Spec: PASS\n\n## CI: UNKNOWN\nThe review could not read CI on the commit it read. See the logs.\n",
+      ),
+    ).toEqual({ state: "unknown" });
+  });
+
+  it("finds no CI section in a verdict from before #95", () => {
+    expect(verdictCi("## Standards: PASS\nFine.\n\n## Spec: PASS\nDone.\n")).toBeUndefined();
+  });
+
+  it("reads only a heading at the start of a line", () => {
+    expect(verdictCi("The heading `## CI: FAILED` is the workflow's.")).toBeUndefined();
   });
 });

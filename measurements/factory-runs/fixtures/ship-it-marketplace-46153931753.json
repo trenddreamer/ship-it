@@ -1,0 +1,194 @@
+{
+  "id": 46153931753,
+  "name": "Factory",
+  "html_url": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46153931753",
+  "event": "workflow_dispatch",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-11-28T14:17:54Z",
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "name": "review / review",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "started_at": "2026-11-28T14:17:58Z",
+      "completed_at": "2026-11-28T14:34:53Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mint the Factory App's tokens",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mark the Ticket in progress",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Set up the agent scripts from the Home repo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Find the pull request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mark the pull request in progress",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout the pull request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Read the Ticket",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the Enrolled repo (the Contract's install)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the agent's tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Seed the Enrolled repo (the Contract's seed)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Open the branch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Review the pull request",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Push the review's fixes",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Open a pull request for the rejected push",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Publish the screenshots",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post the verdict on the pull request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post the inline comments",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Read the verdict",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Mark the pull request ready",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Mark blocked on a failing verdict, a failure or a rejected push",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Report back on the Ticket",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Always remove in-progress",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Publish the screenshots",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Install the agent's tools",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout the pull request",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Set up the agent scripts from the Home repo",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Mint the Factory App's tokens",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "implement-spec",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "started_at": "2026-11-28T14:17:56Z",
+      "completed_at": "2026-11-28T14:17:55Z",
+      "steps": []
+    },
+    {
+      "name": "implement",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "started_at": "2026-11-28T14:17:56Z",
+      "completed_at": "2026-11-28T14:17:55Z",
+      "steps": []
+    },
+    {
+      "name": "explore",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "started_at": "2026-11-28T14:17:56Z",
+      "completed_at": "2026-11-28T14:17:55Z",
+      "steps": []
+    }
+  ]
+}

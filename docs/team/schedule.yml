@@ -1,0 +1,77 @@
+# The Marketplace Team's times: the Slots, and when each bot runs.
+#
+# This file is the one place they are written. The README's "Slots" section
+# and the bot maker's brief point here, the bots read it with their charters,
+# and the Measurements compare it with each bot's notes on the Team log.
+#
+# Changing a time means changing it here, then telling the bot maker, which
+# sets the bot's routine on Grok's own clock to match. Grok allows at most 50
+# routines per bot, at least five minutes apart.
+#
+# Every time is South African time (SAST, UTC+2, no daylight saving), 24-hour
+# "HH:MM". Days are mon, tue, wed, thu, fri, sat, sun.
+
+timezone: Africa/Johannesburg
+
+# How long a slot lasts, in hours: the five-hour Claude window it starts. Work
+# started later than this after a slot's time is outside any slot.
+slot_hours: 5
+
+# The times the Factory's work may start, each in a Claude window of its own
+# (README, "Slots"). `budget` is how many Tickets may be running in the slot.
+slots:
+  - days: [mon, tue, wed, thu, fri, sat, sun]
+    time: "17:00"
+    budget: 2
+  - days: [mon, tue, wed, thu, fri, sat, sun]
+    time: "22:00"
+    budget: 2
+  # One Ticket, so its window is barely used by the time the Owner starts at
+  # 07:00.
+  - days: [mon, tue, wed, thu, fri]
+    time: "03:00"
+    budget: 1
+  - days: [sat, sun]
+    time: "07:00"
+    budget: 2
+  - days: [sat, sun]
+    time: "12:00"
+    budget: 2
+
+# Each bot's routines. `run` names the routine, and is what the bot's note on
+# the Team log names. A routine runs at its `times` on its `days`, or, with
+# `at: slots`, at every slot above, `minutes_before` it if given.
+routines:
+  scout:
+    # Each run ahead of one of Lead's.
+    - run: research
+      days: [mon, tue, wed, thu, fri, sat, sun]
+      times: ["05:30", "12:30"]
+  lead:
+    # Early, so its questions wait for the Owner's day, and at 13:00, so his
+    # answers are Tickets before the first evening slot.
+    - run: triage
+      days: [mon, tue, wed, thu, fri, sat, sun]
+      times: ["06:00", "13:00"]
+  designer:
+    - run: design
+      days: [mon, tue, wed, thu, fri, sat, sun]
+      times: ["06:00", "13:00"]
+    # The weekly walk through the whole journey. It has no set time.
+    - run: journey walk
+      days: [wed]
+      times: []
+  chief:
+    - run: slot
+      at: slots
+    - run: digest
+      days: [mon, tue, wed, thu, fri, sat, sun]
+      times: ["06:30"]
+    - run: weekly report
+      days: [mon]
+      times: ["06:30"]
+  inspector:
+    # So what finished is merged or sent back before the next slot starts.
+    - run: inspection
+      at: slots
+      minutes_before: 15

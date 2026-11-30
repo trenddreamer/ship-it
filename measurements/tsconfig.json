@@ -1,0 +1,16 @@
+{
+  // The Measurements (spec #118). They read the Factory's comments with the
+  // Factory's own parsers, so this program takes in the scripts in
+  // .sandcastle/agent-workflows/ too, under the same options. Stryker's
+  // TypeScript checker uses this file, as it covers both folders.
+  "extends": "../tsconfig.json",
+  "include": ["**/*.ts", "../.sandcastle/agent-workflows/**/*.ts"],
+  "compilerOptions": {
+    "types": ["node"],
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    // Node runs the CLIs as they are, after `npm ci`: it needs the `.ts` on
+    // each import path, and strips types and nothing else.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  }
+}

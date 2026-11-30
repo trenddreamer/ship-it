@@ -1,0 +1,62 @@
+[
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7239659690",
+    "created_at": "2026-11-28T13:03:35Z",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "body": "Explore run **failed** — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46147395933). Re-add `agent:explore` to retry. <!-- factory:status -->"
+  },
+  {
+    "author_association": "CONTRIBUTOR",
+    "body": "Explore run **failed** — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46147931532). Re-add `agent:explore` to retry. <!-- factory:status -->",
+    "created_at": "2026-11-28T13:09:25Z",
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7239733924",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    }
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/71#issuecomment-7240774944",
+    "created_at": "2026-11-28T14:34:45Z",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "body": "Review of https://github.com/trenddreamer/ship-it-marketplace/pull/2: **failure**, with no verdict. [The verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/2#issuecomment-7240774028). [Logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46153931753). Add `agent:review` to this Ticket to retry. <!-- factory:status -->"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/90#issuecomment-7243382066",
+    "created_at": "2026-11-28T17:54:38Z",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "body": "Review of https://github.com/trenddreamer/ship-it-marketplace/pull/5: **failure**, with no verdict. [The verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/5#issuecomment-7243381074). [Logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46172722632). Add `agent:review` to this Ticket to retry. <!-- factory:status -->"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/86#issuecomment-7243385208",
+    "created_at": "2026-11-28T17:54:53Z",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "body": "Review of https://github.com/trenddreamer/ship-it-marketplace/pull/6: **failure**, with no verdict. [The verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/6#issuecomment-7243384375). [Logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46172808321). Add `agent:review` to this Ticket to retry. <!-- factory:status -->"
+  },
+  {
+    "html_url": "https://github.com/trenddreamer/ship-it/issues/84#issuecomment-7243441746",
+    "created_at": "2026-11-28T17:59:20Z",
+    "user": {
+      "login": "trenddreamer-factory[bot]",
+      "type": "Bot"
+    },
+    "author_association": "CONTRIBUTOR",
+    "body": "Implementer run **failure** — [logs](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46171822355). Re-add `agent:implement` to this Ticket to retry. <!-- factory:status -->"
+  }
+]
