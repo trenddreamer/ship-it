@@ -4,6 +4,7 @@
     "head_sha": "9a07b96e837c3092704392053a6af6aca6c3fe95",
     "status": "completed",
     "conclusion": "success",
+    "completed_at": "2026-11-28T21:46:01Z",
     "html_url": "https://github.com/trenddreamer/ship-it-marketplace/runs/141128600856"
   },
   {
@@ -11,6 +12,7 @@
     "head_sha": "9a07b96e837c3092704392053a6af6aca6c3fe95",
     "status": "completed",
     "conclusion": "failure",
+    "completed_at": "2026-11-28T21:47:48Z",
     "html_url": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46193241965/job/141128582744"
   },
   {
@@ -18,6 +20,7 @@
     "head_sha": "5f54d0813e588f8950aae0e632ad38b7773ebc83",
     "status": "completed",
     "conclusion": "success",
+    "completed_at": "2026-11-28T21:52:01Z",
     "html_url": "https://github.com/trenddreamer/ship-it-marketplace/runs/141130158653"
   },
   {
@@ -25,6 +28,7 @@
     "head_sha": "5f54d0813e588f8950aae0e632ad38b7773ebc83",
     "status": "completed",
     "conclusion": "failure",
+    "completed_at": "2026-11-28T21:53:25Z",
     "html_url": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46193734877/job/141130128216"
   },
   {
@@ -32,6 +36,7 @@
     "head_sha": "269403af132ff4950ead68dcfc8029db77af3d98",
     "status": "completed",
     "conclusion": "success",
+    "completed_at": "2026-11-29T15:12:51Z",
     "html_url": "https://github.com/trenddreamer/ship-it-marketplace/runs/141390780551"
   },
   {
@@ -39,6 +44,7 @@
     "head_sha": "269403af132ff4950ead68dcfc8029db77af3d98",
     "status": "completed",
     "conclusion": "success",
+    "completed_at": "2026-11-29T15:14:44Z",
     "html_url": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46277119608/job/141390751271"
   }
 ]

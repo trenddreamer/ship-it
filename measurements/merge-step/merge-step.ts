@@ -30,15 +30,16 @@ export type InspectorWait = {
 };
 
 // A verdict that passed with CI still running on the commit it read
-// (`sha`, short), where the check-runs on that commit then failed.
-export type RedCi = { pr: string; verdict: string; sha: string; checks: string[] };
+// (`sha`, short), where the check-runs on that commit then failed. `at`:
+// when CI went red, or the verdict, if CI was red before it.
+export type RedCi = { pr: string; verdict: string; sha: string; at: string; checks: string[] };
 
 export type MergeStep = {
   // Pull requests merged.
   merged: number;
   // The waits Inspector ended in the period, in the order it ended them.
   waits: InspectorWait[];
-  // The passing verdicts in the period on commits whose CI went red.
+  // The passing verdicts on commits whose CI went red in the period.
   redCi: RedCi[];
   // The passing verdicts in the period with no CI section (before #95),
   // which can't be judged.
@@ -97,27 +98,38 @@ const asCiRun = ({ name, html_url, status, conclusion }: CheckRun): CiRun => ({
   jobs: [],
 });
 
-// The repo's passing verdicts in the period: red when they passed with CI
-// running and its check-runs then failed, not judged with no CI section.
+// The repo's passing verdicts that passed with CI running and whose
+// check-runs then failed, in the period CI went red: at the first failed
+// check-run's end, or the verdict, if that came later. However old the
+// verdict, each is counted in one 24 hours. And the passing verdicts in the
+// period with no CI section, which can't be judged.
 const verdictsOnCi = (
   { comments, checkRuns }: RepoData,
   period: Period,
 ): Pick<MergeStep, "redCi" | "notJudged"> => {
-  const passing = comments.filter(
-    (comment) => within(period, comment.created_at) && verdictOutcome(comment.body) === "pass",
-  );
+  const passing = comments.filter(({ body }) => verdictOutcome(body) === "pass");
   const redCi = passing.flatMap((comment): RedCi[] => {
     const ci = verdictCi(comment.body);
     const pr = pullRequestOf(comment);
     if (ci?.state !== "running" || !pr) return [];
-    const checks = checkRuns.filter(({ head_sha }) => head_sha.startsWith(ci.sha));
-    if (ciState(checks.map(asCiRun)) !== "failed") return [];
-    const failed = checks.filter((check) => ciState([asCiRun(check)]) === "failed");
-    return [{ pr, verdict: comment.html_url, sha: ci.sha, checks: failed.map((c) => c.html_url) }];
+    const failed = checkRuns.filter(
+      (check) => check.head_sha.startsWith(ci.sha) && ciState([asCiRun(check)]) === "failed",
+    );
+    if (failed.length === 0) return [];
+    const wentRed = failed
+      .map(({ completed_at }) => completed_at ?? comment.created_at)
+      .toSorted()[0]!;
+    const at = wentRed > comment.created_at ? wentRed : comment.created_at;
+    if (!within(period, at)) return [];
+    return [
+      { pr, verdict: comment.html_url, sha: ci.sha, at, checks: failed.map((c) => c.html_url) },
+    ];
   });
   return {
     redCi,
-    notJudged: passing.filter((comment) => verdictCi(comment.body) === undefined).length,
+    notJudged: passing.filter(
+      (comment) => within(period, comment.created_at) && verdictCi(comment.body) === undefined,
+    ).length,
   };
 };
 
@@ -174,8 +186,8 @@ const waitingForInspector = (context: Context): Flag[] =>
       });
   });
 
-// Every passing verdict on red CI in the 24 hours, and every passed pull
-// request still waiting for Inspector.
+// Every passing verdict whose CI went red in the 24 hours, so each is
+// flagged once, and every passed pull request still waiting for Inspector.
 const flags = ({ day }: { day: MergeStep }, context: Context): Flag[] => [
   ...day.redCi.map(({ pr, verdict, sha, checks }) => ({
     flag: "Passing verdict on red CI",
