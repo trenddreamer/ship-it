@@ -33,8 +33,7 @@ export const wantedRules = (verdict: string): string[] => {
   if (start === -1) return [];
   const rest = lines.slice(start + 1);
   const end = rest.findIndex((line) => ENDS_LIST.test(line));
-  return rest
-    .slice(0, end === -1 ? undefined : end)
+  return (end === -1 ? rest : rest.slice(0, end))
     .filter((line) => line.startsWith("- "))
     .map((line) => line.slice(2).trim())
     .filter((rule) => !NONE.test(rule));
