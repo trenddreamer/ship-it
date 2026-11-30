@@ -72,11 +72,13 @@ export type Pull = {
 
 // A check-run on a commit a review's verdict read (`GET
 // …/commits/{sha}/check-runs`): CI's jobs, and other apps' checks.
+// `completed_at` is null while it runs.
 export type CheckRun = {
   name: string;
   head_sha: string;
   status: string;
   conclusion: string | null;
+  completed_at: string | null;
   html_url: string;
 };
 
@@ -112,6 +114,20 @@ export type RepoData = {
   charterCommits: Commit[];
   teamLogs: TeamLogIssue[];
 };
+
+// A repo with no data. A family that adds a field to RepoData adds its
+// empty default here.
+export const emptyRepo = (repo: string): RepoData => ({
+  repo,
+  runs: [],
+  comments: [],
+  issues: [],
+  events: [],
+  pulls: [],
+  checkRuns: [],
+  charterCommits: [],
+  teamLogs: [],
+});
 
 // `home` is the Home repo, where the Tickets are. It is in `repos` too.
 export type Data = {

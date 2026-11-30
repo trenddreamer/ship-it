@@ -7,7 +7,8 @@
 //
 // It fetches from the start of the earliest period `measure` reports, so a
 // period added to periods.ts is fetched with no change here. On a Monday
-// that is the week before last, for Monday's comparison. A family that
+// that is the week before last, for Monday's comparison. What may still be
+// waiting, however old (fetchThreads), is fetched whole. A family that
 // reads more of GitHub adds its fetcher to FETCHERS.
 //
 // GH_TOKEN reads every repo. While they are public, any token can (#56).
@@ -121,13 +122,61 @@ const trimComment = (comment: Comment): Comment => ({
   user: comment.user && pick(comment.user, ["login", "type"]),
 });
 
-// Comments on issues and pull requests, updated since then.
-const fetchComments = async (repo: string, since: Date): Promise<Comment[]> =>
-  (
-    await list<Comment>(
-      `repos/${repo}/issues/comments?since=${encodeURIComponent(since.toISOString())}`,
-    )
-  ).map(trimComment);
+// A fetch made once for each repo, however many fetchers read it.
+const once = <T>(fetcher: (repo: string, since: Date) => Promise<T>) => {
+  const fetched = new Map<string, Promise<T>>();
+  return (repo: string, since: Date): Promise<T> => {
+    if (!fetched.has(repo)) fetched.set(repo, fetcher(repo, since));
+    return fetched.get(repo)!;
+  };
+};
+
+// One of each, by `key`: a thread's comment or event may be fetched twice.
+const unique = <T>(items: T[], key: (item: T) => string): T[] => [
+  ...new Map(items.map((item) => [key(item), item] as const)).values(),
+];
+
+// The issues and pull requests whose whole history the Measurements need,
+// however old it is, and not just what changed since then:
+//   `open`: every open pull request (a passed one may still wait for
+//     Inspector) and every open issue labelled `needs-a-human` (an
+//     **Owner:** question may still wait). Its comments and its events.
+//   `updated`: every pull request updated since then (a verdict from before
+//     then whose CI went red since). Its comments only.
+type Thread = { number: number; html_url: string };
+
+const fetchThreads = once(
+  async (repo: string, since: Date): Promise<{ open: Thread[]; updated: Thread[] }> => {
+    const pulls = await pullsOf(repo, since);
+    const issues = await issuesOf(repo, since);
+    const thread = ({ number, html_url }: Thread): Thread => ({ number, html_url });
+    return {
+      open: [
+        ...pulls.filter(({ closed_at }) => closed_at === null).map(thread),
+        ...issues
+          .filter(
+            ({ state, labels }) =>
+              state === "open" && labels.some(({ name }) => name === "needs-a-human"),
+          )
+          .map(thread),
+      ],
+      updated: pulls.map(thread),
+    };
+  },
+);
+
+// Comments on issues and pull requests updated since then, and every comment
+// on the threads above.
+const fetchComments = once(async (repo: string, since: Date): Promise<Comment[]> => {
+  const comments = await list<Comment>(
+    `repos/${repo}/issues/comments?since=${encodeURIComponent(since.toISOString())}`,
+  );
+  const { open, updated } = await fetchThreads(repo, since);
+  // One at a time: GitHub limits bursts of requests from one token.
+  for (const number of new Set([...open, ...updated].map((thread) => thread.number)))
+    comments.push(...(await list<Comment>(`repos/${repo}/issues/${number}/comments`)));
+  return unique(comments.map(trimComment), ({ html_url }) => html_url);
+});
 
 // The Home repo's Team logs (issues labelled `team-log`) active since then,
 // open or closed, each with all its comments: the bots' run notes.
@@ -147,8 +196,9 @@ const fetchTeamLogs = async (repo: string, since: Date): Promise<TeamLogIssue[]>
   return logs;
 };
 
-// The check-runs on each commit a review's verdict, posted since then,
-// says CI was read on (ci-result.ts reads the verdict's CI section).
+// The check-runs on each commit a review's verdict among the comments says
+// CI was read on (ci-result.ts reads the verdict's CI section), however old
+// the verdict: its CI may have gone red since then.
 const fetchCheckRuns = async (repo: string, since: Date): Promise<CheckRun[]> => {
   const shas = new Set(
     (await fetchComments(repo, since)).flatMap(({ body }) => {
@@ -160,7 +210,8 @@ const fetchCheckRuns = async (repo: string, since: Date): Promise<CheckRun[]> =>
   for (const sha of shas)
     checkRuns.push(
       ...(await list<CheckRun>(`repos/${repo}/commits/${sha}/check-runs`, "check_runs")).map(
-        (check) => pick(check, ["name", "head_sha", "status", "conclusion", "html_url"]),
+        (check) =>
+          pick(check, ["name", "head_sha", "status", "conclusion", "completed_at", "html_url"]),
       ),
     );
   return checkRuns;
@@ -168,7 +219,7 @@ const fetchCheckRuns = async (repo: string, since: Date): Promise<CheckRun[]> =>
 
 // Every issue open now (the ready queue), and every one updated since then
 // (an Idea declined, a design Ticket its PR closed). Not pull requests.
-const fetchIssues = async (repo: string, since: Date): Promise<Issue[]> => {
+const issuesOf = once(async (repo: string, since: Date): Promise<Issue[]> => {
   const found = [
     ...(await list<Issue & { pull_request?: unknown }>(`repos/${repo}/issues?state=open`)),
     ...(await list<Issue & { pull_request?: unknown }>(
@@ -179,35 +230,50 @@ const fetchIssues = async (repo: string, since: Date): Promise<Issue[]> => {
     ...pick(issue, ["number", "html_url", "state"]),
     labels: issue.labels.map(({ name }) => ({ name })),
   }));
+});
+
+const trimEvent = (event: IssueEvent): IssueEvent => ({
+  ...pick(event, ["event", "created_at", "state_reason"]),
+  actor: event.actor && pick(event.actor, ["login", "type"]),
+  label: event.label && { name: event.label.name },
+  issue: pick(event.issue, ["number", "html_url"]),
+});
+
+// Label, close and merge events on issues and pull requests since then, and
+// every event on the open threads above, newest first. One thread's own
+// events (`…/issues/{n}/events`) don't name it, so it is added.
+const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> => {
+  const events = await list<IssueEvent>(
+    `repos/${repo}/issues/events`,
+    undefined,
+    (event) => Date.parse(event.created_at) < since.getTime(),
+  );
+  const { open } = await fetchThreads(repo, since);
+  for (const issue of open)
+    events.push(
+      ...(await list<Omit<IssueEvent, "issue">>(`repos/${repo}/issues/${issue.number}/events`)).map(
+        (event) => ({ ...event, issue }),
+      ),
+    );
+  return unique(events.map(trimEvent), (event) => JSON.stringify(event)).toSorted((a, b) =>
+    b.created_at.localeCompare(a.created_at),
+  );
 };
 
-// Label, close and merge events on issues and pull requests since then,
-// newest first.
-const fetchEvents = async (repo: string, since: Date): Promise<IssueEvent[]> =>
-  (
-    await list<IssueEvent>(
-      `repos/${repo}/issues/events`,
-      undefined,
-      (event) => Date.parse(event.created_at) < since.getTime(),
-    )
-  ).map((event) => ({
-    ...pick(event, ["event", "created_at", "state_reason"]),
-    actor: event.actor && pick(event.actor, ["login", "type"]),
-    label: event.label && { name: event.label.name },
-    issue: pick(event.issue, ["number", "html_url"]),
-  }));
-
 // Pull requests updated since then, most recently updated first: any closed
-// or merged since then is among them. Only one no implement branch names a
-// Ticket for gets its files read: a `DESIGN.md` PR is known by them.
-const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> => {
-  const pulls = (
-    await list<Pull & { updated_at: string }>(
+// or merged since then is among them, and every one open now, however old.
+// Only one no implement branch names a Ticket for gets its files read: a
+// `DESIGN.md` PR is known by them.
+const pullsOf = once(async (repo: string, since: Date): Promise<Pull[]> => {
+  const found = [
+    ...(await list<Pull & { updated_at: string }>(
       `repos/${repo}/pulls?state=all&sort=updated&direction=desc`,
       undefined,
       (pull) => Date.parse(pull.updated_at) < since.getTime(),
-    )
-  ).map((pull) => ({
+    )),
+    ...(await list<Pull & { updated_at: string }>(`repos/${repo}/pulls?state=open`)),
+  ];
+  const pulls = unique(found, ({ number }) => `${number}`).map((pull) => ({
     ...pick(pull, ["number", "html_url", "created_at", "closed_at", "merged_at"]),
     head: pick(pull.head, ["ref"]),
   }));
@@ -225,7 +291,7 @@ const fetchPulls = async (repo: string, since: Date): Promise<Pull[]> => {
           },
     );
   return withFiles;
-};
+});
 
 // Commits to the Team's charters, docs/team/, on the default branch since
 // then. A repo with no such folder has none.
@@ -248,9 +314,9 @@ const FETCHERS: {
 } = {
   runs: fetchRuns,
   comments: fetchComments,
-  issues: fetchIssues,
+  issues: issuesOf,
   events: fetchEvents,
-  pulls: fetchPulls,
+  pulls: pullsOf,
   checkRuns: fetchCheckRuns,
   charterCommits: fetchCharterCommits,
   teamLogs: fetchTeamLogs,

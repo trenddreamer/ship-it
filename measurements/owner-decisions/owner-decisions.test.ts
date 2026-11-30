@@ -250,6 +250,17 @@ describe("An **Owner:** question waiting", () => {
   it("isn't flagged once answered", () => {
     expect(waiting("2026-12-01T05:00:00Z", EVENTS)).toEqual([]);
   });
+
+  it("is flagged every day it waits, however long before the week it was asked", () => {
+    // #90's question of Sunday 29 Nov, unanswered on Wednesday 9 Dec, more
+    // than a week on.
+    expect(waiting("2026-12-09T03:30:00Z")).toEqual([
+      expect.objectContaining({
+        text: "An **Owner:** question has waited 238.8 hours.",
+        links: [INSPECTOR_ON_90.html_url],
+      }),
+    ]);
+  });
 });
 
 describe("Monday's comparison", () => {

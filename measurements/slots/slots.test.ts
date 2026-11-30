@@ -371,6 +371,10 @@ describe("starts that belong to no slot", () => {
       "neither a start nor a retry",
       (note: Comment) => ({ ...note, body: note.body.replace("Started", "Held") }),
     ],
+    [
+      "quoting a start, not opening with one",
+      (note: Comment) => ({ ...note, body: `Not yet. ${note.body}` }),
+    ],
     ["eleven minutes after", (note: Comment) => ({ ...note, created_at: "2026-12-01T13:11:00Z" })],
     ["eleven minutes before", (note: Comment) => ({ ...note, created_at: "2026-12-01T12:49:00Z" })],
   ])("count as the Owner's when Chief's note is %s", (_, change) => {

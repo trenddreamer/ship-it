@@ -5,7 +5,7 @@
 // yet says so in its name.
 import * as fs from "node:fs";
 import * as path from "node:path";
-import type { Data, RepoData } from "./data.ts";
+import { type Data, type RepoData, emptyRepo } from "./data.ts";
 import type { Flag } from "./family.ts";
 import { type Measurements, measure } from "./measure.ts";
 
@@ -16,18 +16,9 @@ export const MARKETPLACE = "trenddreamer/ship-it-marketplace";
 export const fixture = <T>(file: string): T =>
   JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8")) as T;
 
-// One repo's data, with nothing in it but what a test gives. A family that
-// adds a field to RepoData adds its empty default here.
+// One repo's data, with nothing in it but what a test gives.
 export const repo = (name: string, data: Partial<Omit<RepoData, "repo">> = {}): RepoData => ({
-  repo: name,
-  runs: [],
-  comments: [],
-  issues: [],
-  events: [],
-  pulls: [],
-  checkRuns: [],
-  charterCommits: [],
-  teamLogs: [],
+  ...emptyRepo(name),
   ...data,
 });
 

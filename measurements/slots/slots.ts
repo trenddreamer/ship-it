@@ -4,9 +4,10 @@
 import { STATUS_MARKER } from "../../.sandcastle/agent-workflows/shared/status-comment.ts";
 import { type LimitKind, limitKind } from "../../.sandcastle/agent-workflows/shared/usage-limit.ts";
 import type { Comment, IssueEvent } from "../data.ts";
-import type { Context, Family, Flag, Scope } from "../family.ts";
+import { type Context, type Family, type Flag, type Scope, repoData } from "../family.ts";
 import { within } from "../periods.ts";
-import { type SlotTime, sast, slotOf } from "../schedule-times.ts";
+import { MINUTE, sast } from "../sast.ts";
+import { type SlotTime, slotOf } from "../schedule-times.ts";
 import { signature, startOrRetry } from "../team-comments.ts";
 import { THRESHOLDS } from "../thresholds.ts";
 import { renderSlots } from "./render.ts";
@@ -56,9 +57,9 @@ const RETRY_LABELS = [...START_LABELS, "agent:review"];
 
 // How far apart Chief's label and its comment may be. It comments seconds
 // after putting the label on.
-const CHIEF_NOTE_MS = 10 * 60 * 1000;
+const CHIEF_NOTE_MS = 10 * MINUTE;
 // How far the Factory's comment quoting the limit may be from its label.
-const LIMIT_COMMENT_MS = 30 * 60 * 1000;
+const LIMIT_COMMENT_MS = 30 * MINUTE;
 
 // `agent:limit` began with #96, on 29 Nov 2026. A run stopped by the limit
 // before then wasn't labelled, so limits are counted only from then.
@@ -86,9 +87,6 @@ const labelled = (context: Context, name: (label: string) => boolean): Labelled[
     }),
   );
 
-const commentsOf = (context: Context, repo: string): Comment[] =>
-  context.data.repos.find((data) => data.repo === repo)?.comments ?? [];
-
 type Started = Start & { repo: string; chief: boolean; slot?: SlotTime };
 
 // Every start by the Owner's account, in any period, with Chief's note when
@@ -98,7 +96,7 @@ const starts = (context: Context): Started[] => {
   return labelled(context, (label) => RETRY_LABELS.includes(label))
     .filter(({ event }) => event.actor?.login === owner)
     .flatMap(({ repo, event, label }) => {
-      const note = commentsOf(context, repo).find(
+      const note = repoData(context, repo).comments.find(
         (comment) =>
           onIssue(comment, event.issue.number) &&
           signature(comment.body) === "Chief" &&
@@ -169,8 +167,8 @@ const limits = (context: Context, { repos, period }: Scope): Limit[] =>
         Date.parse(event.created_at) >= LIMITS_BEGAN,
     )
     .map(({ repo, event }) => {
-      const quoted = commentsOf(context, repo)
-        .filter(
+      const quoted = repoData(context, repo)
+        .comments.filter(
           (comment) =>
             onIssue(comment, event.issue.number) &&
             comment.body.includes(STATUS_MARKER) &&

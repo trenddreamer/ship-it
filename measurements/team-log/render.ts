@@ -1,25 +1,13 @@
 // The Team's runs' part of a section of measurements.md.
+import { sast } from "../sast.ts";
 import type { BotRuns, TeamLog } from "./team-log.ts";
-
-const SAST = "Africa/Johannesburg";
-const when = new Intl.DateTimeFormat("en-GB", {
-  timeZone: SAST,
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
 
 const cells = (runs: BotRuns | undefined): string =>
   runs ? `${runs.due} | ${runs.ran} | ${runs.missed.length}` : "0 | 0 | 0";
 
 const missedList = (heading: string, { bots }: TeamLog): string[] => {
   const runs = bots.flatMap(({ bot, missed }) =>
-    missed.map(
-      ({ run, at }) => `- ${bot}: ${run}, due ${when.format(new Date(at)).replace(",", "")}`,
-    ),
+    missed.map(({ run, at }) => `- ${bot}: ${run}, due ${sast(at)}`),
   );
   return runs.length === 0 ? [`${heading}: none.`] : [`${heading}:`, "", ...runs];
 };

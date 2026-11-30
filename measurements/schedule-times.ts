@@ -1,11 +1,7 @@
 // Arithmetic on docs/team/schedule.yml's times. They are all SAST (UTC+2,
 // no daylight saving), whatever the time zone of the machine that runs it.
+import { DAY, HOUR, MINUTE, SAST } from "./sast.ts";
 import type { Schedule } from "./schedule.ts";
-
-const MINUTE = 60 * 1000;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-const SAST = 2 * HOUR;
 
 // In getUTCDay's order, Sunday first.
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
@@ -34,22 +30,6 @@ export const slotOf = (schedule: Schedule, time: string): SlotTime | undefined =
   if (!latest || local >= latest.at + schedule.slot_hours * HOUR) return undefined;
   return { ...latest.slot, start: new Date(latest.at - SAST).toISOString() };
 };
-
-const DAY_AND_TIME = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Africa/Johannesburg",
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-
-// A GitHub timestamp as SAST, as the report says it: "Tue 1 Dec 17:40". A
-// slot is named by its start: "Tue 1 Dec 17:00". en-GB puts a comma after
-// the weekday and before the time.
-export const sast = (time: string): string =>
-  DAY_AND_TIME.format(new Date(time)).replaceAll(",", "");
 
 // A run a bot was due to make: `bot` is its key in `routines`, `run` the
 // routine's name, and `at` when it was due.

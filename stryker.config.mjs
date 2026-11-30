@@ -30,6 +30,7 @@ export default {
     "measurements/team-comments.ts",
     "measurements/slots/slots.ts",
     "measurements/team-log/team-log.ts",
+    "measurements/sast.ts",
     ".sandcastle/agent-workflows/implement/branch.ts",
     ".sandcastle/agent-workflows/shared/status-comment.ts",
     ".sandcastle/agent-workflows/route/route.ts",

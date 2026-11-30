@@ -59,7 +59,7 @@ Every Factory run draws on one Claude subscription, the Owner's, which he works 
 
 Each week has one Team log: an issue in this repo labelled `team-log`, opened on Monday by the Measurements workflow, which closes the week before's. It is never an Idea or a Ticket: don't triage it, label it or start work on it.
 
-**Every run gets a note,** even one with nothing to do, so a bot that has stopped running shows. At the end of each run, comment once on the week's open Team log:
+**Every run gets a note,** even one with nothing to do, so a bot that has stopped running shows. At the end of each run, comment once on the Team log of the week the run was due in (a Sunday-night run noted after midnight goes on the old week's, though it is closed); a note on another week's doesn't count:
 
 - first line, the run, named as in `schedule.yml` (e.g. `Run: triage`);
 - then what it did, a line or two with links, or `Nothing to do.`;
@@ -177,7 +177,7 @@ Midlands What's On is the Marketplace's sister product, and the first place to l
 
 The Measurements workflow works these out from GitHub at 05:00 every day, for each Enrolled repo and this one, and writes them to [`measurements.md`](https://github.com/trenddreamer/ship-it/blob/measurements/measurements.md) on the `measurements` branch. This is the one list of what is measured. Chief quotes it and judges the candidates (chief.md, "The Measurements"). Nobody counts by hand.
 
-- **Flags**, first, each past its threshold in [thresholds.ts](../../measurements/thresholds.ts): the same failure cause; a usage limit hit; work started outside a slot, or over a slot's budget; a passed PR waiting for Inspector; a passing verdict on red CI; the ready queue; an **Owner:** question waiting; a bot missing from the Team log.
+- **Flags**, first, each past its threshold in [thresholds.ts](../../measurements/thresholds.ts): the same failure cause; a usage limit hit; work started outside a slot, or over a slot's budget; a passed PR waiting for Inspector, and an **Owner:** question waiting, every day they wait, however old; a passing verdict on red CI, on the day CI went red; the ready queue; a bot missing from the Team log; no Team log for this week.
 - Then, for each repo and all repos together, in the 24 hours and the week so far:
   - **Factory runs:** explore, implement and review runs, failed, and minutes; every workflow's minutes; failures by cause.
   - **Slots and usage limits:** Tickets Chief started in each slot, and retries; started outside a slot, over its budget, or by the Owner; five-hour, weekly and other limits, each with its slot.

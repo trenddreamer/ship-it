@@ -37,6 +37,20 @@ const MARKETPLACE_DATA = repo(MARKETPLACE, {
 const marketplace = (measurements: ReturnType<typeof measureAt>) =>
   measurements.repos.find((section) => section.repo === MARKETPLACE);
 
+// What ended PR #6's wait on Sunday, with Inspector's decision (made up)
+// written as `body`.
+const decidedOn6 = (body: string) =>
+  marketplace(
+    measureAt(MONDAY_MORNING, {
+      marketplace: repo(MARKETPLACE, {
+        pulls: PULLS,
+        comments: COMMENTS.map((comment) =>
+          comment.html_url.endsWith("-7250828265") ? { ...comment, body } : comment,
+        ),
+      }),
+    }),
+  )?.day.mergeStep.waits.find(({ pr }) => pr.endsWith("/6"))?.decided;
+
 describe("The merge step", () => {
   it("counts the pull requests merged in each repo, and not those closed unmerged", () => {
     // Sunday from 05:00: #6, #8, #9, #10, #11 and #12. #7 was closed
@@ -117,6 +131,22 @@ describe("The merge step", () => {
     ).toEqual(["7", "5"]);
   });
 
+  describe("reads Inspector's decision from its comment's first line", () => {
+    it("after blank lines, plain, with nothing after it", () => {
+      expect(decidedOn6("\n\nInspector: merge")).toBe("merge");
+    });
+
+    it("with the commit and more after it, which it leaves off", () => {
+      expect(decidedOn6("Inspector: merged at `53fd704`. Owner approved.")).toBe("merged");
+    });
+
+    it("and not from a comment that only names Inspector", () => {
+      expect(decidedOn6("Over to Inspector: merge when CI passes.\n\n— Claude Code")).toBe(
+        undefined,
+      );
+    });
+  });
+
   it("lists and flags a verdict that passed with CI running on a commit whose CI then failed", () => {
     // Made up: no real verdict says RUNNING yet. PR #7's passing verdict, as
     // the review workflow writes it since #95, on 9a07b96: its real
@@ -142,6 +172,8 @@ describe("The merge step", () => {
       pr: `https://github.com/${MARKETPLACE}/pull/7`,
       verdict: running.html_url,
       sha: "9a07b96",
+      // The verdict's time: its `check` had already failed, at 21:47:48.
+      at: "2026-11-28T21:51:53Z",
       checks: [`https://github.com/${MARKETPLACE}/actions/runs/46193241965/job/141128582744`],
     };
     expect(marketplace(measurements)?.day.mergeStep.redCi).toEqual([redCi]);
@@ -151,6 +183,46 @@ describe("The merge step", () => {
       text: `A review passed ${MARKETPLACE}#7 with CI running on \`9a07b96\`, and CI then failed.`,
       links: [running.html_url, ...redCi.checks],
     });
+  });
+
+  it("lists and flags a red CI in the 24 hours CI went red, however old the verdict", () => {
+    // Made up: PR #7's passing verdict of Saturday 28 Nov with CI running on
+    // 9a07b96, and its `check` failing only on Monday 30 Nov at 12:00 SAST,
+    // in the next week.
+    const running: Comment = {
+      ...recorded(PR_7_VERDICT),
+      body: recorded(PR_7_VERDICT).body.replace(
+        "\n---\n",
+        `\n## CI: RUNNING\nCI was still running on \`9a07b96\`, the commit this review read, when the review finished: [CI](https://github.com/${MARKETPLACE}/actions/runs/46193241965). Its result decides the merge.\n\n---\n`,
+      ),
+    };
+    const lateRed = CHECK_RUNS.map((check) =>
+      check.conclusion === "failure" ? { ...check, completed_at: "2026-11-30T10:00:00Z" } : check,
+    );
+    const at = (now: string) =>
+      measureAt(now, {
+        marketplace: repo(MARKETPLACE, {
+          pulls: PULLS,
+          comments: COMMENTS.map((comment) =>
+            comment.html_url === running.html_url ? running : comment,
+          ),
+          checkRuns: lateRed,
+        }),
+      });
+    const RED = "Passing verdict on red CI";
+
+    // Saturday's 24 hours, when the verdict passed, and Sunday's.
+    expect(at(SUNDAY_MORNING).total.day.mergeStep.redCi).toEqual([]);
+    expect(flagged(at(MONDAY_MORNING), RED)).toEqual([]);
+    // Monday's, when CI went red, in the week it went red.
+    const tuesday = at("2026-12-01T03:30:00Z");
+    expect(tuesday.total.day.mergeStep.redCi.map(({ verdict }) => verdict)).toEqual([
+      running.html_url,
+    ]);
+    expect(tuesday.total.week.mergeStep.redCi).toHaveLength(1);
+    expect(flagged(tuesday, RED)).toHaveLength(1);
+    // And never again.
+    expect(flagged(at("2026-12-02T03:30:00Z"), RED)).toEqual([]);
   });
 
   it("doesn't judge a passing verdict from before the CI section", () => {
@@ -231,7 +303,7 @@ describe("The merge step", () => {
       repo(MARKETPLACE, { pulls: open, comments, checkRuns: CHECK_RUNS });
     const WAITING = {
       flag: "Passed PR waiting for Inspector",
-      text: `${MARKETPLACE}#12 passed review and still waits for Inspector after its run due at 2026-11-29 21:45 SAST.`,
+      text: `${MARKETPLACE}#12 passed review and still waits for Inspector after its run due at Sun 29 Nov 21:45.`,
       links: [
         `https://github.com/${MARKETPLACE}/pull/12`,
         `https://github.com/${MARKETPLACE}/pull/12#issuecomment-7257962634`,
@@ -242,6 +314,16 @@ describe("The merge step", () => {
       const measurements = measureAt(MONDAY_MORNING, { marketplace: waiting(COMMENTS) });
 
       expect(flagged(measurements, WAITING.flag)).toEqual([WAITING]);
+    });
+
+    it("is flagged every day it waits, however long before the week it passed", () => {
+      // Wednesday 9 Dec, 05:30 SAST: ten days on, in the week after next.
+      expect(
+        flagged(
+          measureAt("2026-12-09T03:30:00Z", { marketplace: waiting(COMMENTS) }),
+          WAITING.flag,
+        ),
+      ).toEqual([WAITING]);
     });
 
     it("is flagged when Inspector decided only before the verdict, whatever came after it", () => {
