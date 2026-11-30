@@ -66,7 +66,8 @@ name: Measurements
 #                reads the Enrolled repos with the same token, which works
 #                only while they are public: when they go private (#56), the
 #                fetching switches to the Factory App's token (#56's
-#                checklist).
+#                checklist). Only the fetch and the push hold the token:
+#                `npm ci` runs its packages' install scripts without it.
 #     team-log   Issues: write, for the Team log only: to create the
 #                `team-log` label if it is missing, and to open, reopen,
 #                comment on and close the Team log issues. It checks out no
@@ -103,8 +104,9 @@ jobs:
       issues: read # the Home repo's issues, their comments and label events
       pull-requests: read # the Home repo's pull requests and their files
       checks: read # the check-runs on the commits the Home repo's reviews read
-    env:
-      GH_TOKEN: ${{ github.token }}
+    # GH_TOKEN can push, so only the two steps that use it hold it: not
+    # `npm ci`, whose packages' install scripts run in their step's
+    # environment, nor the step that works out the Measurements.
     steps:
       - uses: actions/checkout@v4
         with:
@@ -124,6 +126,8 @@ jobs:
 
       # The Home repo is never in the Registry, so it is passed on its own.
       - name: Fetch the repos' runs and comments
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/measurements"
@@ -141,6 +145,8 @@ jobs:
       # A clone of the branch alone, outside the checkout. The token goes in
       # a header on each command, never into .git/config.
       - name: Write them to the measurements branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           branch="$RUNNER_TEMP/measurements/branch"
