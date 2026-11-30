@@ -54,7 +54,7 @@ export const SCHEDULE = {
         days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
         times: ["06:00", "13:00"],
       },
-      { run: "journey walk", days: ["wed"], times: [] },
+      { run: "journey walk", days: ["wed"], times: ["13:30"] },
     ],
     chief: [
       { run: "slot", at: "slots" },
