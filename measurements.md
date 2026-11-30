@@ -1,11 +1,10 @@
 # Measurements
 
-Worked out on Mon 30 Nov 2026 at 09:20 SAST, for the 24 hours from Sun 29 Nov 05:00 to Mon 30 Nov 05:00, and the week so far from Mon 30 Nov 00:00.
+Worked out on Mon 30 Nov 2026 at 09:22 SAST, for the 24 hours from Sun 29 Nov 05:00 to Mon 30 Nov 05:00, and the week so far from Mon 30 Nov 00:00.
 
 ## Flags
 
 - **Ready queue**: 11 Tickets wait at `ready-for-agent`, over 10: more than two days' work. [1](https://github.com/trenddreamer/ship-it/issues/131), [2](https://github.com/trenddreamer/ship-it/issues/106), [3](https://github.com/trenddreamer/ship-it/issues/103), [4](https://github.com/trenddreamer/ship-it/issues/102), [5](https://github.com/trenddreamer/ship-it/issues/101), [6](https://github.com/trenddreamer/ship-it/issues/100), [7](https://github.com/trenddreamer/ship-it/issues/97), [8](https://github.com/trenddreamer/ship-it/issues/88), [9](https://github.com/trenddreamer/ship-it/issues/87), [10](https://github.com/trenddreamer/ship-it/issues/85), [11](https://github.com/trenddreamer/ship-it/issues/83)
-- **No Team log**: This week's Team log, `Team log: week of 30 Nov 2026`, isn't open, so the runs due this week can't be noted, and none is counted as missed. [1](https://github.com/trenddreamer/ship-it/actions/workflows/measurements.yml)
 
 ## trenddreamer/ship-it
 
