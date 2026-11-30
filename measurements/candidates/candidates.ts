@@ -120,8 +120,7 @@ const closedUnmerged = ({ repos }: Data): Candidate[] =>
   );
 
 const sentBack = (comment: Comment): boolean =>
-  signature(comment.body) === "Inspector" &&
-  inspectorDecision(comment.body)?.decision === "send back";
+  signature(comment.body) === "Inspector" && inspectorDecision(comment.body) === "send back";
 
 // Each round candidate's Ticket in the Home repo: the issue itself, or the
 // Ticket a Factory PR's branch names. Null for a PR the data doesn't hold,

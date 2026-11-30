@@ -216,7 +216,7 @@ describe("The Team's schedule against the Team log", () => {
       home: home([
         {
           ...note("Lead", "triage", "2026-12-01T04:20:00Z"),
-          body: "Run:  Triage \r\nNothing to do.\r\n\r\n— Lead (Marketplace Team) \r\n\r\n",
+          body: "Run:  Triage \r\nNothing to do.\r\n\r\n  — Lead (Marketplace Team) \r\n\r\n",
         },
       ]),
     });

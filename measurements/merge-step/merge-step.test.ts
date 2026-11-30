@@ -37,6 +37,20 @@ const MARKETPLACE_DATA = repo(MARKETPLACE, {
 const marketplace = (measurements: ReturnType<typeof measureAt>) =>
   measurements.repos.find((section) => section.repo === MARKETPLACE);
 
+// What ended PR #6's wait on Sunday, with Inspector's decision (made up)
+// written as `body`.
+const decidedOn6 = (body: string) =>
+  marketplace(
+    measureAt(MONDAY_MORNING, {
+      marketplace: repo(MARKETPLACE, {
+        pulls: PULLS,
+        comments: COMMENTS.map((comment) =>
+          comment.html_url.endsWith("-7250828265") ? { ...comment, body } : comment,
+        ),
+      }),
+    }),
+  )?.day.mergeStep.waits.find(({ pr }) => pr.endsWith("/6"))?.decided;
+
 describe("The merge step", () => {
   it("counts the pull requests merged in each repo, and not those closed unmerged", () => {
     // Sunday from 05:00: #6, #8, #9, #10, #11 and #12. #7 was closed
@@ -115,6 +129,22 @@ describe("The merge step", () => {
     expect(
       marketplace(measurements)?.day.mergeStep.waits.map(({ pr }) => pr.split("/").pop()),
     ).toEqual(["7", "5"]);
+  });
+
+  describe("reads Inspector's decision from its comment's first line", () => {
+    it("after blank lines, plain, with nothing after it", () => {
+      expect(decidedOn6("\n\nInspector: merge")).toBe("merge");
+    });
+
+    it("with the commit and more after it, which it leaves off", () => {
+      expect(decidedOn6("Inspector: merged at `53fd704`. Owner approved.")).toBe("merged");
+    });
+
+    it("and not from a comment that only names Inspector", () => {
+      expect(decidedOn6("Over to Inspector: merge when CI passes.\n\n— Claude Code")).toBe(
+        undefined,
+      );
+    });
   });
 
   it("lists and flags a verdict that passed with CI running on a commit whose CI then failed", () => {

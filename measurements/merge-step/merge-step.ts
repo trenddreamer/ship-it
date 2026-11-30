@@ -76,7 +76,7 @@ const waitsOn = (pr: string, comments: Comment[]): InspectorWait[] => {
         pr,
         verdict: passed.html_url,
         decision: comment.html_url,
-        decided: decision.decision,
+        decided: decision,
         at: comment.created_at,
         minutes: minutesBetween(passed.created_at, comment.created_at),
       });
