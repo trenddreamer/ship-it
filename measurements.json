@@ -1,40 +1,32 @@
 {
-  "now": "2026-12-01T20:27:36.803Z",
+  "now": "2026-12-03T01:38:17.679Z",
   "periods": {
     "day": {
-      "start": "2026-11-30T03:00:00.000Z",
-      "end": "2026-12-01T03:00:00.000Z"
+      "start": "2026-12-01T03:00:00.000Z",
+      "end": "2026-12-02T03:00:00.000Z"
     },
     "week": {
       "start": "2026-11-29T22:00:00.000Z",
-      "end": "2026-12-01T03:00:00.000Z"
+      "end": "2026-12-02T03:00:00.000Z"
     },
     "candidates": {
       "start": "2026-11-29T22:00:00.000Z",
-      "end": "2026-12-01T03:00:00.000Z"
+      "end": "2026-12-02T03:00:00.000Z"
     }
   },
   "flags": [
     {
-      "flag": "Same failure cause",
-      "text": "`Claude's usage limit` failed 2 runs in the 24 hours.",
+      "flag": "Usage limit hit",
+      "text": "Claude's five-hour limit stopped #101 at Tue 1 Dec 22:07 SAST, in the Tue 1 Dec 22:00 slot.",
       "links": [
-        "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46446792029",
-        "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46447322124"
+        "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324099797"
       ]
     },
     {
       "flag": "Usage limit hit",
-      "text": "Claude's five-hour limit stopped #103 at Mon 30 Nov 17:12 SAST, in the Mon 30 Nov 17:00 slot.",
+      "text": "Claude's five-hour limit stopped #102 at Tue 1 Dec 22:08 SAST, in the Tue 1 Dec 22:00 slot.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044"
-      ]
-    },
-    {
-      "flag": "Usage limit hit",
-      "text": "Claude's five-hour limit stopped #83 at Mon 30 Nov 17:12 SAST, in the Mon 30 Nov 17:00 slot.",
-      "links": [
-        "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+        "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
       ]
     }
   ],
@@ -60,60 +52,67 @@
               "minutes": 0
             }
           },
-          "minutes": 8.2,
+          "minutes": 3.9,
           "failures": []
         },
         "slots": {
           "slots": [
             {
-              "slot": "Mon 30 Nov 17:00",
-              "start": "2026-11-30T15:00:00.000Z",
+              "slot": "Tue 1 Dec 17:00",
+              "start": "2026-12-01T15:00:00.000Z",
               "budget": 2,
               "tickets": 2,
               "starts": [
                 {
-                  "ticket": "https://github.com/trenddreamer/ship-it/issues/83",
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/97",
                   "label": "agent:implement",
-                  "at": "2026-11-30T15:04:15Z",
+                  "at": "2026-12-01T15:11:03Z",
                   "retry": false,
-                  "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282382312"
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7315486238"
                 },
                 {
-                  "ticket": "https://github.com/trenddreamer/ship-it/issues/103",
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/100",
                   "label": "agent:explore",
-                  "at": "2026-11-30T15:04:20Z",
+                  "at": "2026-12-01T15:11:08Z",
                   "retry": false,
-                  "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282384745"
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7315488839"
                 }
               ]
             },
             {
-              "slot": "Mon 30 Nov 22:00",
-              "start": "2026-11-30T20:00:00.000Z",
+              "slot": "Tue 1 Dec 22:00",
+              "start": "2026-12-01T20:00:00.000Z",
               "budget": 2,
-              "tickets": 1,
+              "tickets": 2,
               "starts": [
                 {
-                  "ticket": "https://github.com/trenddreamer/ship-it/issues/83",
-                  "label": "agent:review",
-                  "at": "2026-11-30T20:09:16Z",
-                  "retry": true,
-                  "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7290490185"
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                  "label": "agent:explore",
+                  "at": "2026-12-01T20:06:06Z",
+                  "retry": false,
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324041870"
+                },
+                {
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+                  "label": "agent:explore",
+                  "at": "2026-12-01T20:06:11Z",
+                  "retry": false,
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324044300"
                 }
               ]
             },
             {
-              "slot": "Tue 1 Dec 03:00",
-              "start": "2026-12-01T01:00:00.000Z",
+              "slot": "Wed 2 Dec 03:00",
+              "start": "2026-12-02T01:00:00.000Z",
               "budget": 1,
               "tickets": 1,
               "starts": [
                 {
-                  "ticket": "https://github.com/trenddreamer/ship-it/issues/103",
-                  "label": "agent:implement",
-                  "at": "2026-12-01T01:13:09Z",
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                  "label": "agent:explore",
+                  "at": "2026-12-02T01:21:37Z",
                   "retry": true,
-                  "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7297236424"
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7331608929"
                 }
               ]
             }
@@ -123,23 +122,23 @@
           "byOwner": [],
           "limits": [
             {
-              "ticket": "https://github.com/trenddreamer/ship-it/issues/103",
-              "at": "2026-11-30T15:12:00Z",
+              "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+              "at": "2026-12-01T20:07:57Z",
               "kind": "five-hour",
-              "slot": "Mon 30 Nov 17:00",
-              "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044"
+              "slot": "Tue 1 Dec 22:00",
+              "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324099797"
             },
             {
-              "ticket": "https://github.com/trenddreamer/ship-it/issues/83",
-              "at": "2026-11-30T15:12:03Z",
+              "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+              "at": "2026-12-01T20:08:02Z",
               "kind": "five-hour",
-              "slot": "Mon 30 Nov 17:00",
-              "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+              "slot": "Tue 1 Dec 22:00",
+              "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
             }
           ]
         },
         "mergeStep": {
-          "merged": 3,
+          "merged": 0,
           "waits": [],
           "redCi": [],
           "notJudged": 0
@@ -147,21 +146,16 @@
         "teamWork": {
           "ideas": {
             "filed": [
-              "https://github.com/trenddreamer/ship-it/issues/131",
-              "https://github.com/trenddreamer/ship-it/issues/132",
-              "https://github.com/trenddreamer/ship-it/issues/133",
-              "https://github.com/trenddreamer/ship-it/issues/137",
-              "https://github.com/trenddreamer/ship-it/issues/138"
+              "https://github.com/trenddreamer/ship-it/issues/139",
+              "https://github.com/trenddreamer/ship-it/issues/140",
+              "https://github.com/trenddreamer/ship-it/issues/142",
+              "https://github.com/trenddreamer/ship-it/issues/143"
             ],
             "taken": [
-              "https://github.com/trenddreamer/ship-it/issues/131",
-              "https://github.com/trenddreamer/ship-it/issues/87",
-              "https://github.com/trenddreamer/ship-it/issues/88",
-              "https://github.com/trenddreamer/ship-it/issues/138"
+              "https://github.com/trenddreamer/ship-it/issues/139"
             ],
             "declined": [
-              "https://github.com/trenddreamer/ship-it/issues/133",
-              "https://github.com/trenddreamer/ship-it/issues/89"
+              "https://github.com/trenddreamer/ship-it/issues/140"
             ]
           },
           "design": {
@@ -173,10 +167,11 @@
             "merged": []
           },
           "readyQueue": [
+            "https://github.com/trenddreamer/ship-it/issues/149",
+            "https://github.com/trenddreamer/ship-it/issues/146",
             "https://github.com/trenddreamer/ship-it/issues/139",
             "https://github.com/trenddreamer/ship-it/issues/138",
             "https://github.com/trenddreamer/ship-it/issues/131",
-            "https://github.com/trenddreamer/ship-it/issues/106",
             "https://github.com/trenddreamer/ship-it/issues/88",
             "https://github.com/trenddreamer/ship-it/issues/87",
             "https://github.com/trenddreamer/ship-it/issues/85"
@@ -191,26 +186,26 @@
           "bots": [
             {
               "bot": "scout",
-              "due": 1,
-              "ran": 1,
+              "due": 2,
+              "ran": 2,
               "missed": []
             },
             {
               "bot": "lead",
-              "due": 1,
-              "ran": 1,
+              "due": 2,
+              "ran": 2,
               "missed": []
             },
             {
               "bot": "designer",
-              "due": 1,
-              "ran": 1,
+              "due": 2,
+              "ran": 2,
               "missed": []
             },
             {
               "bot": "chief",
-              "due": 3,
-              "ran": 3,
+              "due": 4,
+              "ran": 4,
               "missed": []
             },
             {
@@ -241,7 +236,7 @@
               "minutes": 0
             }
           },
-          "minutes": 8.8,
+          "minutes": 12.7,
           "failures": []
         },
         "slots": {
@@ -312,6 +307,65 @@
                   "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7297236424"
                 }
               ]
+            },
+            {
+              "slot": "Tue 1 Dec 17:00",
+              "start": "2026-12-01T15:00:00.000Z",
+              "budget": 2,
+              "tickets": 2,
+              "starts": [
+                {
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/97",
+                  "label": "agent:implement",
+                  "at": "2026-12-01T15:11:03Z",
+                  "retry": false,
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7315486238"
+                },
+                {
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/100",
+                  "label": "agent:explore",
+                  "at": "2026-12-01T15:11:08Z",
+                  "retry": false,
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7315488839"
+                }
+              ]
+            },
+            {
+              "slot": "Tue 1 Dec 22:00",
+              "start": "2026-12-01T20:00:00.000Z",
+              "budget": 2,
+              "tickets": 2,
+              "starts": [
+                {
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                  "label": "agent:explore",
+                  "at": "2026-12-01T20:06:06Z",
+                  "retry": false,
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324041870"
+                },
+                {
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+                  "label": "agent:explore",
+                  "at": "2026-12-01T20:06:11Z",
+                  "retry": false,
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324044300"
+                }
+              ]
+            },
+            {
+              "slot": "Wed 2 Dec 03:00",
+              "start": "2026-12-02T01:00:00.000Z",
+              "budget": 1,
+              "tickets": 1,
+              "starts": [
+                {
+                  "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                  "label": "agent:explore",
+                  "at": "2026-12-02T01:21:37Z",
+                  "retry": true,
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7331608929"
+                }
+              ]
             }
           ],
           "outside": [],
@@ -331,6 +385,20 @@
               "kind": "five-hour",
               "slot": "Mon 30 Nov 17:00",
               "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+            },
+            {
+              "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+              "at": "2026-12-01T20:07:57Z",
+              "kind": "five-hour",
+              "slot": "Tue 1 Dec 22:00",
+              "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324099797"
+            },
+            {
+              "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+              "at": "2026-12-01T20:08:02Z",
+              "kind": "five-hour",
+              "slot": "Tue 1 Dec 22:00",
+              "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
             }
           ]
         },
@@ -347,17 +415,23 @@
               "https://github.com/trenddreamer/ship-it/issues/132",
               "https://github.com/trenddreamer/ship-it/issues/133",
               "https://github.com/trenddreamer/ship-it/issues/137",
-              "https://github.com/trenddreamer/ship-it/issues/138"
+              "https://github.com/trenddreamer/ship-it/issues/138",
+              "https://github.com/trenddreamer/ship-it/issues/139",
+              "https://github.com/trenddreamer/ship-it/issues/140",
+              "https://github.com/trenddreamer/ship-it/issues/142",
+              "https://github.com/trenddreamer/ship-it/issues/143"
             ],
             "taken": [
               "https://github.com/trenddreamer/ship-it/issues/131",
               "https://github.com/trenddreamer/ship-it/issues/87",
               "https://github.com/trenddreamer/ship-it/issues/88",
-              "https://github.com/trenddreamer/ship-it/issues/138"
+              "https://github.com/trenddreamer/ship-it/issues/138",
+              "https://github.com/trenddreamer/ship-it/issues/139"
             ],
             "declined": [
               "https://github.com/trenddreamer/ship-it/issues/133",
-              "https://github.com/trenddreamer/ship-it/issues/89"
+              "https://github.com/trenddreamer/ship-it/issues/89",
+              "https://github.com/trenddreamer/ship-it/issues/140"
             ]
           },
           "design": {
@@ -369,10 +443,11 @@
             "merged": []
           },
           "readyQueue": [
+            "https://github.com/trenddreamer/ship-it/issues/149",
+            "https://github.com/trenddreamer/ship-it/issues/146",
             "https://github.com/trenddreamer/ship-it/issues/139",
             "https://github.com/trenddreamer/ship-it/issues/138",
             "https://github.com/trenddreamer/ship-it/issues/131",
-            "https://github.com/trenddreamer/ship-it/issues/106",
             "https://github.com/trenddreamer/ship-it/issues/88",
             "https://github.com/trenddreamer/ship-it/issues/87",
             "https://github.com/trenddreamer/ship-it/issues/85"
@@ -387,32 +462,32 @@
           "bots": [
             {
               "bot": "scout",
-              "due": 1,
-              "ran": 1,
+              "due": 3,
+              "ran": 3,
               "missed": []
             },
             {
               "bot": "lead",
-              "due": 1,
-              "ran": 1,
+              "due": 3,
+              "ran": 3,
               "missed": []
             },
             {
               "bot": "designer",
-              "due": 1,
-              "ran": 1,
+              "due": 3,
+              "ran": 3,
               "missed": []
             },
             {
               "bot": "chief",
-              "due": 3,
-              "ran": 3,
+              "due": 7,
+              "ran": 7,
               "missed": []
             },
             {
               "bot": "inspector",
-              "due": 3,
-              "ran": 3,
+              "due": 6,
+              "ran": 6,
               "missed": []
             }
           ]
@@ -425,39 +500,32 @@
         "factoryRuns": {
           "kinds": {
             "explore": {
-              "runs": 1,
-              "failed": 0,
-              "minutes": 2.6
+              "runs": 3,
+              "failed": 1,
+              "minutes": 8
             },
             "implement": {
-              "runs": 3,
-              "failed": 1,
-              "minutes": 15.7
+              "runs": 1,
+              "failed": 0,
+              "minutes": 7.5
             },
             "review": {
-              "runs": 3,
-              "failed": 1,
-              "minutes": 10.6
+              "runs": 1,
+              "failed": 0,
+              "minutes": 6.1
             }
           },
-          "minutes": 37.3,
+          "minutes": 26.8,
           "failures": [
             {
               "cause": "Claude's usage limit",
               "runs": [
                 {
                   "repo": "trenddreamer/ship-it-marketplace",
-                  "kind": "implement",
-                  "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46446792029",
-                  "at": "2026-11-30T15:08:15Z",
-                  "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044"
-                },
-                {
-                  "repo": "trenddreamer/ship-it-marketplace",
-                  "kind": "review",
-                  "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46447322124",
-                  "at": "2026-11-30T15:10:58Z",
-                  "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+                  "kind": "explore",
+                  "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46734017937",
+                  "at": "2026-12-01T20:06:59Z",
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
                 }
               ]
             }
@@ -474,12 +542,12 @@
           "merged": 2,
           "waits": [
             {
-              "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/15",
-              "verdict": "https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7290587052",
-              "decision": "https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7297109480",
+              "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/16",
+              "verdict": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
+              "decision": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7314914348",
               "decided": "merge",
-              "at": "2026-12-01T01:07:23Z",
-              "minutes": 294
+              "at": "2026-12-01T14:50:29Z",
+              "minutes": 805
             }
           ],
           "redCi": [],
@@ -493,15 +561,13 @@
           },
           "design": {
             "filed": [],
-            "merged": []
+            "merged": [
+              "https://github.com/trenddreamer/ship-it-marketplace/pull/16"
+            ]
           },
           "designPrs": {
-            "opened": [
-              "https://github.com/trenddreamer/ship-it-marketplace/pull/14"
-            ],
-            "merged": [
-              "https://github.com/trenddreamer/ship-it-marketplace/pull/14"
-            ]
+            "opened": [],
+            "merged": []
           },
           "readyQueue": []
         },
@@ -518,22 +584,22 @@
         "factoryRuns": {
           "kinds": {
             "explore": {
-              "runs": 2,
-              "failed": 0,
-              "minutes": 5.7
+              "runs": 5,
+              "failed": 1,
+              "minutes": 13.7
             },
             "implement": {
-              "runs": 3,
+              "runs": 4,
               "failed": 1,
-              "minutes": 15.7
+              "minutes": 23.2
             },
             "review": {
-              "runs": 3,
+              "runs": 4,
               "failed": 1,
-              "minutes": 10.6
+              "minutes": 16.7
             }
           },
-          "minutes": 40.4,
+          "minutes": 67.2,
           "failures": [
             {
               "cause": "Claude's usage limit",
@@ -551,6 +617,13 @@
                   "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46447322124",
                   "at": "2026-11-30T15:10:58Z",
                   "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+                },
+                {
+                  "repo": "trenddreamer/ship-it-marketplace",
+                  "kind": "explore",
+                  "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46734017937",
+                  "at": "2026-12-01T20:06:59Z",
+                  "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
                 }
               ]
             }
@@ -564,7 +637,7 @@
           "limits": []
         },
         "mergeStep": {
-          "merged": 2,
+          "merged": 4,
           "waits": [
             {
               "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/15",
@@ -573,6 +646,14 @@
               "decided": "merge",
               "at": "2026-12-01T01:07:23Z",
               "minutes": 294
+            },
+            {
+              "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/16",
+              "verdict": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
+              "decision": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7314914348",
+              "decided": "merge",
+              "at": "2026-12-01T14:50:29Z",
+              "minutes": 805
             }
           ],
           "redCi": [],
@@ -586,7 +667,9 @@
           },
           "design": {
             "filed": [],
-            "merged": []
+            "merged": [
+              "https://github.com/trenddreamer/ship-it-marketplace/pull/16"
+            ]
           },
           "designPrs": {
             "opened": [
@@ -614,39 +697,32 @@
       "factoryRuns": {
         "kinds": {
           "explore": {
-            "runs": 1,
-            "failed": 0,
-            "minutes": 2.6
+            "runs": 3,
+            "failed": 1,
+            "minutes": 8
           },
           "implement": {
-            "runs": 3,
-            "failed": 1,
-            "minutes": 15.7
+            "runs": 1,
+            "failed": 0,
+            "minutes": 7.5
           },
           "review": {
-            "runs": 3,
-            "failed": 1,
-            "minutes": 10.6
+            "runs": 1,
+            "failed": 0,
+            "minutes": 6.1
           }
         },
-        "minutes": 45.4,
+        "minutes": 30.7,
         "failures": [
           {
             "cause": "Claude's usage limit",
             "runs": [
               {
                 "repo": "trenddreamer/ship-it-marketplace",
-                "kind": "implement",
-                "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46446792029",
-                "at": "2026-11-30T15:08:15Z",
-                "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044"
-              },
-              {
-                "repo": "trenddreamer/ship-it-marketplace",
-                "kind": "review",
-                "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46447322124",
-                "at": "2026-11-30T15:10:58Z",
-                "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+                "kind": "explore",
+                "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46734017937",
+                "at": "2026-12-01T20:06:59Z",
+                "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
               }
             ]
           }
@@ -655,54 +731,61 @@
       "slots": {
         "slots": [
           {
-            "slot": "Mon 30 Nov 17:00",
-            "start": "2026-11-30T15:00:00.000Z",
+            "slot": "Tue 1 Dec 17:00",
+            "start": "2026-12-01T15:00:00.000Z",
             "budget": 2,
             "tickets": 2,
             "starts": [
               {
-                "ticket": "https://github.com/trenddreamer/ship-it/issues/83",
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/97",
                 "label": "agent:implement",
-                "at": "2026-11-30T15:04:15Z",
+                "at": "2026-12-01T15:11:03Z",
                 "retry": false,
-                "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282382312"
+                "comment": "https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7315486238"
               },
               {
-                "ticket": "https://github.com/trenddreamer/ship-it/issues/103",
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/100",
                 "label": "agent:explore",
-                "at": "2026-11-30T15:04:20Z",
+                "at": "2026-12-01T15:11:08Z",
                 "retry": false,
-                "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282384745"
+                "comment": "https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7315488839"
               }
             ]
           },
           {
-            "slot": "Mon 30 Nov 22:00",
-            "start": "2026-11-30T20:00:00.000Z",
+            "slot": "Tue 1 Dec 22:00",
+            "start": "2026-12-01T20:00:00.000Z",
             "budget": 2,
-            "tickets": 1,
+            "tickets": 2,
             "starts": [
               {
-                "ticket": "https://github.com/trenddreamer/ship-it/issues/83",
-                "label": "agent:review",
-                "at": "2026-11-30T20:09:16Z",
-                "retry": true,
-                "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7290490185"
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                "label": "agent:explore",
+                "at": "2026-12-01T20:06:06Z",
+                "retry": false,
+                "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324041870"
+              },
+              {
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+                "label": "agent:explore",
+                "at": "2026-12-01T20:06:11Z",
+                "retry": false,
+                "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324044300"
               }
             ]
           },
           {
-            "slot": "Tue 1 Dec 03:00",
-            "start": "2026-12-01T01:00:00.000Z",
+            "slot": "Wed 2 Dec 03:00",
+            "start": "2026-12-02T01:00:00.000Z",
             "budget": 1,
             "tickets": 1,
             "starts": [
               {
-                "ticket": "https://github.com/trenddreamer/ship-it/issues/103",
-                "label": "agent:implement",
-                "at": "2026-12-01T01:13:09Z",
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                "label": "agent:explore",
+                "at": "2026-12-02T01:21:37Z",
                 "retry": true,
-                "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7297236424"
+                "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7331608929"
               }
             ]
           }
@@ -712,31 +795,31 @@
         "byOwner": [],
         "limits": [
           {
-            "ticket": "https://github.com/trenddreamer/ship-it/issues/103",
-            "at": "2026-11-30T15:12:00Z",
+            "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+            "at": "2026-12-01T20:07:57Z",
             "kind": "five-hour",
-            "slot": "Mon 30 Nov 17:00",
-            "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044"
+            "slot": "Tue 1 Dec 22:00",
+            "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324099797"
           },
           {
-            "ticket": "https://github.com/trenddreamer/ship-it/issues/83",
-            "at": "2026-11-30T15:12:03Z",
+            "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+            "at": "2026-12-01T20:08:02Z",
             "kind": "five-hour",
-            "slot": "Mon 30 Nov 17:00",
-            "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+            "slot": "Tue 1 Dec 22:00",
+            "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
           }
         ]
       },
       "mergeStep": {
-        "merged": 5,
+        "merged": 2,
         "waits": [
           {
-            "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/15",
-            "verdict": "https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7290587052",
-            "decision": "https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7297109480",
+            "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/16",
+            "verdict": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
+            "decision": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7314914348",
             "decided": "merge",
-            "at": "2026-12-01T01:07:23Z",
-            "minutes": 294
+            "at": "2026-12-01T14:50:29Z",
+            "minutes": 805
           }
         ],
         "redCi": [],
@@ -745,40 +828,34 @@
       "teamWork": {
         "ideas": {
           "filed": [
-            "https://github.com/trenddreamer/ship-it/issues/131",
-            "https://github.com/trenddreamer/ship-it/issues/132",
-            "https://github.com/trenddreamer/ship-it/issues/133",
-            "https://github.com/trenddreamer/ship-it/issues/137",
-            "https://github.com/trenddreamer/ship-it/issues/138"
+            "https://github.com/trenddreamer/ship-it/issues/139",
+            "https://github.com/trenddreamer/ship-it/issues/140",
+            "https://github.com/trenddreamer/ship-it/issues/142",
+            "https://github.com/trenddreamer/ship-it/issues/143"
           ],
           "taken": [
-            "https://github.com/trenddreamer/ship-it/issues/131",
-            "https://github.com/trenddreamer/ship-it/issues/87",
-            "https://github.com/trenddreamer/ship-it/issues/88",
-            "https://github.com/trenddreamer/ship-it/issues/138"
+            "https://github.com/trenddreamer/ship-it/issues/139"
           ],
           "declined": [
-            "https://github.com/trenddreamer/ship-it/issues/133",
-            "https://github.com/trenddreamer/ship-it/issues/89"
+            "https://github.com/trenddreamer/ship-it/issues/140"
           ]
         },
         "design": {
           "filed": [],
-          "merged": []
-        },
-        "designPrs": {
-          "opened": [
-            "https://github.com/trenddreamer/ship-it-marketplace/pull/14"
-          ],
           "merged": [
-            "https://github.com/trenddreamer/ship-it-marketplace/pull/14"
+            "https://github.com/trenddreamer/ship-it-marketplace/pull/16"
           ]
         },
+        "designPrs": {
+          "opened": [],
+          "merged": []
+        },
         "readyQueue": [
+          "https://github.com/trenddreamer/ship-it/issues/149",
+          "https://github.com/trenddreamer/ship-it/issues/146",
           "https://github.com/trenddreamer/ship-it/issues/139",
           "https://github.com/trenddreamer/ship-it/issues/138",
           "https://github.com/trenddreamer/ship-it/issues/131",
-          "https://github.com/trenddreamer/ship-it/issues/106",
           "https://github.com/trenddreamer/ship-it/issues/88",
           "https://github.com/trenddreamer/ship-it/issues/87",
           "https://github.com/trenddreamer/ship-it/issues/85"
@@ -793,26 +870,26 @@
         "bots": [
           {
             "bot": "scout",
-            "due": 1,
-            "ran": 1,
+            "due": 2,
+            "ran": 2,
             "missed": []
           },
           {
             "bot": "lead",
-            "due": 1,
-            "ran": 1,
+            "due": 2,
+            "ran": 2,
             "missed": []
           },
           {
             "bot": "designer",
-            "due": 1,
-            "ran": 1,
+            "due": 2,
+            "ran": 2,
             "missed": []
           },
           {
             "bot": "chief",
-            "due": 3,
-            "ran": 3,
+            "due": 4,
+            "ran": 4,
             "missed": []
           },
           {
@@ -828,22 +905,22 @@
       "factoryRuns": {
         "kinds": {
           "explore": {
-            "runs": 2,
-            "failed": 0,
-            "minutes": 5.7
+            "runs": 5,
+            "failed": 1,
+            "minutes": 13.7
           },
           "implement": {
-            "runs": 3,
+            "runs": 4,
             "failed": 1,
-            "minutes": 15.7
+            "minutes": 23.2
           },
           "review": {
-            "runs": 3,
+            "runs": 4,
             "failed": 1,
-            "minutes": 10.6
+            "minutes": 16.7
           }
         },
-        "minutes": 49.2,
+        "minutes": 79.9,
         "failures": [
           {
             "cause": "Claude's usage limit",
@@ -861,6 +938,13 @@
                 "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46447322124",
                 "at": "2026-11-30T15:10:58Z",
                 "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+              },
+              {
+                "repo": "trenddreamer/ship-it-marketplace",
+                "kind": "explore",
+                "run": "https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46734017937",
+                "at": "2026-12-01T20:06:59Z",
+                "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
               }
             ]
           }
@@ -934,6 +1018,65 @@
                 "comment": "https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7297236424"
               }
             ]
+          },
+          {
+            "slot": "Tue 1 Dec 17:00",
+            "start": "2026-12-01T15:00:00.000Z",
+            "budget": 2,
+            "tickets": 2,
+            "starts": [
+              {
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/97",
+                "label": "agent:implement",
+                "at": "2026-12-01T15:11:03Z",
+                "retry": false,
+                "comment": "https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7315486238"
+              },
+              {
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/100",
+                "label": "agent:explore",
+                "at": "2026-12-01T15:11:08Z",
+                "retry": false,
+                "comment": "https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7315488839"
+              }
+            ]
+          },
+          {
+            "slot": "Tue 1 Dec 22:00",
+            "start": "2026-12-01T20:00:00.000Z",
+            "budget": 2,
+            "tickets": 2,
+            "starts": [
+              {
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                "label": "agent:explore",
+                "at": "2026-12-01T20:06:06Z",
+                "retry": false,
+                "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324041870"
+              },
+              {
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+                "label": "agent:explore",
+                "at": "2026-12-01T20:06:11Z",
+                "retry": false,
+                "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324044300"
+              }
+            ]
+          },
+          {
+            "slot": "Wed 2 Dec 03:00",
+            "start": "2026-12-02T01:00:00.000Z",
+            "budget": 1,
+            "tickets": 1,
+            "starts": [
+              {
+                "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+                "label": "agent:explore",
+                "at": "2026-12-02T01:21:37Z",
+                "retry": true,
+                "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7331608929"
+              }
+            ]
           }
         ],
         "outside": [],
@@ -953,11 +1096,25 @@
             "kind": "five-hour",
             "slot": "Mon 30 Nov 17:00",
             "comment": "https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052"
+          },
+          {
+            "ticket": "https://github.com/trenddreamer/ship-it/issues/101",
+            "at": "2026-12-01T20:07:57Z",
+            "kind": "five-hour",
+            "slot": "Tue 1 Dec 22:00",
+            "comment": "https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324099797"
+          },
+          {
+            "ticket": "https://github.com/trenddreamer/ship-it/issues/102",
+            "at": "2026-12-01T20:08:02Z",
+            "kind": "five-hour",
+            "slot": "Tue 1 Dec 22:00",
+            "comment": "https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419"
           }
         ]
       },
       "mergeStep": {
-        "merged": 5,
+        "merged": 7,
         "waits": [
           {
             "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/15",
@@ -966,6 +1123,14 @@
             "decided": "merge",
             "at": "2026-12-01T01:07:23Z",
             "minutes": 294
+          },
+          {
+            "pr": "https://github.com/trenddreamer/ship-it-marketplace/pull/16",
+            "verdict": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
+            "decision": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7314914348",
+            "decided": "merge",
+            "at": "2026-12-01T14:50:29Z",
+            "minutes": 805
           }
         ],
         "redCi": [],
@@ -978,22 +1143,30 @@
             "https://github.com/trenddreamer/ship-it/issues/132",
             "https://github.com/trenddreamer/ship-it/issues/133",
             "https://github.com/trenddreamer/ship-it/issues/137",
-            "https://github.com/trenddreamer/ship-it/issues/138"
+            "https://github.com/trenddreamer/ship-it/issues/138",
+            "https://github.com/trenddreamer/ship-it/issues/139",
+            "https://github.com/trenddreamer/ship-it/issues/140",
+            "https://github.com/trenddreamer/ship-it/issues/142",
+            "https://github.com/trenddreamer/ship-it/issues/143"
           ],
           "taken": [
             "https://github.com/trenddreamer/ship-it/issues/131",
             "https://github.com/trenddreamer/ship-it/issues/87",
             "https://github.com/trenddreamer/ship-it/issues/88",
-            "https://github.com/trenddreamer/ship-it/issues/138"
+            "https://github.com/trenddreamer/ship-it/issues/138",
+            "https://github.com/trenddreamer/ship-it/issues/139"
           ],
           "declined": [
             "https://github.com/trenddreamer/ship-it/issues/133",
-            "https://github.com/trenddreamer/ship-it/issues/89"
+            "https://github.com/trenddreamer/ship-it/issues/89",
+            "https://github.com/trenddreamer/ship-it/issues/140"
           ]
         },
         "design": {
           "filed": [],
-          "merged": []
+          "merged": [
+            "https://github.com/trenddreamer/ship-it-marketplace/pull/16"
+          ]
         },
         "designPrs": {
           "opened": [
@@ -1004,10 +1177,11 @@
           ]
         },
         "readyQueue": [
+          "https://github.com/trenddreamer/ship-it/issues/149",
+          "https://github.com/trenddreamer/ship-it/issues/146",
           "https://github.com/trenddreamer/ship-it/issues/139",
           "https://github.com/trenddreamer/ship-it/issues/138",
           "https://github.com/trenddreamer/ship-it/issues/131",
-          "https://github.com/trenddreamer/ship-it/issues/106",
           "https://github.com/trenddreamer/ship-it/issues/88",
           "https://github.com/trenddreamer/ship-it/issues/87",
           "https://github.com/trenddreamer/ship-it/issues/85"
@@ -1022,32 +1196,32 @@
         "bots": [
           {
             "bot": "scout",
-            "due": 1,
-            "ran": 1,
+            "due": 3,
+            "ran": 3,
             "missed": []
           },
           {
             "bot": "lead",
-            "due": 1,
-            "ran": 1,
+            "due": 3,
+            "ran": 3,
             "missed": []
           },
           {
             "bot": "designer",
-            "due": 1,
-            "ran": 1,
+            "due": 3,
+            "ran": 3,
             "missed": []
           },
           {
             "bot": "chief",
-            "due": 3,
-            "ran": 3,
+            "due": 7,
+            "ran": 7,
             "missed": []
           },
           {
             "bot": "inspector",
-            "due": 3,
-            "ran": 3,
+            "due": 6,
+            "ran": 6,
             "missed": []
           }
         ]
@@ -1074,6 +1248,18 @@
         "text": "Spec: Vendor names in sentences and times stay in Inter, at `app/routes/subscribe.tsx:77`",
         "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
         "at": "2026-12-01T01:25:47Z"
+      },
+      {
+        "where": "trenddreamer/ship-it-marketplace#18",
+        "text": "Spec: Feedback error is no longer announced to screen readers, at `app/routes/layout.tsx:192`",
+        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
+        "at": "2026-12-01T15:25:16Z"
+      },
+      {
+        "where": "trenddreamer/ship-it-marketplace#18",
+        "text": "Spec: Feedback textarea's label and padding changed, at `app/routes/layout.tsx:192`",
+        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
+        "at": "2026-12-01T15:25:16Z"
       }
     ],
     "wantedRules": [
@@ -1094,6 +1280,18 @@
         "text": "No test checks that every Price on a page uses the shared `Price` component. A new page could still write a price in plain Inter.",
         "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
         "at": "2026-12-01T01:25:47Z"
+      },
+      {
+        "where": "trenddreamer/ship-it-marketplace#18",
+        "text": "No standard says that moving a control onto a shared component may change its accessibility, e.g. losing a live announcement such as `role=\"alert\"`. \"Every existing form must render exactly as before\" covers the existing callers only, not the call sites being moved.",
+        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
+        "at": "2026-12-01T15:25:16Z"
+      },
+      {
+        "where": "trenddreamer/ship-it-marketplace#18",
+        "text": "No standard says which files the repo's own tooling scripts (`scripts/`) may live in, or how they are typechecked and tested. This branch added them to `tsconfig.json` and `vitest.config.ts` on its own judgement.",
+        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
+        "at": "2026-12-01T15:25:16Z"
       }
     ],
     "ownerCorrections": [
