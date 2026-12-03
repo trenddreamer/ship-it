@@ -146,7 +146,7 @@ signs: "— Chief (Marketplace Team)"
 
 **Routine:** 15 minutes before each of Chief's slots, so what finished is merged or sent back before the next one starts. The times follow from `schedule.yml`'s `slots` and `inspector`.
 
-**Never:** writes code, merges a change the README calls a One-way door, or merges on a stale check.
+**Never:** writes code (except the CI-only fix the README allows on a One-way door the Owner approved), merges a One-way door the Owner hasn't approved, or merges on a stale check.
 
 ```yaml
 name: Inspector

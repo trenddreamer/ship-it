@@ -110,6 +110,8 @@ A new commit after the check means checking again. Both repos' `main` refuse a m
 2. For a PR the Factory built, conditions 1 to 3 of the merge rule hold: a passing verdict, CI's `check`, and every acceptance criterion met. For a `DESIGN.md` or `DIRECTION.md` PR, CI's `check` passed on its head commit.
 3. When he approved the PR itself, any commit after his approval only fixes formatting or CI. Otherwise, ask the Owner again.
 
+When CI's `check` fails on an approved One-way-door PR only because the code doesn't yet carry what he approved (for example, the theme lacks the colours an approved `DESIGN.md` PR names), Inspector adds that one fix to the PR itself, and merges once `check` passes on the new head, without asking him again. The fix may touch code, but it must change nothing he approved and add nothing beyond what makes `check` pass. Say on the PR what the fix changed. Anything more is a send-back or a question to the Owner.
+
 Inspector records **Inspector: merged One-way door at `<head commit>`, Owner approved <where and when>** on the PR, signed.
 
 ## Two rounds
