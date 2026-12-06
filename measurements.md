@@ -1,16 +1,16 @@
 # Measurements
 
-Worked out on Sat 5 Dec 2026 at 13:30 SAST, for the 24 hours from Fri 4 Dec 05:00 to Sat 5 Dec 05:00, and the week so far from Mon 30 Nov 00:00.
+Worked out on Sun 6 Dec 2026 at 13:25 SAST, for the 24 hours from Sat 5 Dec 05:00 to Sun 6 Dec 05:00, and the week so far from Mon 30 Nov 00:00.
 
 ## Flags
 
 - **Passed PR waiting for Inspector**: trenddreamer/ship-it-marketplace#25 passed review and still waits for Inspector after its run due at Fri 4 Dec 16:45. [1](https://github.com/trenddreamer/ship-it-marketplace/pull/25), [2](https://github.com/trenddreamer/ship-it-marketplace/pull/25#issuecomment-7397962537)
-- **Owner question waiting**: An **Owner:** question has waited 31.3 hours. [1](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
-- **Bot missing from the Team log**: Scout has no note on the Team log within 60 minutes of 1 run it was due: research at Fri 4 Dec 12:30. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Lead has no note on the Team log within 60 minutes of 1 run it was due: triage at Fri 4 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Designer has no note on the Team log within 60 minutes of 1 run it was due: design at Fri 4 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Chief has no note on the Team log within 60 minutes of 2 runs it was due: slot at Fri 4 Dec 17:00, slot at Fri 4 Dec 22:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Inspector has no note on the Team log within 60 minutes of 2 runs it was due: inspection at Fri 4 Dec 16:45, inspection at Fri 4 Dec 21:45. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Owner question waiting**: An **Owner:** question has waited 55.2 hours. [1](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
+- **Bot missing from the Team log**: Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Sat 5 Dec 05:30, research at Sat 5 Dec 12:30. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Sat 5 Dec 06:00, triage at Sat 5 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Sat 5 Dec 06:00, design at Sat 5 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Sat 5 Dec 06:30, slot at Sat 5 Dec 07:00, slot at Sat 5 Dec 12:00, slot at Sat 5 Dec 17:00, slot at Sat 5 Dec 22:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Inspector has no note on the Team log within 60 minutes of 4 runs it was due: inspection at Sat 5 Dec 06:45, inspection at Sat 5 Dec 11:45, inspection at Sat 5 Dec 16:45, inspection at Sat 5 Dec 21:45. [1](https://github.com/trenddreamer/ship-it/issues/134)
 
 ## trenddreamer/ship-it
 
@@ -21,7 +21,7 @@ Worked out on Sat 5 Dec 2026 at 13:30 SAST, for the 24 hours from Fri 4 Dec 05:0
 | Explore | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
 | Implement | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
 | Review | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
-| Every workflow's minutes | 1 min | 26.5 min |
+| Every workflow's minutes | 0.8 min | 27.2 min |
 
 Failures by cause in the 24 hours: none.
 
@@ -88,9 +88,9 @@ Passing verdicts on red CI in the week so far: none.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Ideas filed | 1 | 15 |
+| Ideas filed | 0 | 15 |
 | Ideas turned into Tickets | 0 | 5 |
-| Ideas declined | 1 | 6 |
+| Ideas declined | 0 | 6 |
 | Design Tickets filed | 0 | 6 |
 | Design Tickets merged | 0 | 0 |
 | `DESIGN.md` PRs opened | 0 | 0 |
@@ -102,7 +102,7 @@ Tickets waiting at `ready-for-agent` now: 9.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Tickets sent to the Owner | 1 | 2 |
+| Tickets sent to the Owner | 0 | 2 |
 | Decisions made | 0 | 1 |
 
 How long the decisions made in the 24 hours waited: none.
@@ -113,37 +113,60 @@ How long the decisions made in the week so far waited:
 
 Questions to the Owner waiting now:
 
-- 31.3 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
+- 55.2 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
 
 ### The Team's runs
 
 | Bot | Due, 24 hours | Ran | Missed | Due, week so far | Ran | Missed |
 |---|---|---|---|---|---|---|
-| scout | 2 | 1 | 1 | 9 | 8 | 1 |
-| lead | 2 | 1 | 1 | 9 | 8 | 1 |
-| designer | 2 | 1 | 1 | 10 | 9 | 1 |
-| chief | 3 | 1 | 2 | 18 | 16 | 2 |
-| inspector | 2 | 0 | 2 | 14 | 12 | 2 |
+| scout | 2 | 0 | 2 | 11 | 8 | 3 |
+| lead | 2 | 0 | 2 | 11 | 8 | 3 |
+| designer | 2 | 0 | 2 | 12 | 9 | 3 |
+| chief | 5 | 0 | 5 | 23 | 16 | 7 |
+| inspector | 4 | 0 | 4 | 18 | 12 | 6 |
 
 Missed in the 24 hours:
 
-- scout: research, due Fri 4 Dec 12:30
-- lead: triage, due Fri 4 Dec 13:00
-- designer: design, due Fri 4 Dec 13:00
-- chief: slot, due Fri 4 Dec 17:00
-- chief: slot, due Fri 4 Dec 22:00
-- inspector: inspection, due Fri 4 Dec 16:45
-- inspector: inspection, due Fri 4 Dec 21:45
+- scout: research, due Sat 5 Dec 05:30
+- scout: research, due Sat 5 Dec 12:30
+- lead: triage, due Sat 5 Dec 06:00
+- lead: triage, due Sat 5 Dec 13:00
+- designer: design, due Sat 5 Dec 06:00
+- designer: design, due Sat 5 Dec 13:00
+- chief: digest, due Sat 5 Dec 06:30
+- chief: slot, due Sat 5 Dec 07:00
+- chief: slot, due Sat 5 Dec 12:00
+- chief: slot, due Sat 5 Dec 17:00
+- chief: slot, due Sat 5 Dec 22:00
+- inspector: inspection, due Sat 5 Dec 06:45
+- inspector: inspection, due Sat 5 Dec 11:45
+- inspector: inspection, due Sat 5 Dec 16:45
+- inspector: inspection, due Sat 5 Dec 21:45
 
 Missed in the week so far:
 
 - scout: research, due Fri 4 Dec 12:30
+- scout: research, due Sat 5 Dec 05:30
+- scout: research, due Sat 5 Dec 12:30
 - lead: triage, due Fri 4 Dec 13:00
+- lead: triage, due Sat 5 Dec 06:00
+- lead: triage, due Sat 5 Dec 13:00
 - designer: design, due Fri 4 Dec 13:00
+- designer: design, due Sat 5 Dec 06:00
+- designer: design, due Sat 5 Dec 13:00
 - chief: slot, due Fri 4 Dec 17:00
 - chief: slot, due Fri 4 Dec 22:00
+- chief: digest, due Sat 5 Dec 06:30
+- chief: slot, due Sat 5 Dec 07:00
+- chief: slot, due Sat 5 Dec 12:00
+- chief: slot, due Sat 5 Dec 17:00
+- chief: slot, due Sat 5 Dec 22:00
 - inspector: inspection, due Fri 4 Dec 16:45
 - inspector: inspection, due Fri 4 Dec 21:45
+- inspector: inspection, due Sat 5 Dec 06:45
+- inspector: inspection, due Sat 5 Dec 11:45
+- inspector: inspection, due Sat 5 Dec 16:45
+- inspector: inspection, due Sat 5 Dec 21:45
 
 ## trenddreamer/ship-it-marketplace
 
@@ -154,7 +177,7 @@ Missed in the week so far:
 | Explore | 0 (0 failed), 0 min | 9 (1 failed), 30.8 min |
 | Implement | 0 (0 failed), 0 min | 10 (1 failed), 60.8 min |
 | Review | 0 (0 failed), 0 min | 11 (1 failed), 57.1 min |
-| Every workflow's minutes | 2.4 min | 193.7 min |
+| Every workflow's minutes | 0 min | 193.7 min |
 
 Failures by cause in the 24 hours: none.
 
@@ -217,7 +240,7 @@ Passing verdicts on red CI in the week so far: none.
 | Ideas declined | 0 | 0 |
 | Design Tickets filed | 0 | 0 |
 | Design Tickets merged | 0 | 1 |
-| `DESIGN.md` PRs opened | 1 | 3 |
+| `DESIGN.md` PRs opened | 0 | 3 |
 | `DESIGN.md` PRs merged | 0 | 2 |
 
 Tickets waiting at `ready-for-agent` now: 0.
@@ -248,7 +271,7 @@ Counted in the Home repo's section, where the Team log is.
 | Explore | 0 (0 failed), 0 min | 9 (1 failed), 30.8 min |
 | Implement | 0 (0 failed), 0 min | 10 (1 failed), 60.8 min |
 | Review | 0 (0 failed), 0 min | 11 (1 failed), 57.1 min |
-| Every workflow's minutes | 3.4 min | 220.1 min |
+| Every workflow's minutes | 0.8 min | 220.9 min |
 
 Failures by cause in the 24 hours: none.
 
@@ -325,12 +348,12 @@ Passing verdicts on red CI in the week so far: none.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Ideas filed | 1 | 15 |
+| Ideas filed | 0 | 15 |
 | Ideas turned into Tickets | 0 | 5 |
-| Ideas declined | 1 | 6 |
+| Ideas declined | 0 | 6 |
 | Design Tickets filed | 0 | 6 |
 | Design Tickets merged | 0 | 1 |
-| `DESIGN.md` PRs opened | 1 | 3 |
+| `DESIGN.md` PRs opened | 0 | 3 |
 | `DESIGN.md` PRs merged | 0 | 2 |
 
 Tickets waiting at `ready-for-agent` now: 9.
@@ -339,7 +362,7 @@ Tickets waiting at `ready-for-agent` now: 9.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Tickets sent to the Owner | 1 | 2 |
+| Tickets sent to the Owner | 0 | 2 |
 | Decisions made | 0 | 1 |
 
 How long the decisions made in the 24 hours waited: none.
@@ -350,41 +373,64 @@ How long the decisions made in the week so far waited:
 
 Questions to the Owner waiting now:
 
-- 31.3 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
+- 55.2 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
 
 ### The Team's runs
 
 | Bot | Due, 24 hours | Ran | Missed | Due, week so far | Ran | Missed |
 |---|---|---|---|---|---|---|
-| scout | 2 | 1 | 1 | 9 | 8 | 1 |
-| lead | 2 | 1 | 1 | 9 | 8 | 1 |
-| designer | 2 | 1 | 1 | 10 | 9 | 1 |
-| chief | 3 | 1 | 2 | 18 | 16 | 2 |
-| inspector | 2 | 0 | 2 | 14 | 12 | 2 |
+| scout | 2 | 0 | 2 | 11 | 8 | 3 |
+| lead | 2 | 0 | 2 | 11 | 8 | 3 |
+| designer | 2 | 0 | 2 | 12 | 9 | 3 |
+| chief | 5 | 0 | 5 | 23 | 16 | 7 |
+| inspector | 4 | 0 | 4 | 18 | 12 | 6 |
 
 Missed in the 24 hours:
 
-- scout: research, due Fri 4 Dec 12:30
-- lead: triage, due Fri 4 Dec 13:00
-- designer: design, due Fri 4 Dec 13:00
-- chief: slot, due Fri 4 Dec 17:00
-- chief: slot, due Fri 4 Dec 22:00
-- inspector: inspection, due Fri 4 Dec 16:45
-- inspector: inspection, due Fri 4 Dec 21:45
+- scout: research, due Sat 5 Dec 05:30
+- scout: research, due Sat 5 Dec 12:30
+- lead: triage, due Sat 5 Dec 06:00
+- lead: triage, due Sat 5 Dec 13:00
+- designer: design, due Sat 5 Dec 06:00
+- designer: design, due Sat 5 Dec 13:00
+- chief: digest, due Sat 5 Dec 06:30
+- chief: slot, due Sat 5 Dec 07:00
+- chief: slot, due Sat 5 Dec 12:00
+- chief: slot, due Sat 5 Dec 17:00
+- chief: slot, due Sat 5 Dec 22:00
+- inspector: inspection, due Sat 5 Dec 06:45
+- inspector: inspection, due Sat 5 Dec 11:45
+- inspector: inspection, due Sat 5 Dec 16:45
+- inspector: inspection, due Sat 5 Dec 21:45
 
 Missed in the week so far:
 
 - scout: research, due Fri 4 Dec 12:30
+- scout: research, due Sat 5 Dec 05:30
+- scout: research, due Sat 5 Dec 12:30
 - lead: triage, due Fri 4 Dec 13:00
+- lead: triage, due Sat 5 Dec 06:00
+- lead: triage, due Sat 5 Dec 13:00
 - designer: design, due Fri 4 Dec 13:00
+- designer: design, due Sat 5 Dec 06:00
+- designer: design, due Sat 5 Dec 13:00
 - chief: slot, due Fri 4 Dec 17:00
 - chief: slot, due Fri 4 Dec 22:00
+- chief: digest, due Sat 5 Dec 06:30
+- chief: slot, due Sat 5 Dec 07:00
+- chief: slot, due Sat 5 Dec 12:00
+- chief: slot, due Sat 5 Dec 17:00
+- chief: slot, due Sat 5 Dec 22:00
 - inspector: inspection, due Fri 4 Dec 16:45
 - inspector: inspection, due Fri 4 Dec 21:45
+- inspector: inspection, due Sat 5 Dec 06:45
+- inspector: inspection, due Sat 5 Dec 11:45
+- inspector: inspection, due Sat 5 Dec 16:45
+- inspector: inspection, due Sat 5 Dec 21:45
 
 ## Candidates
 
-For judgement, not counted: from Mon 30 Nov 00:00 to Sat 5 Dec 05:00.
+For judgement, not counted: from Mon 30 Nov 00:00 to Sun 6 Dec 05:00.
 
 ### Rounds
 
