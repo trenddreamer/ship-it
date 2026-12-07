@@ -1,16 +1,16 @@
 # Measurements
 
-Worked out on Sun 6 Dec 2026 at 13:25 SAST, for the 24 hours from Sat 5 Dec 05:00 to Sun 6 Dec 05:00, and the week so far from Mon 30 Nov 00:00.
+Worked out on Mon 7 Dec 2026 at 14:43 SAST, for the 24 hours from Sun 6 Dec 05:00 to Mon 7 Dec 05:00, and the week so far from Mon 7 Dec 00:00.
 
 ## Flags
 
 - **Passed PR waiting for Inspector**: trenddreamer/ship-it-marketplace#25 passed review and still waits for Inspector after its run due at Fri 4 Dec 16:45. [1](https://github.com/trenddreamer/ship-it-marketplace/pull/25), [2](https://github.com/trenddreamer/ship-it-marketplace/pull/25#issuecomment-7397962537)
-- **Owner question waiting**: An **Owner:** question has waited 55.2 hours. [1](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
-- **Bot missing from the Team log**: Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Sat 5 Dec 05:30, research at Sat 5 Dec 12:30. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Sat 5 Dec 06:00, triage at Sat 5 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Sat 5 Dec 06:00, design at Sat 5 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Sat 5 Dec 06:30, slot at Sat 5 Dec 07:00, slot at Sat 5 Dec 12:00, slot at Sat 5 Dec 17:00, slot at Sat 5 Dec 22:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
-- **Bot missing from the Team log**: Inspector has no note on the Team log within 60 minutes of 4 runs it was due: inspection at Sat 5 Dec 06:45, inspection at Sat 5 Dec 11:45, inspection at Sat 5 Dec 16:45, inspection at Sat 5 Dec 21:45. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Owner question waiting**: An **Owner:** question has waited 80.5 hours. [1](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
+- **Bot missing from the Team log**: Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Sun 6 Dec 05:30, research at Sun 6 Dec 12:30. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Sun 6 Dec 06:00, triage at Sun 6 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Sun 6 Dec 06:00, design at Sun 6 Dec 13:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Sun 6 Dec 06:30, slot at Sun 6 Dec 07:00, slot at Sun 6 Dec 12:00, slot at Sun 6 Dec 17:00, slot at Sun 6 Dec 22:00. [1](https://github.com/trenddreamer/ship-it/issues/134)
+- **Bot missing from the Team log**: Inspector has no note on the Team log within 60 minutes of 4 runs it was due: inspection at Sun 6 Dec 06:45, inspection at Sun 6 Dec 11:45, inspection at Sun 6 Dec 16:45, inspection at Sun 6 Dec 21:45. [1](https://github.com/trenddreamer/ship-it/issues/134)
 
 ## trenddreamer/ship-it
 
@@ -21,169 +21,11 @@ Worked out on Sun 6 Dec 2026 at 13:25 SAST, for the 24 hours from Sat 5 Dec 05:0
 | Explore | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
 | Implement | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
 | Review | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
-| Every workflow's minutes | 0.8 min | 27.2 min |
+| Every workflow's minutes | 1 min | 0.3 min |
 
 Failures by cause in the 24 hours: none.
 
 Failures by cause in the week so far: none.
-
-### Slots and usage limits
-
-| | 24 hours | Week so far |
-|---|---|---|
-| Started by Chief in a slot | 0 (0 retries) | 20 (5 retries) |
-| Started outside a slot | 0 | 0 |
-| Started over a slot's budget | 0 | 0 |
-| Started by the Owner, in no slot | 0 | 0 |
-| Five-hour limits | 0 | 4 |
-| Weekly limits | 0 | 0 |
-| Other limits | 0 | 0 |
-
-Starts by slot in the 24 hours: none.
-
-Outside a slot, or over its budget, in the 24 hours: none.
-
-Usage limits in the 24 hours: none.
-
-Starts by slot in the week so far:
-
-- Mon 30 Nov 03:00, budget 1: 1 Tickets, [#97](https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7266052506)
-- Mon 30 Nov 17:00, budget 2: 2 Tickets, [#83](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282382312), [#103](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282384745)
-- Mon 30 Nov 22:00, budget 2: 1 Tickets, [#83](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7290490185) (retry)
-- Tue 1 Dec 03:00, budget 1: 1 Tickets, [#103](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7297236424) (retry)
-- Tue 1 Dec 17:00, budget 2: 2 Tickets, [#97](https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7315486238), [#100](https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7315488839)
-- Tue 1 Dec 22:00, budget 2: 2 Tickets, [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324041870), [#102](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324044300)
-- Wed 2 Dec 03:00, budget 1: 1 Tickets, [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7331608929) (retry)
-- Wed 2 Dec 17:00, budget 2: 2 Tickets, [#102](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7349701797) (retry), [#97](https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7349704534) (retry)
-- Wed 2 Dec 22:00, budget 2: 2 Tickets, [#100](https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7357283419), [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7357285720)
-- Thu 3 Dec 03:00, budget 1: 1 Tickets, [#106](https://github.com/trenddreamer/ship-it/issues/106#issuecomment-7364078721)
-- Thu 3 Dec 17:00, budget 2: 2 Tickets, [#85](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7382511472), [#146](https://github.com/trenddreamer/ship-it/issues/146#issuecomment-7382514611)
-- Thu 3 Dec 22:00, budget 2: 2 Tickets, [#138](https://github.com/trenddreamer/ship-it/issues/138#issuecomment-7390872856), [#149](https://github.com/trenddreamer/ship-it/issues/149#issuecomment-7390874798)
-- Fri 4 Dec 03:00, budget 1: 1 Tickets, [#138](https://github.com/trenddreamer/ship-it/issues/138#issuecomment-7397731857)
-
-Outside a slot, or over its budget, in the week so far: none.
-
-Usage limits in the week so far:
-
-- five-hour, [#103](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044), in the Mon 30 Nov 17:00 slot
-- five-hour, [#83](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052), in the Mon 30 Nov 17:00 slot
-- five-hour, [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324099797), in the Tue 1 Dec 22:00 slot
-- five-hour, [#102](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419), in the Tue 1 Dec 22:00 slot
-
-### Merge step
-
-| | 24 hours | Week so far |
-|---|---|---|
-| Pull requests merged | 0 | 4 |
-| Waits for Inspector ended | 0 | 0 |
-| Longest wait for Inspector | none | none |
-| Passing verdicts on red CI | 0 | 0 |
-| Passing verdicts not judged (no CI section) | 0 | 0 |
-
-Waits for Inspector in the week so far: none.
-
-Passing verdicts on red CI in the week so far: none.
-
-### The Team's work
-
-| | 24 hours | Week so far |
-|---|---|---|
-| Ideas filed | 0 | 15 |
-| Ideas turned into Tickets | 0 | 5 |
-| Ideas declined | 0 | 6 |
-| Design Tickets filed | 0 | 6 |
-| Design Tickets merged | 0 | 0 |
-| `DESIGN.md` PRs opened | 0 | 0 |
-| `DESIGN.md` PRs merged | 0 | 0 |
-
-Tickets waiting at `ready-for-agent` now: 9.
-
-### The Owner's decisions
-
-| | 24 hours | Week so far |
-|---|---|---|
-| Tickets sent to the Owner | 0 | 2 |
-| Decisions made | 0 | 1 |
-
-How long the decisions made in the 24 hours waited: none.
-
-How long the decisions made in the week so far waited:
-
-- 1.6 hours, [question](https://github.com/trenddreamer/ship-it/issues/153#issuecomment-7376431544)
-
-Questions to the Owner waiting now:
-
-- 55.2 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
-
-### The Team's runs
-
-| Bot | Due, 24 hours | Ran | Missed | Due, week so far | Ran | Missed |
-|---|---|---|---|---|---|---|
-| scout | 2 | 0 | 2 | 11 | 8 | 3 |
-| lead | 2 | 0 | 2 | 11 | 8 | 3 |
-| designer | 2 | 0 | 2 | 12 | 9 | 3 |
-| chief | 5 | 0 | 5 | 23 | 16 | 7 |
-| inspector | 4 | 0 | 4 | 18 | 12 | 6 |
-
-Missed in the 24 hours:
-
-- scout: research, due Sat 5 Dec 05:30
-- scout: research, due Sat 5 Dec 12:30
-- lead: triage, due Sat 5 Dec 06:00
-- lead: triage, due Sat 5 Dec 13:00
-- designer: design, due Sat 5 Dec 06:00
-- designer: design, due Sat 5 Dec 13:00
-- chief: digest, due Sat 5 Dec 06:30
-- chief: slot, due Sat 5 Dec 07:00
-- chief: slot, due Sat 5 Dec 12:00
-- chief: slot, due Sat 5 Dec 17:00
-- chief: slot, due Sat 5 Dec 22:00
-- inspector: inspection, due Sat 5 Dec 06:45
-- inspector: inspection, due Sat 5 Dec 11:45
-- inspector: inspection, due Sat 5 Dec 16:45
-- inspector: inspection, due Sat 5 Dec 21:45
-
-Missed in the week so far:
-
-- scout: research, due Fri 4 Dec 12:30
-- scout: research, due Sat 5 Dec 05:30
-- scout: research, due Sat 5 Dec 12:30
-- lead: triage, due Fri 4 Dec 13:00
-- lead: triage, due Sat 5 Dec 06:00
-- lead: triage, due Sat 5 Dec 13:00
-- designer: design, due Fri 4 Dec 13:00
-- designer: design, due Sat 5 Dec 06:00
-- designer: design, due Sat 5 Dec 13:00
-- chief: slot, due Fri 4 Dec 17:00
-- chief: slot, due Fri 4 Dec 22:00
-- chief: digest, due Sat 5 Dec 06:30
-- chief: slot, due Sat 5 Dec 07:00
-- chief: slot, due Sat 5 Dec 12:00
-- chief: slot, due Sat 5 Dec 17:00
-- chief: slot, due Sat 5 Dec 22:00
-- inspector: inspection, due Fri 4 Dec 16:45
-- inspector: inspection, due Fri 4 Dec 21:45
-- inspector: inspection, due Sat 5 Dec 06:45
-- inspector: inspection, due Sat 5 Dec 11:45
-- inspector: inspection, due Sat 5 Dec 16:45
-- inspector: inspection, due Sat 5 Dec 21:45
-
-## trenddreamer/ship-it-marketplace
-
-### Factory runs
-
-| | 24 hours | Week so far |
-|---|---|---|
-| Explore | 0 (0 failed), 0 min | 9 (1 failed), 30.8 min |
-| Implement | 0 (0 failed), 0 min | 10 (1 failed), 60.8 min |
-| Review | 0 (0 failed), 0 min | 11 (1 failed), 57.1 min |
-| Every workflow's minutes | 0 min | 193.7 min |
-
-Failures by cause in the 24 hours: none.
-
-Failures by cause in the week so far:
-
-- `Claude's usage limit`: 3, [run](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46446792029) ([Ticket](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044)), [run](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46447322124) ([Ticket](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052)), [run](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46734017937) ([Ticket](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419))
 
 ### Slots and usage limits
 
@@ -213,21 +55,13 @@ Usage limits in the week so far: none.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Pull requests merged | 0 | 10 |
-| Waits for Inspector ended | 0 | 7 |
-| Longest wait for Inspector | none | 13 h 25 min |
+| Pull requests merged | 0 | 0 |
+| Waits for Inspector ended | 0 | 0 |
+| Longest wait for Inspector | none | none |
 | Passing verdicts on red CI | 0 | 0 |
 | Passing verdicts not judged (no CI section) | 0 | 0 |
 
-Waits for Inspector in the week so far:
-
-- [#15](https://github.com/trenddreamer/ship-it-marketplace/pull/15): 4 h 54 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7290587052) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7297109480)
-- [#16](https://github.com/trenddreamer/ship-it-marketplace/pull/16): 13 h 25 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7314914348)
-- [#18](https://github.com/trenddreamer/ship-it-marketplace/pull/18): 4 h 37 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7349899342) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7356767929)
-- [#20](https://github.com/trenddreamer/ship-it-marketplace/pull/20): 4 h 30 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/20#issuecomment-7350140209) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/20#issuecomment-7356787990)
-- [#21](https://github.com/trenddreamer/ship-it-marketplace/pull/21): 4 h 48 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/21#issuecomment-7357544105) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/21#issuecomment-7363958947)
-- [#22](https://github.com/trenddreamer/ship-it-marketplace/pull/22): 4 h 41 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/22#issuecomment-7357721185) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/22#issuecomment-7363959654)
-- [#23](https://github.com/trenddreamer/ship-it-marketplace/pull/23): 13 h 25 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/23#issuecomment-7364416611) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/23#issuecomment-7382270288)
+Waits for Inspector in the week so far: none.
 
 Passing verdicts on red CI in the week so far: none.
 
@@ -239,9 +73,121 @@ Passing verdicts on red CI in the week so far: none.
 | Ideas turned into Tickets | 0 | 0 |
 | Ideas declined | 0 | 0 |
 | Design Tickets filed | 0 | 0 |
-| Design Tickets merged | 0 | 1 |
-| `DESIGN.md` PRs opened | 0 | 3 |
-| `DESIGN.md` PRs merged | 0 | 2 |
+| Design Tickets merged | 0 | 0 |
+| `DESIGN.md` PRs opened | 0 | 0 |
+| `DESIGN.md` PRs merged | 0 | 0 |
+
+Tickets waiting at `ready-for-agent` now: 9.
+
+### The Owner's decisions
+
+| | 24 hours | Week so far |
+|---|---|---|
+| Tickets sent to the Owner | 0 | 0 |
+| Decisions made | 0 | 0 |
+
+How long the decisions made in the 24 hours waited: none.
+
+How long the decisions made in the week so far waited: none.
+
+Questions to the Owner waiting now:
+
+- 80.5 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
+
+### The Team's runs
+
+| Bot | Due, 24 hours | Ran | Missed | Due, week so far | Ran | Missed |
+|---|---|---|---|---|---|---|
+| scout | 2 | 0 | 2 | 0 | 0 | 0 |
+| lead | 2 | 0 | 2 | 0 | 0 | 0 |
+| designer | 2 | 0 | 2 | 0 | 0 | 0 |
+| chief | 5 | 0 | 5 | 0 | 0 | 0 |
+| inspector | 4 | 0 | 4 | 0 | 0 | 0 |
+
+Missed in the 24 hours:
+
+- scout: research, due Sun 6 Dec 05:30
+- scout: research, due Sun 6 Dec 12:30
+- lead: triage, due Sun 6 Dec 06:00
+- lead: triage, due Sun 6 Dec 13:00
+- designer: design, due Sun 6 Dec 06:00
+- designer: design, due Sun 6 Dec 13:00
+- chief: digest, due Sun 6 Dec 06:30
+- chief: slot, due Sun 6 Dec 07:00
+- chief: slot, due Sun 6 Dec 12:00
+- chief: slot, due Sun 6 Dec 17:00
+- chief: slot, due Sun 6 Dec 22:00
+- inspector: inspection, due Sun 6 Dec 06:45
+- inspector: inspection, due Sun 6 Dec 11:45
+- inspector: inspection, due Sun 6 Dec 16:45
+- inspector: inspection, due Sun 6 Dec 21:45
+
+Missed in the week so far: none.
+
+## trenddreamer/ship-it-marketplace
+
+### Factory runs
+
+| | 24 hours | Week so far |
+|---|---|---|
+| Explore | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
+| Implement | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
+| Review | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
+| Every workflow's minutes | 0 min | 0 min |
+
+Failures by cause in the 24 hours: none.
+
+Failures by cause in the week so far: none.
+
+### Slots and usage limits
+
+| | 24 hours | Week so far |
+|---|---|---|
+| Started by Chief in a slot | 0 (0 retries) | 0 (0 retries) |
+| Started outside a slot | 0 | 0 |
+| Started over a slot's budget | 0 | 0 |
+| Started by the Owner, in no slot | 0 | 0 |
+| Five-hour limits | 0 | 0 |
+| Weekly limits | 0 | 0 |
+| Other limits | 0 | 0 |
+
+Starts by slot in the 24 hours: none.
+
+Outside a slot, or over its budget, in the 24 hours: none.
+
+Usage limits in the 24 hours: none.
+
+Starts by slot in the week so far: none.
+
+Outside a slot, or over its budget, in the week so far: none.
+
+Usage limits in the week so far: none.
+
+### Merge step
+
+| | 24 hours | Week so far |
+|---|---|---|
+| Pull requests merged | 0 | 0 |
+| Waits for Inspector ended | 0 | 0 |
+| Longest wait for Inspector | none | none |
+| Passing verdicts on red CI | 0 | 0 |
+| Passing verdicts not judged (no CI section) | 0 | 0 |
+
+Waits for Inspector in the week so far: none.
+
+Passing verdicts on red CI in the week so far: none.
+
+### The Team's work
+
+| | 24 hours | Week so far |
+|---|---|---|
+| Ideas filed | 0 | 0 |
+| Ideas turned into Tickets | 0 | 0 |
+| Ideas declined | 0 | 0 |
+| Design Tickets filed | 0 | 0 |
+| Design Tickets merged | 0 | 0 |
+| `DESIGN.md` PRs opened | 0 | 0 |
+| `DESIGN.md` PRs merged | 0 | 0 |
 
 Tickets waiting at `ready-for-agent` now: 0.
 
@@ -268,26 +214,24 @@ Counted in the Home repo's section, where the Team log is.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Explore | 0 (0 failed), 0 min | 9 (1 failed), 30.8 min |
-| Implement | 0 (0 failed), 0 min | 10 (1 failed), 60.8 min |
-| Review | 0 (0 failed), 0 min | 11 (1 failed), 57.1 min |
-| Every workflow's minutes | 0.8 min | 220.9 min |
+| Explore | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
+| Implement | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
+| Review | 0 (0 failed), 0 min | 0 (0 failed), 0 min |
+| Every workflow's minutes | 1 min | 0.3 min |
 
 Failures by cause in the 24 hours: none.
 
-Failures by cause in the week so far:
-
-- `Claude's usage limit`: 3, [run](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46446792029) ([Ticket](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044)), [run](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46447322124) ([Ticket](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052)), [run](https://github.com/trenddreamer/ship-it-marketplace/actions/runs/46734017937) ([Ticket](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419))
+Failures by cause in the week so far: none.
 
 ### Slots and usage limits
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Started by Chief in a slot | 0 (0 retries) | 20 (5 retries) |
+| Started by Chief in a slot | 0 (0 retries) | 0 (0 retries) |
 | Started outside a slot | 0 | 0 |
 | Started over a slot's budget | 0 | 0 |
 | Started by the Owner, in no slot | 0 | 0 |
-| Five-hour limits | 0 | 4 |
+| Five-hour limits | 0 | 0 |
 | Weekly limits | 0 | 0 |
 | Other limits | 0 | 0 |
 
@@ -297,50 +241,23 @@ Outside a slot, or over its budget, in the 24 hours: none.
 
 Usage limits in the 24 hours: none.
 
-Starts by slot in the week so far:
-
-- Mon 30 Nov 03:00, budget 1: 1 Tickets, [#97](https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7266052506)
-- Mon 30 Nov 17:00, budget 2: 2 Tickets, [#83](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282382312), [#103](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282384745)
-- Mon 30 Nov 22:00, budget 2: 1 Tickets, [#83](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7290490185) (retry)
-- Tue 1 Dec 03:00, budget 1: 1 Tickets, [#103](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7297236424) (retry)
-- Tue 1 Dec 17:00, budget 2: 2 Tickets, [#97](https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7315486238), [#100](https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7315488839)
-- Tue 1 Dec 22:00, budget 2: 2 Tickets, [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324041870), [#102](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324044300)
-- Wed 2 Dec 03:00, budget 1: 1 Tickets, [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7331608929) (retry)
-- Wed 2 Dec 17:00, budget 2: 2 Tickets, [#102](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7349701797) (retry), [#97](https://github.com/trenddreamer/ship-it/issues/97#issuecomment-7349704534) (retry)
-- Wed 2 Dec 22:00, budget 2: 2 Tickets, [#100](https://github.com/trenddreamer/ship-it/issues/100#issuecomment-7357283419), [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7357285720)
-- Thu 3 Dec 03:00, budget 1: 1 Tickets, [#106](https://github.com/trenddreamer/ship-it/issues/106#issuecomment-7364078721)
-- Thu 3 Dec 17:00, budget 2: 2 Tickets, [#85](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7382511472), [#146](https://github.com/trenddreamer/ship-it/issues/146#issuecomment-7382514611)
-- Thu 3 Dec 22:00, budget 2: 2 Tickets, [#138](https://github.com/trenddreamer/ship-it/issues/138#issuecomment-7390872856), [#149](https://github.com/trenddreamer/ship-it/issues/149#issuecomment-7390874798)
-- Fri 4 Dec 03:00, budget 1: 1 Tickets, [#138](https://github.com/trenddreamer/ship-it/issues/138#issuecomment-7397731857)
+Starts by slot in the week so far: none.
 
 Outside a slot, or over its budget, in the week so far: none.
 
-Usage limits in the week so far:
-
-- five-hour, [#103](https://github.com/trenddreamer/ship-it/issues/103#issuecomment-7282601044), in the Mon 30 Nov 17:00 slot
-- five-hour, [#83](https://github.com/trenddreamer/ship-it/issues/83#issuecomment-7282602052), in the Mon 30 Nov 17:00 slot
-- five-hour, [#101](https://github.com/trenddreamer/ship-it/issues/101#issuecomment-7324099797), in the Tue 1 Dec 22:00 slot
-- five-hour, [#102](https://github.com/trenddreamer/ship-it/issues/102#issuecomment-7324102419), in the Tue 1 Dec 22:00 slot
+Usage limits in the week so far: none.
 
 ### Merge step
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Pull requests merged | 0 | 14 |
-| Waits for Inspector ended | 0 | 7 |
-| Longest wait for Inspector | none | 13 h 25 min |
+| Pull requests merged | 0 | 0 |
+| Waits for Inspector ended | 0 | 0 |
+| Longest wait for Inspector | none | none |
 | Passing verdicts on red CI | 0 | 0 |
 | Passing verdicts not judged (no CI section) | 0 | 0 |
 
-Waits for Inspector in the week so far:
-
-- [#15](https://github.com/trenddreamer/ship-it-marketplace/pull/15): 4 h 54 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7290587052) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7297109480)
-- [#16](https://github.com/trenddreamer/ship-it-marketplace/pull/16): 13 h 25 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7314914348)
-- [#18](https://github.com/trenddreamer/ship-it-marketplace/pull/18): 4 h 37 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7349899342) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7356767929)
-- [#20](https://github.com/trenddreamer/ship-it-marketplace/pull/20): 4 h 30 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/20#issuecomment-7350140209) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/20#issuecomment-7356787990)
-- [#21](https://github.com/trenddreamer/ship-it-marketplace/pull/21): 4 h 48 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/21#issuecomment-7357544105) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/21#issuecomment-7363958947)
-- [#22](https://github.com/trenddreamer/ship-it-marketplace/pull/22): 4 h 41 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/22#issuecomment-7357721185) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/22#issuecomment-7363959654)
-- [#23](https://github.com/trenddreamer/ship-it-marketplace/pull/23): 13 h 25 min, [verdict](https://github.com/trenddreamer/ship-it-marketplace/pull/23#issuecomment-7364416611) to [merge](https://github.com/trenddreamer/ship-it-marketplace/pull/23#issuecomment-7382270288)
+Waits for Inspector in the week so far: none.
 
 Passing verdicts on red CI in the week so far: none.
 
@@ -348,13 +265,13 @@ Passing verdicts on red CI in the week so far: none.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Ideas filed | 0 | 15 |
-| Ideas turned into Tickets | 0 | 5 |
-| Ideas declined | 0 | 6 |
-| Design Tickets filed | 0 | 6 |
-| Design Tickets merged | 0 | 1 |
-| `DESIGN.md` PRs opened | 0 | 3 |
-| `DESIGN.md` PRs merged | 0 | 2 |
+| Ideas filed | 0 | 0 |
+| Ideas turned into Tickets | 0 | 0 |
+| Ideas declined | 0 | 0 |
+| Design Tickets filed | 0 | 0 |
+| Design Tickets merged | 0 | 0 |
+| `DESIGN.md` PRs opened | 0 | 0 |
+| `DESIGN.md` PRs merged | 0 | 0 |
 
 Tickets waiting at `ready-for-agent` now: 9.
 
@@ -362,75 +279,132 @@ Tickets waiting at `ready-for-agent` now: 9.
 
 | | 24 hours | Week so far |
 |---|---|---|
-| Tickets sent to the Owner | 0 | 2 |
-| Decisions made | 0 | 1 |
+| Tickets sent to the Owner | 0 | 0 |
+| Decisions made | 0 | 0 |
 
 How long the decisions made in the 24 hours waited: none.
 
-How long the decisions made in the week so far waited:
-
-- 1.6 hours, [question](https://github.com/trenddreamer/ship-it/issues/153#issuecomment-7376431544)
+How long the decisions made in the week so far waited: none.
 
 Questions to the Owner waiting now:
 
-- 55.2 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
+- 80.5 hours, [question](https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607)
 
 ### The Team's runs
 
 | Bot | Due, 24 hours | Ran | Missed | Due, week so far | Ran | Missed |
 |---|---|---|---|---|---|---|
-| scout | 2 | 0 | 2 | 11 | 8 | 3 |
-| lead | 2 | 0 | 2 | 11 | 8 | 3 |
-| designer | 2 | 0 | 2 | 12 | 9 | 3 |
-| chief | 5 | 0 | 5 | 23 | 16 | 7 |
-| inspector | 4 | 0 | 4 | 18 | 12 | 6 |
+| scout | 2 | 0 | 2 | 0 | 0 | 0 |
+| lead | 2 | 0 | 2 | 0 | 0 | 0 |
+| designer | 2 | 0 | 2 | 0 | 0 | 0 |
+| chief | 5 | 0 | 5 | 0 | 0 | 0 |
+| inspector | 4 | 0 | 4 | 0 | 0 | 0 |
 
 Missed in the 24 hours:
 
-- scout: research, due Sat 5 Dec 05:30
-- scout: research, due Sat 5 Dec 12:30
-- lead: triage, due Sat 5 Dec 06:00
-- lead: triage, due Sat 5 Dec 13:00
-- designer: design, due Sat 5 Dec 06:00
-- designer: design, due Sat 5 Dec 13:00
-- chief: digest, due Sat 5 Dec 06:30
-- chief: slot, due Sat 5 Dec 07:00
-- chief: slot, due Sat 5 Dec 12:00
-- chief: slot, due Sat 5 Dec 17:00
-- chief: slot, due Sat 5 Dec 22:00
-- inspector: inspection, due Sat 5 Dec 06:45
-- inspector: inspection, due Sat 5 Dec 11:45
-- inspector: inspection, due Sat 5 Dec 16:45
-- inspector: inspection, due Sat 5 Dec 21:45
+- scout: research, due Sun 6 Dec 05:30
+- scout: research, due Sun 6 Dec 12:30
+- lead: triage, due Sun 6 Dec 06:00
+- lead: triage, due Sun 6 Dec 13:00
+- designer: design, due Sun 6 Dec 06:00
+- designer: design, due Sun 6 Dec 13:00
+- chief: digest, due Sun 6 Dec 06:30
+- chief: slot, due Sun 6 Dec 07:00
+- chief: slot, due Sun 6 Dec 12:00
+- chief: slot, due Sun 6 Dec 17:00
+- chief: slot, due Sun 6 Dec 22:00
+- inspector: inspection, due Sun 6 Dec 06:45
+- inspector: inspection, due Sun 6 Dec 11:45
+- inspector: inspection, due Sun 6 Dec 16:45
+- inspector: inspection, due Sun 6 Dec 21:45
 
-Missed in the week so far:
+Missed in the week so far: none.
 
-- scout: research, due Fri 4 Dec 12:30
-- scout: research, due Sat 5 Dec 05:30
-- scout: research, due Sat 5 Dec 12:30
-- lead: triage, due Fri 4 Dec 13:00
-- lead: triage, due Sat 5 Dec 06:00
-- lead: triage, due Sat 5 Dec 13:00
-- designer: design, due Fri 4 Dec 13:00
-- designer: design, due Sat 5 Dec 06:00
-- designer: design, due Sat 5 Dec 13:00
-- chief: slot, due Fri 4 Dec 17:00
-- chief: slot, due Fri 4 Dec 22:00
-- chief: digest, due Sat 5 Dec 06:30
-- chief: slot, due Sat 5 Dec 07:00
-- chief: slot, due Sat 5 Dec 12:00
-- chief: slot, due Sat 5 Dec 17:00
-- chief: slot, due Sat 5 Dec 22:00
-- inspector: inspection, due Fri 4 Dec 16:45
-- inspector: inspection, due Fri 4 Dec 21:45
-- inspector: inspection, due Sat 5 Dec 06:45
-- inspector: inspection, due Sat 5 Dec 11:45
-- inspector: inspection, due Sat 5 Dec 16:45
-- inspector: inspection, due Sat 5 Dec 21:45
+## Monday's comparison
+
+Last week, from Mon 30 Nov 00:00 to Mon 7 Dec 00:00, against the week before, from Mon 23 Nov 00:00, for every repo together.
+
+### Factory runs
+
+| | Week before | Last week | Change |
+|---|---|---|---|
+| Explore runs | 15 | 9 | -6 |
+| Explore runs failed | 3 | 1 | -2 |
+| Explore minutes | 42 | 30.8 | -11.2 |
+| Implement runs | 21 | 10 | -11 |
+| Implement runs failed | 1 | 1 | 0 |
+| Implement minutes | 149.1 | 60.8 | -88.3 |
+| Review runs | 24 | 11 | -13 |
+| Review runs failed | 4 | 1 | -3 |
+| Review minutes | 195.4 | 57.1 | -138.3 |
+| Every workflow's minutes | 548.2 | 221.6 | -326.6 |
+
+### Slots and usage limits
+
+| | Week before | Last week | Change |
+|---|---|---|---|
+| Started by Chief in a slot | 13 | 20 | +7 |
+| Retries in a slot | 3 | 5 | +2 |
+| Started outside a slot | 0 | 0 | 0 |
+| Started over a slot's budget | 3 | 0 | -3 |
+| Started by the Owner, in no slot | 21 | 0 | -21 |
+| Five-hour limits | 0 | 4 | +4 |
+| Weekly limits | 0 | 0 | 0 |
+| Other limits | 0 | 0 | 0 |
+
+### Merge step
+
+| | Week before | Last week | Change |
+|---|---|---|---|
+| PRs merged | 52 | 14 | -38 |
+| Waits for Inspector | 4 | 7 | +3 |
+| Longest wait for Inspector (min) | 430 | 805 | +375 |
+| Passing verdicts on red CI | 0 | 0 | 0 |
+| Passing verdicts not judged | 16 | 0 | -16 |
+
+### The Team's work
+
+| | Week before | Last week | Change |
+|---|---|---|---|
+| Ideas filed | 3 | 15 | +12 |
+| Ideas turned into Tickets | 0 | 5 | +5 |
+| Ideas declined | 0 | 6 | +6 |
+| Design Tickets filed | 1 | 6 | +5 |
+| Design Tickets merged | 0 | 1 | +1 |
+| DESIGN.md PRs opened | 2 | 3 | +1 |
+| DESIGN.md PRs merged | 2 | 2 | 0 |
+
+### The Owner's decisions
+
+| | Week before | Last week | Change |
+|---|---|---|---|
+| Tickets sent to the Owner | 2 | 2 | 0 |
+| Decisions made | 2 | 1 | -1 |
+| Longest wait for a decision, in hours | 0.1 | 1.6 | +1.5 |
+
+### The Team's runs
+
+| | Week before | Last week | Change |
+|---|---|---|---|
+| Scout runs due | 0 | 13 | +13 |
+| Scout runs noted | 0 | 8 | +8 |
+| Scout runs missed | 0 | 5 | +5 |
+| Lead runs due | 0 | 13 | +13 |
+| Lead runs noted | 0 | 8 | +8 |
+| Lead runs missed | 0 | 5 | +5 |
+| Designer runs due | 0 | 14 | +14 |
+| Designer runs noted | 0 | 9 | +9 |
+| Designer runs missed | 0 | 5 | +5 |
+| Chief runs due | 0 | 28 | +28 |
+| Chief runs noted | 0 | 16 | +16 |
+| Chief runs missed | 0 | 12 | +12 |
+| Inspector runs due | 0 | 22 | +22 |
+| Inspector runs noted | 0 | 12 | +12 |
+| Inspector runs missed | 0 | 10 | +10 |
 
 ## Candidates
 
-For judgement, not counted: from Mon 30 Nov 00:00 to Sun 6 Dec 05:00.
+For judgement, not counted: from Mon 30 Nov 00:00 to Mon 7 Dec 05:00.
 
 ### Rounds
 
