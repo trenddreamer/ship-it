@@ -1,25 +1,17 @@
 {
-  "now": "2026-12-07T12:43:50.653Z",
+  "now": "2026-12-08T13:57:24.720Z",
   "periods": {
     "day": {
-      "start": "2026-12-06T03:00:00.000Z",
-      "end": "2026-12-07T03:00:00.000Z"
+      "start": "2026-12-07T03:00:00.000Z",
+      "end": "2026-12-08T03:00:00.000Z"
     },
     "week": {
       "start": "2026-12-06T22:00:00.000Z",
-      "end": "2026-12-07T03:00:00.000Z"
-    },
-    "lastWeek": {
-      "start": "2026-11-29T22:00:00.000Z",
-      "end": "2026-12-06T22:00:00.000Z"
-    },
-    "weekBefore": {
-      "start": "2026-11-22T22:00:00.000Z",
-      "end": "2026-11-29T22:00:00.000Z"
+      "end": "2026-12-08T03:00:00.000Z"
     },
     "candidates": {
-      "start": "2026-11-29T22:00:00.000Z",
-      "end": "2026-12-07T03:00:00.000Z"
+      "start": "2026-12-06T22:00:00.000Z",
+      "end": "2026-12-08T03:00:00.000Z"
     }
   },
   "flags": [
@@ -33,44 +25,44 @@
     },
     {
       "flag": "Owner question waiting",
-      "text": "An **Owner:** question has waited 80.5 hours.",
+      "text": "An **Owner:** question has waited 105.7 hours.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Sun 6 Dec 05:30, research at Sun 6 Dec 12:30.",
+      "text": "Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Mon 7 Dec 05:30, research at Mon 7 Dec 12:30.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/134"
+        "https://github.com/trenddreamer/ship-it/issues/157"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Sun 6 Dec 06:00, triage at Sun 6 Dec 13:00.",
+      "text": "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Mon 7 Dec 06:00, triage at Mon 7 Dec 13:00.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/134"
+        "https://github.com/trenddreamer/ship-it/issues/157"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Sun 6 Dec 06:00, design at Sun 6 Dec 13:00.",
+      "text": "Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Mon 7 Dec 06:00, design at Mon 7 Dec 13:00.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/134"
+        "https://github.com/trenddreamer/ship-it/issues/157"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Sun 6 Dec 06:30, slot at Sun 6 Dec 07:00, slot at Sun 6 Dec 12:00, slot at Sun 6 Dec 17:00, slot at Sun 6 Dec 22:00.",
+      "text": "Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Mon 7 Dec 06:30, weekly report at Mon 7 Dec 06:30, slot at Mon 7 Dec 17:00, slot at Mon 7 Dec 22:00, slot at Tue 8 Dec 03:00.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/134"
+        "https://github.com/trenddreamer/ship-it/issues/157"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Inspector has no note on the Team log within 60 minutes of 4 runs it was due: inspection at Sun 6 Dec 06:45, inspection at Sun 6 Dec 11:45, inspection at Sun 6 Dec 16:45, inspection at Sun 6 Dec 21:45.",
+      "text": "Inspector has no note on the Team log within 60 minutes of 3 runs it was due: inspection at Mon 7 Dec 16:45, inspection at Mon 7 Dec 21:45, inspection at Tue 8 Dec 02:45.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/134"
+        "https://github.com/trenddreamer/ship-it/issues/157"
       ]
     }
   ],
@@ -96,7 +88,7 @@
               "minutes": 0
             }
           },
-          "minutes": 1,
+          "minutes": 2.3,
           "failures": []
         },
         "slots": {
@@ -145,7 +137,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 80.5
+              "hours": 105.7
             }
           ]
         },
@@ -158,11 +150,11 @@
               "missed": [
                 {
                   "run": "research",
-                  "at": "2026-12-06T03:30:00.000Z"
+                  "at": "2026-12-07T03:30:00.000Z"
                 },
                 {
                   "run": "research",
-                  "at": "2026-12-06T10:30:00.000Z"
+                  "at": "2026-12-07T10:30:00.000Z"
                 }
               ]
             },
@@ -173,11 +165,11 @@
               "missed": [
                 {
                   "run": "triage",
-                  "at": "2026-12-06T04:00:00.000Z"
+                  "at": "2026-12-07T04:00:00.000Z"
                 },
                 {
                   "run": "triage",
-                  "at": "2026-12-06T11:00:00.000Z"
+                  "at": "2026-12-07T11:00:00.000Z"
                 }
               ]
             },
@@ -188,11 +180,11 @@
               "missed": [
                 {
                   "run": "design",
-                  "at": "2026-12-06T04:00:00.000Z"
+                  "at": "2026-12-07T04:00:00.000Z"
                 },
                 {
                   "run": "design",
-                  "at": "2026-12-06T11:00:00.000Z"
+                  "at": "2026-12-07T11:00:00.000Z"
                 }
               ]
             },
@@ -203,46 +195,42 @@
               "missed": [
                 {
                   "run": "digest",
-                  "at": "2026-12-06T04:30:00.000Z"
+                  "at": "2026-12-07T04:30:00.000Z"
+                },
+                {
+                  "run": "weekly report",
+                  "at": "2026-12-07T04:30:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-06T05:00:00.000Z"
+                  "at": "2026-12-07T15:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-06T10:00:00.000Z"
+                  "at": "2026-12-07T20:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-06T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-06T20:00:00.000Z"
+                  "at": "2026-12-08T01:00:00.000Z"
                 }
               ]
             },
             {
               "bot": "inspector",
-              "due": 4,
+              "due": 3,
               "ran": 0,
               "missed": [
                 {
                   "run": "inspection",
-                  "at": "2026-12-06T04:45:00.000Z"
+                  "at": "2026-12-07T14:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-06T09:45:00.000Z"
+                  "at": "2026-12-07T19:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-06T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-06T19:45:00.000Z"
+                  "at": "2026-12-08T00:45:00.000Z"
                 }
               ]
             }
@@ -268,7 +256,7 @@
               "minutes": 0
             }
           },
-          "minutes": 0.3,
+          "minutes": 2.5,
           "failures": []
         },
         "slots": {
@@ -317,7 +305,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 80.5
+              "hours": 105.7
             }
           ]
         },
@@ -325,33 +313,94 @@
           "bots": [
             {
               "bot": "scout",
-              "due": 0,
+              "due": 2,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "research",
+                  "at": "2026-12-07T03:30:00.000Z"
+                },
+                {
+                  "run": "research",
+                  "at": "2026-12-07T10:30:00.000Z"
+                }
+              ]
             },
             {
               "bot": "lead",
-              "due": 0,
+              "due": 2,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "triage",
+                  "at": "2026-12-07T04:00:00.000Z"
+                },
+                {
+                  "run": "triage",
+                  "at": "2026-12-07T11:00:00.000Z"
+                }
+              ]
             },
             {
               "bot": "designer",
-              "due": 0,
+              "due": 2,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "design",
+                  "at": "2026-12-07T04:00:00.000Z"
+                },
+                {
+                  "run": "design",
+                  "at": "2026-12-07T11:00:00.000Z"
+                }
+              ]
             },
             {
               "bot": "chief",
-              "due": 0,
+              "due": 5,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "digest",
+                  "at": "2026-12-07T04:30:00.000Z"
+                },
+                {
+                  "run": "weekly report",
+                  "at": "2026-12-07T04:30:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-07T15:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-07T20:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-08T01:00:00.000Z"
+                }
+              ]
             },
             {
               "bot": "inspector",
-              "due": 0,
+              "due": 3,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "inspection",
+                  "at": "2026-12-07T14:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-07T19:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-08T00:45:00.000Z"
+                }
+              ]
             }
           ]
         }
@@ -501,7 +550,7 @@
             "minutes": 0
           }
         },
-        "minutes": 1,
+        "minutes": 2.3,
         "failures": []
       },
       "slots": {
@@ -550,7 +599,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 80.5
+            "hours": 105.7
           }
         ]
       },
@@ -563,11 +612,11 @@
             "missed": [
               {
                 "run": "research",
-                "at": "2026-12-06T03:30:00.000Z"
+                "at": "2026-12-07T03:30:00.000Z"
               },
               {
                 "run": "research",
-                "at": "2026-12-06T10:30:00.000Z"
+                "at": "2026-12-07T10:30:00.000Z"
               }
             ]
           },
@@ -578,11 +627,11 @@
             "missed": [
               {
                 "run": "triage",
-                "at": "2026-12-06T04:00:00.000Z"
+                "at": "2026-12-07T04:00:00.000Z"
               },
               {
                 "run": "triage",
-                "at": "2026-12-06T11:00:00.000Z"
+                "at": "2026-12-07T11:00:00.000Z"
               }
             ]
           },
@@ -593,11 +642,11 @@
             "missed": [
               {
                 "run": "design",
-                "at": "2026-12-06T04:00:00.000Z"
+                "at": "2026-12-07T04:00:00.000Z"
               },
               {
                 "run": "design",
-                "at": "2026-12-06T11:00:00.000Z"
+                "at": "2026-12-07T11:00:00.000Z"
               }
             ]
           },
@@ -608,46 +657,42 @@
             "missed": [
               {
                 "run": "digest",
-                "at": "2026-12-06T04:30:00.000Z"
+                "at": "2026-12-07T04:30:00.000Z"
+              },
+              {
+                "run": "weekly report",
+                "at": "2026-12-07T04:30:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-06T05:00:00.000Z"
+                "at": "2026-12-07T15:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-06T10:00:00.000Z"
+                "at": "2026-12-07T20:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-06T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-06T20:00:00.000Z"
+                "at": "2026-12-08T01:00:00.000Z"
               }
             ]
           },
           {
             "bot": "inspector",
-            "due": 4,
+            "due": 3,
             "ran": 0,
             "missed": [
               {
                 "run": "inspection",
-                "at": "2026-12-06T04:45:00.000Z"
+                "at": "2026-12-07T14:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-06T09:45:00.000Z"
+                "at": "2026-12-07T19:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-06T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-06T19:45:00.000Z"
+                "at": "2026-12-08T00:45:00.000Z"
               }
             ]
           }
@@ -673,7 +718,7 @@
             "minutes": 0
           }
         },
-        "minutes": 0.3,
+        "minutes": 2.5,
         "failures": []
       },
       "slots": {
@@ -722,7 +767,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 80.5
+            "hours": 105.7
           }
         ]
       },
@@ -730,549 +775,103 @@
         "bots": [
           {
             "bot": "scout",
-            "due": 0,
+            "due": 2,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "research",
+                "at": "2026-12-07T03:30:00.000Z"
+              },
+              {
+                "run": "research",
+                "at": "2026-12-07T10:30:00.000Z"
+              }
+            ]
           },
           {
             "bot": "lead",
-            "due": 0,
+            "due": 2,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "triage",
+                "at": "2026-12-07T04:00:00.000Z"
+              },
+              {
+                "run": "triage",
+                "at": "2026-12-07T11:00:00.000Z"
+              }
+            ]
           },
           {
             "bot": "designer",
-            "due": 0,
+            "due": 2,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "design",
+                "at": "2026-12-07T04:00:00.000Z"
+              },
+              {
+                "run": "design",
+                "at": "2026-12-07T11:00:00.000Z"
+              }
+            ]
           },
           {
             "bot": "chief",
-            "due": 0,
+            "due": 5,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "digest",
+                "at": "2026-12-07T04:30:00.000Z"
+              },
+              {
+                "run": "weekly report",
+                "at": "2026-12-07T04:30:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-07T15:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-07T20:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-08T01:00:00.000Z"
+              }
+            ]
           },
           {
             "bot": "inspector",
-            "due": 0,
+            "due": 3,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "inspection",
+                "at": "2026-12-07T14:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-07T19:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-08T00:45:00.000Z"
+              }
+            ]
           }
         ]
       }
     }
   },
   "candidates": {
-    "rounds": [
-      {
-        "ticket": "trenddreamer/ship-it#138",
-        "candidates": [
-          {
-            "where": "trenddreamer/ship-it#138",
-            "text": "Inspector: send back",
-            "url": "https://github.com/trenddreamer/ship-it/issues/138#issuecomment-7397557191",
-            "at": "2026-12-04T01:10:59Z"
-          },
-          {
-            "where": "trenddreamer/ship-it-marketplace#24",
-            "text": "Inspector: send back",
-            "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/24#issuecomment-7397560477",
-            "at": "2026-12-04T01:11:12Z"
-          },
-          {
-            "where": "trenddreamer/ship-it-marketplace#24",
-            "text": "Closed unmerged",
-            "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/24",
-            "at": "2026-12-04T01:11:14Z"
-          }
-        ]
-      }
-    ],
-    "leftFindings": [
-      {
-        "where": "trenddreamer/ship-it-marketplace#16",
-        "text": "Standards: Headings not at DESIGN.md §3's Display weights, at `app/modules/theme/theme.css:111`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
-        "at": "2026-12-01T01:25:47Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#16",
-        "text": "Spec: `focus` colour defined but no focus ring uses it, at `app/modules/theme/theme.css:64`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
-        "at": "2026-12-01T01:25:47Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#16",
-        "text": "Spec: Vendor names in sentences and times stay in Inter, at `app/routes/subscribe.tsx:77`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
-        "at": "2026-12-01T01:25:47Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#18",
-        "text": "Spec: Feedback error is no longer announced to screen readers, at `app/routes/layout.tsx:192`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
-        "at": "2026-12-01T15:25:16Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#18",
-        "text": "Spec: Feedback textarea's label and padding changed, at `app/routes/layout.tsx:192`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
-        "at": "2026-12-01T15:25:16Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#22",
-        "text": "Standards: Nothing enforces the new writeTransaction rule, at `CODING_STANDARDS.md:96`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/22#issuecomment-7357721185",
-        "at": "2026-12-02T20:25:44Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#23",
-        "text": "Spec: Demo mode has no verify feature file, which the new rule requires, at `CODING_STANDARDS.md:119`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/23#issuecomment-7364416611",
-        "at": "2026-12-03T01:30:19Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#24",
-        "text": "Spec: Pending Vendor sees seven empty days: confirm, at `app/routes/vendor.tsx:67`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/24#issuecomment-7391482673",
-        "at": "2026-12-03T20:35:43Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#25",
-        "text": "Spec: Pending Vendor sees seven empty days, at `app/routes/vendor.tsx:67`",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/25#issuecomment-7397962537",
-        "at": "2026-12-04T01:33:11Z"
-      }
-    ],
-    "wantedRules": [
-      {
-        "where": "trenddreamer/ship-it-marketplace#15",
-        "text": "No rule says comments wrap at the code's print width. Prettier leaves comments alone, so a rename that lengthens words leaves overlong or broken comment lines that no check catches.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/15#issuecomment-7290587052",
-        "at": "2026-11-30T20:13:18Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#16",
-        "text": "Nothing says which of DESIGN.md's rules a groundwork Ticket must meet and which wait for the restyle Tickets. §3 names the Display weights (500, 700, 800) and §9 asks for \"a visible focus ring on everything focusable\". The groundwork could still ship headings at 600 and a `focus` colour that nothing uses, and neither DESIGN.md nor the Ticket says whether that is allowed.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
-        "at": "2026-12-01T01:25:47Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#16",
-        "text": "No test checks that every Price on a page uses the shared `Price` component. A new page could still write a price in plain Inter.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/16#issuecomment-7297488077",
-        "at": "2026-12-01T01:25:47Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#18",
-        "text": "No standard says that moving a control onto a shared component may change its accessibility, e.g. losing a live announcement such as `role=\"alert\"`. \"Every existing form must render exactly as before\" covers the existing callers only, not the call sites being moved.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
-        "at": "2026-12-01T15:25:16Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#18",
-        "text": "No standard says which files the repo's own tooling scripts (`scripts/`) may live in, or how they are typechecked and tested. This branch added them to `tsconfig.json` and `vitest.config.ts` on its own judgement.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7315879330",
-        "at": "2026-12-01T15:25:16Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#18",
-        "text": "No standard says a shared component in `app/components/` needs tests. This PR widens `Field`, `SelectField` and `TextField` (`id`, `inline`, `{value,label}` options, an optional placeholder, `rows`, `minLength`/`maxLength`, and now `role=\"alert\"`), and none of it has a unit test. The repo has no DOM test setup (no jsdom or Testing Library), and only the journey covers these components. A rule saying whether shared components are tested, and how, would have let the review require it.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7349899342",
-        "at": "2026-12-02T15:11:38Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#18",
-        "text": "No standard says when a shared component may gain a layout flag such as `inline`, or when that counts as the \"new variant\" Decision 3 ruled out. Here Decision 3 left the compact look to the implementer, so it stands.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/18#issuecomment-7349899342",
-        "at": "2026-12-02T15:11:38Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#20",
-        "text": "No document says how a price is *typed* into a form. The display now uses a point (`R150.50`), but the Price field's error still gives \"e.g. 150 or 150,50\" (`app/modules/price/lib/price-input.ts:15`). The ticket put this out of scope, so it isn't a finding. Still, DESIGN.md §8 covers how money reads on screen and says nothing about input examples.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/20#issuecomment-7350140209",
-        "at": "2026-12-02T15:19:52Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#21",
-        "text": "No standard says a test should assert its own premise before it acts, not after. I fixed that here on the strength of the new route rule's \"both sides\" wording, but no rule names it.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/21#issuecomment-7357544105",
-        "at": "2026-12-02T20:18:53Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#21",
-        "text": "No repo standard covers unused parameter defaults or other speculative parameters. Only the generic smell baseline caught this one.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/21#issuecomment-7357544105",
-        "at": "2026-12-02T20:18:53Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#22",
-        "text": "Import order inside a file: externals, then `~/db`, then `~/modules`, then relative. Every file follows it, but no standard or tool requires it.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/22#issuecomment-7357721185",
-        "at": "2026-12-02T20:25:44Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#22",
-        "text": "Something that fails `npm run check` on a new `database.transaction(` outside `writeTransaction`. The new rule exists, but only a reviewer's grep enforces it.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/22#issuecomment-7357721185",
-        "at": "2026-12-02T20:25:44Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#23",
-        "text": "No rule says how to place a new `CODING_STANDARDS.md` section. This one sits under \"Files\", beside the token limit, though it isn't about files.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/23#issuecomment-7364416611",
-        "at": "2026-12-03T01:30:19Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#24",
-        "text": "DESIGN.md has no rule for a **per-item \"nothing here\" line**, as opposed to a whole-page empty state (§7 \"Empty states\" asks for a sunken panel, illustration and button). That left \"Nothing due.\" under each day, against \"No Deliveries are due.\" in the next section, with no rule to choose between them.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/24#issuecomment-7391482673",
-        "at": "2026-12-03T20:35:43Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#24",
-        "text": "DESIGN.md §7 \"Chips and tags\" names Product kind and status chips only. It says nothing about a marker chip like \"Today\", or whether one should use `coral-600`, which §2.1 calls What's On's \"today\" colour.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/24#issuecomment-7391482673",
-        "at": "2026-12-03T20:35:43Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#24",
-        "text": "No rule says that **logic which predicts what a job will do must share that job's code**, and not copy it. The week ahead copied the daily job's due-date loop.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/24#issuecomment-7391482673",
-        "at": "2026-12-03T20:35:43Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#24",
-        "text": "No rule on where a new section goes on the Vendor page. The week ahead was put above **Deliveries due**.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/24#issuecomment-7391482673",
-        "at": "2026-12-03T20:35:43Z"
-      },
-      {
-        "where": "trenddreamer/ship-it-marketplace#25",
-        "text": "DESIGN.md §3 makes every section heading a Section title (Display 700, 24/32). The Vendor page's other headings (\"Your Products\", \"Deliveries due\", \"Charges\") are smaller and lighter, so the new heading stands out next to them. No standard or check says whether a new section should match the page it joins or the design system, and nothing flags the older headings.",
-        "url": "https://github.com/trenddreamer/ship-it-marketplace/pull/25#issuecomment-7397962537",
-        "at": "2026-12-04T01:33:11Z"
-      }
-    ],
-    "ownerCorrections": [
-      {
-        "where": "trenddreamer/ship-it@49c1cec",
-        "text": "Docs: the Flags that changed, and where a run's note goes",
-        "url": "https://github.com/trenddreamer/ship-it/commit/49c1cec01c9a454fee47f95af97e437cfa312408",
-        "at": "2026-11-30T06:23:36Z"
-      },
-      {
-        "where": "trenddreamer/ship-it@a4e444d",
-        "text": "The Designer's journey walk runs on Wednesdays at 13:30",
-        "url": "https://github.com/trenddreamer/ship-it/commit/a4e444dacbed263625f6afdff09eb57f202d5b25",
-        "at": "2026-11-30T07:34:20Z"
-      },
-      {
-        "where": "trenddreamer/ship-it@8122246",
-        "text": "Inspector fixes CI on a One-way door the Owner approved, then merges",
-        "url": "https://github.com/trenddreamer/ship-it/commit/81222467c40da3c54fef7f1080767d606de3d940",
-        "at": "2026-12-03T12:52:13Z"
-      }
-    ]
-  },
-  "comparison": {
-    "lastWeek": {
-      "start": "2026-11-29T22:00:00.000Z",
-      "end": "2026-12-06T22:00:00.000Z"
-    },
-    "weekBefore": {
-      "start": "2026-11-22T22:00:00.000Z",
-      "end": "2026-11-29T22:00:00.000Z"
-    },
-    "measures": [
-      {
-        "family": "Factory runs",
-        "measure": "Explore runs",
-        "weekBefore": 15,
-        "lastWeek": 9
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Explore runs failed",
-        "weekBefore": 3,
-        "lastWeek": 1
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Explore minutes",
-        "weekBefore": 42,
-        "lastWeek": 30.8
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Implement runs",
-        "weekBefore": 21,
-        "lastWeek": 10
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Implement runs failed",
-        "weekBefore": 1,
-        "lastWeek": 1
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Implement minutes",
-        "weekBefore": 149.1,
-        "lastWeek": 60.8
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Review runs",
-        "weekBefore": 24,
-        "lastWeek": 11
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Review runs failed",
-        "weekBefore": 4,
-        "lastWeek": 1
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Review minutes",
-        "weekBefore": 195.4,
-        "lastWeek": 57.1
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Every workflow's minutes",
-        "weekBefore": 548.2,
-        "lastWeek": 221.6
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started by Chief in a slot",
-        "weekBefore": 13,
-        "lastWeek": 20
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Retries in a slot",
-        "weekBefore": 3,
-        "lastWeek": 5
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started outside a slot",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started over a slot's budget",
-        "weekBefore": 3,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started by the Owner, in no slot",
-        "weekBefore": 21,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Five-hour limits",
-        "weekBefore": 0,
-        "lastWeek": 4
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Weekly limits",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Other limits",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Merge step",
-        "measure": "PRs merged",
-        "weekBefore": 52,
-        "lastWeek": 14
-      },
-      {
-        "family": "Merge step",
-        "measure": "Waits for Inspector",
-        "weekBefore": 4,
-        "lastWeek": 7
-      },
-      {
-        "family": "Merge step",
-        "measure": "Longest wait for Inspector (min)",
-        "weekBefore": 430,
-        "lastWeek": 805
-      },
-      {
-        "family": "Merge step",
-        "measure": "Passing verdicts on red CI",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Merge step",
-        "measure": "Passing verdicts not judged",
-        "weekBefore": 16,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Ideas filed",
-        "weekBefore": 3,
-        "lastWeek": 15
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Ideas turned into Tickets",
-        "weekBefore": 0,
-        "lastWeek": 5
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Ideas declined",
-        "weekBefore": 0,
-        "lastWeek": 6
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Design Tickets filed",
-        "weekBefore": 1,
-        "lastWeek": 6
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Design Tickets merged",
-        "weekBefore": 0,
-        "lastWeek": 1
-      },
-      {
-        "family": "The Team's work",
-        "measure": "DESIGN.md PRs opened",
-        "weekBefore": 2,
-        "lastWeek": 3
-      },
-      {
-        "family": "The Team's work",
-        "measure": "DESIGN.md PRs merged",
-        "weekBefore": 2,
-        "lastWeek": 2
-      },
-      {
-        "family": "The Owner's decisions",
-        "measure": "Tickets sent to the Owner",
-        "weekBefore": 2,
-        "lastWeek": 2
-      },
-      {
-        "family": "The Owner's decisions",
-        "measure": "Decisions made",
-        "weekBefore": 2,
-        "lastWeek": 1
-      },
-      {
-        "family": "The Owner's decisions",
-        "measure": "Longest wait for a decision, in hours",
-        "weekBefore": 0.1,
-        "lastWeek": 1.6
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Scout runs due",
-        "weekBefore": 0,
-        "lastWeek": 13
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Scout runs noted",
-        "weekBefore": 0,
-        "lastWeek": 8
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Scout runs missed",
-        "weekBefore": 0,
-        "lastWeek": 5
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Lead runs due",
-        "weekBefore": 0,
-        "lastWeek": 13
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Lead runs noted",
-        "weekBefore": 0,
-        "lastWeek": 8
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Lead runs missed",
-        "weekBefore": 0,
-        "lastWeek": 5
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Designer runs due",
-        "weekBefore": 0,
-        "lastWeek": 14
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Designer runs noted",
-        "weekBefore": 0,
-        "lastWeek": 9
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Designer runs missed",
-        "weekBefore": 0,
-        "lastWeek": 5
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Chief runs due",
-        "weekBefore": 0,
-        "lastWeek": 28
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Chief runs noted",
-        "weekBefore": 0,
-        "lastWeek": 16
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Chief runs missed",
-        "weekBefore": 0,
-        "lastWeek": 12
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Inspector runs due",
-        "weekBefore": 0,
-        "lastWeek": 22
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Inspector runs noted",
-        "weekBefore": 0,
-        "lastWeek": 12
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Inspector runs missed",
-        "weekBefore": 0,
-        "lastWeek": 10
-      }
-    ]
+    "rounds": [],
+    "leftFindings": [],
+    "wantedRules": [],
+    "ownerCorrections": []
   }
 }
