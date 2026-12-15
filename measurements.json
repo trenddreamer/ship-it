@@ -1,25 +1,17 @@
 {
-  "now": "2026-12-14T18:33:44.026Z",
+  "now": "2026-12-15T22:39:50.971Z",
   "periods": {
     "day": {
-      "start": "2026-12-13T03:00:00.000Z",
-      "end": "2026-12-14T03:00:00.000Z"
+      "start": "2026-12-14T03:00:00.000Z",
+      "end": "2026-12-15T03:00:00.000Z"
     },
     "week": {
       "start": "2026-12-13T22:00:00.000Z",
-      "end": "2026-12-14T03:00:00.000Z"
-    },
-    "lastWeek": {
-      "start": "2026-12-06T22:00:00.000Z",
-      "end": "2026-12-13T22:00:00.000Z"
-    },
-    "weekBefore": {
-      "start": "2026-11-29T22:00:00.000Z",
-      "end": "2026-12-06T22:00:00.000Z"
+      "end": "2026-12-15T03:00:00.000Z"
     },
     "candidates": {
-      "start": "2026-12-06T22:00:00.000Z",
-      "end": "2026-12-14T03:00:00.000Z"
+      "start": "2026-12-13T22:00:00.000Z",
+      "end": "2026-12-15T03:00:00.000Z"
     }
   },
   "flags": [
@@ -33,44 +25,44 @@
     },
     {
       "flag": "Owner question waiting",
-      "text": "An **Owner:** question has waited 254.3 hours.",
+      "text": "An **Owner:** question has waited 282.4 hours.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Sun 13 Dec 05:30, research at Sun 13 Dec 12:30.",
+      "text": "Scout has no note on the Team log within 60 minutes of 1 run it was due: research at Mon 14 Dec 12:30.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/157"
+        "https://github.com/trenddreamer/ship-it/issues/158"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Sun 13 Dec 06:00, triage at Sun 13 Dec 13:00.",
+      "text": "Lead has no note on the Team log within 60 minutes of 1 run it was due: triage at Mon 14 Dec 13:00.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/157"
+        "https://github.com/trenddreamer/ship-it/issues/158"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Sun 13 Dec 06:00, design at Sun 13 Dec 13:00.",
+      "text": "Designer has no note on the Team log within 60 minutes of 1 run it was due: design at Mon 14 Dec 13:00.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/157"
+        "https://github.com/trenddreamer/ship-it/issues/158"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Sun 13 Dec 06:30, slot at Sun 13 Dec 07:00, slot at Sun 13 Dec 12:00, slot at Sun 13 Dec 17:00, slot at Sun 13 Dec 22:00.",
+      "text": "Chief has no note on the Team log within 60 minutes of 3 runs it was due: slot at Mon 14 Dec 17:00, slot at Mon 14 Dec 22:00, slot at Tue 15 Dec 03:00.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/157"
+        "https://github.com/trenddreamer/ship-it/issues/158"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Inspector has no note on the Team log within 60 minutes of 4 runs it was due: inspection at Sun 13 Dec 06:45, inspection at Sun 13 Dec 11:45, inspection at Sun 13 Dec 16:45, inspection at Sun 13 Dec 21:45.",
+      "text": "Inspector has no note on the Team log within 60 minutes of 3 runs it was due: inspection at Mon 14 Dec 16:45, inspection at Mon 14 Dec 21:45, inspection at Tue 15 Dec 02:45.",
       "links": [
-        "https://github.com/trenddreamer/ship-it/issues/157"
+        "https://github.com/trenddreamer/ship-it/issues/158"
       ]
     }
   ],
@@ -96,7 +88,7 @@
               "minutes": 0
             }
           },
-          "minutes": 0.5,
+          "minutes": 1,
           "failures": []
         },
         "slots": {
@@ -145,7 +137,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 254.3
+              "hours": 282.4
             }
           ]
         },
@@ -153,96 +145,72 @@
           "bots": [
             {
               "bot": "scout",
-              "due": 2,
+              "due": 1,
               "ran": 0,
               "missed": [
                 {
                   "run": "research",
-                  "at": "2026-12-13T03:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-13T10:30:00.000Z"
+                  "at": "2026-12-14T10:30:00.000Z"
                 }
               ]
             },
             {
               "bot": "lead",
-              "due": 2,
+              "due": 1,
               "ran": 0,
               "missed": [
                 {
                   "run": "triage",
-                  "at": "2026-12-13T04:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-13T11:00:00.000Z"
+                  "at": "2026-12-14T11:00:00.000Z"
                 }
               ]
             },
             {
               "bot": "designer",
-              "due": 2,
+              "due": 1,
               "ran": 0,
               "missed": [
                 {
                   "run": "design",
-                  "at": "2026-12-13T04:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-13T11:00:00.000Z"
+                  "at": "2026-12-14T11:00:00.000Z"
                 }
               ]
             },
             {
               "bot": "chief",
-              "due": 5,
+              "due": 3,
               "ran": 0,
               "missed": [
                 {
-                  "run": "digest",
-                  "at": "2026-12-13T04:30:00.000Z"
+                  "run": "slot",
+                  "at": "2026-12-14T15:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-13T05:00:00.000Z"
+                  "at": "2026-12-14T20:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-13T10:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-13T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-13T20:00:00.000Z"
+                  "at": "2026-12-15T01:00:00.000Z"
                 }
               ]
             },
             {
               "bot": "inspector",
-              "due": 4,
+              "due": 3,
               "ran": 0,
               "missed": [
                 {
                   "run": "inspection",
-                  "at": "2026-12-13T04:45:00.000Z"
+                  "at": "2026-12-14T14:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-13T09:45:00.000Z"
+                  "at": "2026-12-14T19:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-13T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-13T19:45:00.000Z"
+                  "at": "2026-12-15T00:45:00.000Z"
                 }
               ]
             }
@@ -268,7 +236,7 @@
               "minutes": 0
             }
           },
-          "minutes": 0,
+          "minutes": 1,
           "failures": []
         },
         "slots": {
@@ -317,7 +285,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 254.3
+              "hours": 282.4
             }
           ]
         },
@@ -325,33 +293,74 @@
           "bots": [
             {
               "bot": "scout",
-              "due": 0,
+              "due": 1,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "research",
+                  "at": "2026-12-14T10:30:00.000Z"
+                }
+              ]
             },
             {
               "bot": "lead",
-              "due": 0,
+              "due": 1,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "triage",
+                  "at": "2026-12-14T11:00:00.000Z"
+                }
+              ]
             },
             {
               "bot": "designer",
-              "due": 0,
+              "due": 1,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "design",
+                  "at": "2026-12-14T11:00:00.000Z"
+                }
+              ]
             },
             {
               "bot": "chief",
-              "due": 0,
+              "due": 3,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "slot",
+                  "at": "2026-12-14T15:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-14T20:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-15T01:00:00.000Z"
+                }
+              ]
             },
             {
               "bot": "inspector",
-              "due": 0,
+              "due": 3,
               "ran": 0,
-              "missed": []
+              "missed": [
+                {
+                  "run": "inspection",
+                  "at": "2026-12-14T14:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-14T19:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-15T00:45:00.000Z"
+                }
+              ]
             }
           ]
         }
@@ -501,7 +510,7 @@
             "minutes": 0
           }
         },
-        "minutes": 0.5,
+        "minutes": 1,
         "failures": []
       },
       "slots": {
@@ -550,7 +559,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 254.3
+            "hours": 282.4
           }
         ]
       },
@@ -558,96 +567,72 @@
         "bots": [
           {
             "bot": "scout",
-            "due": 2,
+            "due": 1,
             "ran": 0,
             "missed": [
               {
                 "run": "research",
-                "at": "2026-12-13T03:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-13T10:30:00.000Z"
+                "at": "2026-12-14T10:30:00.000Z"
               }
             ]
           },
           {
             "bot": "lead",
-            "due": 2,
+            "due": 1,
             "ran": 0,
             "missed": [
               {
                 "run": "triage",
-                "at": "2026-12-13T04:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-13T11:00:00.000Z"
+                "at": "2026-12-14T11:00:00.000Z"
               }
             ]
           },
           {
             "bot": "designer",
-            "due": 2,
+            "due": 1,
             "ran": 0,
             "missed": [
               {
                 "run": "design",
-                "at": "2026-12-13T04:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-13T11:00:00.000Z"
+                "at": "2026-12-14T11:00:00.000Z"
               }
             ]
           },
           {
             "bot": "chief",
-            "due": 5,
+            "due": 3,
             "ran": 0,
             "missed": [
               {
-                "run": "digest",
-                "at": "2026-12-13T04:30:00.000Z"
+                "run": "slot",
+                "at": "2026-12-14T15:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-13T05:00:00.000Z"
+                "at": "2026-12-14T20:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-13T10:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-13T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-13T20:00:00.000Z"
+                "at": "2026-12-15T01:00:00.000Z"
               }
             ]
           },
           {
             "bot": "inspector",
-            "due": 4,
+            "due": 3,
             "ran": 0,
             "missed": [
               {
                 "run": "inspection",
-                "at": "2026-12-13T04:45:00.000Z"
+                "at": "2026-12-14T14:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-13T09:45:00.000Z"
+                "at": "2026-12-14T19:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-13T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-13T19:45:00.000Z"
+                "at": "2026-12-15T00:45:00.000Z"
               }
             ]
           }
@@ -673,7 +658,7 @@
             "minutes": 0
           }
         },
-        "minutes": 0,
+        "minutes": 1,
         "failures": []
       },
       "slots": {
@@ -722,7 +707,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 254.3
+            "hours": 282.4
           }
         ]
       },
@@ -730,33 +715,74 @@
         "bots": [
           {
             "bot": "scout",
-            "due": 0,
+            "due": 1,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "research",
+                "at": "2026-12-14T10:30:00.000Z"
+              }
+            ]
           },
           {
             "bot": "lead",
-            "due": 0,
+            "due": 1,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "triage",
+                "at": "2026-12-14T11:00:00.000Z"
+              }
+            ]
           },
           {
             "bot": "designer",
-            "due": 0,
+            "due": 1,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "design",
+                "at": "2026-12-14T11:00:00.000Z"
+              }
+            ]
           },
           {
             "bot": "chief",
-            "due": 0,
+            "due": 3,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "slot",
+                "at": "2026-12-14T15:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-14T20:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-15T01:00:00.000Z"
+              }
+            ]
           },
           {
             "bot": "inspector",
-            "due": 0,
+            "due": 3,
             "ran": 0,
-            "missed": []
+            "missed": [
+              {
+                "run": "inspection",
+                "at": "2026-12-14T14:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-14T19:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-15T00:45:00.000Z"
+              }
+            ]
           }
         ]
       }
@@ -767,305 +793,5 @@
     "leftFindings": [],
     "wantedRules": [],
     "ownerCorrections": []
-  },
-  "comparison": {
-    "lastWeek": {
-      "start": "2026-12-06T22:00:00.000Z",
-      "end": "2026-12-13T22:00:00.000Z"
-    },
-    "weekBefore": {
-      "start": "2026-11-29T22:00:00.000Z",
-      "end": "2026-12-06T22:00:00.000Z"
-    },
-    "measures": [
-      {
-        "family": "Factory runs",
-        "measure": "Explore runs",
-        "weekBefore": 9,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Explore runs failed",
-        "weekBefore": 1,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Explore minutes",
-        "weekBefore": 30.8,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Implement runs",
-        "weekBefore": 10,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Implement runs failed",
-        "weekBefore": 1,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Implement minutes",
-        "weekBefore": 60.8,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Review runs",
-        "weekBefore": 11,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Review runs failed",
-        "weekBefore": 1,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Review minutes",
-        "weekBefore": 57.1,
-        "lastWeek": 0
-      },
-      {
-        "family": "Factory runs",
-        "measure": "Every workflow's minutes",
-        "weekBefore": 221.6,
-        "lastWeek": 5.4
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started by Chief in a slot",
-        "weekBefore": 20,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Retries in a slot",
-        "weekBefore": 5,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started outside a slot",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started over a slot's budget",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Started by the Owner, in no slot",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Five-hour limits",
-        "weekBefore": 4,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Weekly limits",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Slots and usage limits",
-        "measure": "Other limits",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Merge step",
-        "measure": "PRs merged",
-        "weekBefore": 14,
-        "lastWeek": 0
-      },
-      {
-        "family": "Merge step",
-        "measure": "Waits for Inspector",
-        "weekBefore": 7,
-        "lastWeek": 0
-      },
-      {
-        "family": "Merge step",
-        "measure": "Longest wait for Inspector (min)",
-        "weekBefore": 805,
-        "lastWeek": 0
-      },
-      {
-        "family": "Merge step",
-        "measure": "Passing verdicts on red CI",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "Merge step",
-        "measure": "Passing verdicts not judged",
-        "weekBefore": 0,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Ideas filed",
-        "weekBefore": 15,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Ideas turned into Tickets",
-        "weekBefore": 5,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Ideas declined",
-        "weekBefore": 6,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Design Tickets filed",
-        "weekBefore": 6,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "Design Tickets merged",
-        "weekBefore": 1,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "DESIGN.md PRs opened",
-        "weekBefore": 3,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's work",
-        "measure": "DESIGN.md PRs merged",
-        "weekBefore": 2,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Owner's decisions",
-        "measure": "Tickets sent to the Owner",
-        "weekBefore": 2,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Owner's decisions",
-        "measure": "Decisions made",
-        "weekBefore": 1,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Owner's decisions",
-        "measure": "Longest wait for a decision, in hours",
-        "weekBefore": 1.6,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Scout runs due",
-        "weekBefore": 13,
-        "lastWeek": 14
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Scout runs noted",
-        "weekBefore": 8,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Scout runs missed",
-        "weekBefore": 5,
-        "lastWeek": 14
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Lead runs due",
-        "weekBefore": 13,
-        "lastWeek": 14
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Lead runs noted",
-        "weekBefore": 8,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Lead runs missed",
-        "weekBefore": 5,
-        "lastWeek": 14
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Designer runs due",
-        "weekBefore": 14,
-        "lastWeek": 15
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Designer runs noted",
-        "weekBefore": 9,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Designer runs missed",
-        "weekBefore": 5,
-        "lastWeek": 15
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Chief runs due",
-        "weekBefore": 28,
-        "lastWeek": 30
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Chief runs noted",
-        "weekBefore": 16,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Chief runs missed",
-        "weekBefore": 12,
-        "lastWeek": 30
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Inspector runs due",
-        "weekBefore": 22,
-        "lastWeek": 22
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Inspector runs noted",
-        "weekBefore": 12,
-        "lastWeek": 0
-      },
-      {
-        "family": "The Team's runs",
-        "measure": "Inspector runs missed",
-        "weekBefore": 10,
-        "lastWeek": 22
-      }
-    ]
   }
 }
