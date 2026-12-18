@@ -20,6 +20,7 @@ The terms are in [GLOSSARY.md](../../GLOSSARY.md). The Marketplace's own terms (
 
 - **Tickets, Ideas and specs**: issues in `trenddreamer/ship-it`, this repo. Every one about the Marketplace carries `repo:marketplace`.
 - **The Marketplace's code and PRs**: `trenddreamer/ship-it-marketplace`.
+- **The Marketplace demo**: <https://ship-it-marketplace.vercel.app>, public, in demo mode with seeded data (#79). Sign in with a demo Account listed under the sign-in form.
 - **The Marketplace's direction**: `DIRECTION.md` in the Marketplace repo: who it's for, the test every Idea answers, the priorities and what it won't do.
 - **The Marketplace's look**: `DESIGN.md` in the Marketplace repo, once the Owner has approved the first one. Until then, Midlands What's On's look is the model.
 - **The sister product**: Midlands What's On, live at <https://midlandsevents.co.za>, code in `trenddreamer/midlands-whats-on`. Read-only for this Team ("Cross-pollination").
