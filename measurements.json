@@ -1,17 +1,17 @@
 {
-  "now": "2026-12-23T09:34:55.762Z",
+  "now": "2026-12-25T09:54:32.712Z",
   "periods": {
     "day": {
-      "start": "2026-12-22T03:00:00.000Z",
-      "end": "2026-12-23T03:00:00.000Z"
+      "start": "2026-12-24T03:00:00.000Z",
+      "end": "2026-12-25T03:00:00.000Z"
     },
     "week": {
       "start": "2026-12-20T22:00:00.000Z",
-      "end": "2026-12-23T03:00:00.000Z"
+      "end": "2026-12-25T03:00:00.000Z"
     },
     "candidates": {
       "start": "2026-12-20T22:00:00.000Z",
-      "end": "2026-12-23T03:00:00.000Z"
+      "end": "2026-12-25T03:00:00.000Z"
     }
   },
   "flags": [
@@ -25,42 +25,42 @@
     },
     {
       "flag": "Owner question waiting",
-      "text": "An **Owner:** question has waited 461.4 hours.",
+      "text": "An **Owner:** question has waited 509.7 hours.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Tue 22 Dec 05:30, research at Tue 22 Dec 12:30.",
+      "text": "Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Thu 24 Dec 05:30, research at Thu 24 Dec 12:30.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Tue 22 Dec 06:00, triage at Tue 22 Dec 13:00.",
+      "text": "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Thu 24 Dec 06:00, triage at Thu 24 Dec 13:00.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Tue 22 Dec 06:00, design at Tue 22 Dec 13:00.",
+      "text": "Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Thu 24 Dec 06:00, design at Thu 24 Dec 13:00.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Chief has no note on the Team log within 60 minutes of 4 runs it was due: digest at Tue 22 Dec 06:30, slot at Tue 22 Dec 17:00, slot at Tue 22 Dec 22:00, slot at Wed 23 Dec 03:00.",
+      "text": "Chief has no note on the Team log within 60 minutes of 4 runs it was due: digest at Thu 24 Dec 06:30, slot at Thu 24 Dec 17:00, slot at Thu 24 Dec 22:00, slot at Fri 25 Dec 03:00.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Inspector has no note on the Team log within 60 minutes of 3 runs it was due: inspection at Tue 22 Dec 16:45, inspection at Tue 22 Dec 21:45, inspection at Wed 23 Dec 02:45.",
+      "text": "Inspector has no note on the Team log within 60 minutes of 3 runs it was due: inspection at Thu 24 Dec 16:45, inspection at Thu 24 Dec 21:45, inspection at Fri 25 Dec 02:45.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
@@ -137,7 +137,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 461.4
+              "hours": 509.7
             }
           ]
         },
@@ -150,11 +150,11 @@
               "missed": [
                 {
                   "run": "research",
-                  "at": "2026-12-22T03:30:00.000Z"
+                  "at": "2026-12-24T03:30:00.000Z"
                 },
                 {
                   "run": "research",
-                  "at": "2026-12-22T10:30:00.000Z"
+                  "at": "2026-12-24T10:30:00.000Z"
                 }
               ]
             },
@@ -165,11 +165,11 @@
               "missed": [
                 {
                   "run": "triage",
-                  "at": "2026-12-22T04:00:00.000Z"
+                  "at": "2026-12-24T04:00:00.000Z"
                 },
                 {
                   "run": "triage",
-                  "at": "2026-12-22T11:00:00.000Z"
+                  "at": "2026-12-24T11:00:00.000Z"
                 }
               ]
             },
@@ -180,11 +180,11 @@
               "missed": [
                 {
                   "run": "design",
-                  "at": "2026-12-22T04:00:00.000Z"
+                  "at": "2026-12-24T04:00:00.000Z"
                 },
                 {
                   "run": "design",
-                  "at": "2026-12-22T11:00:00.000Z"
+                  "at": "2026-12-24T11:00:00.000Z"
                 }
               ]
             },
@@ -195,19 +195,19 @@
               "missed": [
                 {
                   "run": "digest",
-                  "at": "2026-12-22T04:30:00.000Z"
+                  "at": "2026-12-24T04:30:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-22T15:00:00.000Z"
+                  "at": "2026-12-24T15:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-22T20:00:00.000Z"
+                  "at": "2026-12-24T20:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-23T01:00:00.000Z"
+                  "at": "2026-12-25T01:00:00.000Z"
                 }
               ]
             },
@@ -218,15 +218,15 @@
               "missed": [
                 {
                   "run": "inspection",
-                  "at": "2026-12-22T14:45:00.000Z"
+                  "at": "2026-12-24T14:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-22T19:45:00.000Z"
+                  "at": "2026-12-24T19:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-23T00:45:00.000Z"
+                  "at": "2026-12-25T00:45:00.000Z"
                 }
               ]
             }
@@ -252,7 +252,7 @@
               "minutes": 0
             }
           },
-          "minutes": 1.1,
+          "minutes": 2,
           "failures": []
         },
         "slots": {
@@ -301,7 +301,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 461.4
+              "hours": 509.7
             }
           ]
         },
@@ -309,7 +309,7 @@
           "bots": [
             {
               "bot": "scout",
-              "due": 4,
+              "due": 8,
               "ran": 0,
               "missed": [
                 {
@@ -327,12 +327,28 @@
                 {
                   "run": "research",
                   "at": "2026-12-22T10:30:00.000Z"
+                },
+                {
+                  "run": "research",
+                  "at": "2026-12-23T03:30:00.000Z"
+                },
+                {
+                  "run": "research",
+                  "at": "2026-12-23T10:30:00.000Z"
+                },
+                {
+                  "run": "research",
+                  "at": "2026-12-24T03:30:00.000Z"
+                },
+                {
+                  "run": "research",
+                  "at": "2026-12-24T10:30:00.000Z"
                 }
               ]
             },
             {
               "bot": "lead",
-              "due": 4,
+              "due": 8,
               "ran": 0,
               "missed": [
                 {
@@ -350,12 +366,28 @@
                 {
                   "run": "triage",
                   "at": "2026-12-22T11:00:00.000Z"
+                },
+                {
+                  "run": "triage",
+                  "at": "2026-12-23T04:00:00.000Z"
+                },
+                {
+                  "run": "triage",
+                  "at": "2026-12-23T11:00:00.000Z"
+                },
+                {
+                  "run": "triage",
+                  "at": "2026-12-24T04:00:00.000Z"
+                },
+                {
+                  "run": "triage",
+                  "at": "2026-12-24T11:00:00.000Z"
                 }
               ]
             },
             {
               "bot": "designer",
-              "due": 4,
+              "due": 9,
               "ran": 0,
               "missed": [
                 {
@@ -373,12 +405,32 @@
                 {
                   "run": "design",
                   "at": "2026-12-22T11:00:00.000Z"
+                },
+                {
+                  "run": "design",
+                  "at": "2026-12-23T04:00:00.000Z"
+                },
+                {
+                  "run": "design",
+                  "at": "2026-12-23T11:00:00.000Z"
+                },
+                {
+                  "run": "journey walk",
+                  "at": "2026-12-23T11:30:00.000Z"
+                },
+                {
+                  "run": "design",
+                  "at": "2026-12-24T04:00:00.000Z"
+                },
+                {
+                  "run": "design",
+                  "at": "2026-12-24T11:00:00.000Z"
                 }
               ]
             },
             {
               "bot": "chief",
-              "due": 10,
+              "due": 18,
               "ran": 0,
               "missed": [
                 {
@@ -420,12 +472,44 @@
                 {
                   "run": "slot",
                   "at": "2026-12-23T01:00:00.000Z"
+                },
+                {
+                  "run": "digest",
+                  "at": "2026-12-23T04:30:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-23T15:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-23T20:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-24T01:00:00.000Z"
+                },
+                {
+                  "run": "digest",
+                  "at": "2026-12-24T04:30:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-24T15:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-24T20:00:00.000Z"
+                },
+                {
+                  "run": "slot",
+                  "at": "2026-12-25T01:00:00.000Z"
                 }
               ]
             },
             {
               "bot": "inspector",
-              "due": 6,
+              "due": 12,
               "ran": 0,
               "missed": [
                 {
@@ -451,6 +535,30 @@
                 {
                   "run": "inspection",
                   "at": "2026-12-23T00:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-23T14:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-23T19:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-24T00:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-24T14:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-24T19:45:00.000Z"
+                },
+                {
+                  "run": "inspection",
+                  "at": "2026-12-25T00:45:00.000Z"
                 }
               ]
             }
@@ -651,7 +759,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 461.4
+            "hours": 509.7
           }
         ]
       },
@@ -664,11 +772,11 @@
             "missed": [
               {
                 "run": "research",
-                "at": "2026-12-22T03:30:00.000Z"
+                "at": "2026-12-24T03:30:00.000Z"
               },
               {
                 "run": "research",
-                "at": "2026-12-22T10:30:00.000Z"
+                "at": "2026-12-24T10:30:00.000Z"
               }
             ]
           },
@@ -679,11 +787,11 @@
             "missed": [
               {
                 "run": "triage",
-                "at": "2026-12-22T04:00:00.000Z"
+                "at": "2026-12-24T04:00:00.000Z"
               },
               {
                 "run": "triage",
-                "at": "2026-12-22T11:00:00.000Z"
+                "at": "2026-12-24T11:00:00.000Z"
               }
             ]
           },
@@ -694,11 +802,11 @@
             "missed": [
               {
                 "run": "design",
-                "at": "2026-12-22T04:00:00.000Z"
+                "at": "2026-12-24T04:00:00.000Z"
               },
               {
                 "run": "design",
-                "at": "2026-12-22T11:00:00.000Z"
+                "at": "2026-12-24T11:00:00.000Z"
               }
             ]
           },
@@ -709,19 +817,19 @@
             "missed": [
               {
                 "run": "digest",
-                "at": "2026-12-22T04:30:00.000Z"
+                "at": "2026-12-24T04:30:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-22T15:00:00.000Z"
+                "at": "2026-12-24T15:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-22T20:00:00.000Z"
+                "at": "2026-12-24T20:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-23T01:00:00.000Z"
+                "at": "2026-12-25T01:00:00.000Z"
               }
             ]
           },
@@ -732,15 +840,15 @@
             "missed": [
               {
                 "run": "inspection",
-                "at": "2026-12-22T14:45:00.000Z"
+                "at": "2026-12-24T14:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-22T19:45:00.000Z"
+                "at": "2026-12-24T19:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-23T00:45:00.000Z"
+                "at": "2026-12-25T00:45:00.000Z"
               }
             ]
           }
@@ -766,7 +874,7 @@
             "minutes": 0
           }
         },
-        "minutes": 1.1,
+        "minutes": 2,
         "failures": []
       },
       "slots": {
@@ -815,7 +923,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 461.4
+            "hours": 509.7
           }
         ]
       },
@@ -823,7 +931,7 @@
         "bots": [
           {
             "bot": "scout",
-            "due": 4,
+            "due": 8,
             "ran": 0,
             "missed": [
               {
@@ -841,12 +949,28 @@
               {
                 "run": "research",
                 "at": "2026-12-22T10:30:00.000Z"
+              },
+              {
+                "run": "research",
+                "at": "2026-12-23T03:30:00.000Z"
+              },
+              {
+                "run": "research",
+                "at": "2026-12-23T10:30:00.000Z"
+              },
+              {
+                "run": "research",
+                "at": "2026-12-24T03:30:00.000Z"
+              },
+              {
+                "run": "research",
+                "at": "2026-12-24T10:30:00.000Z"
               }
             ]
           },
           {
             "bot": "lead",
-            "due": 4,
+            "due": 8,
             "ran": 0,
             "missed": [
               {
@@ -864,12 +988,28 @@
               {
                 "run": "triage",
                 "at": "2026-12-22T11:00:00.000Z"
+              },
+              {
+                "run": "triage",
+                "at": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "run": "triage",
+                "at": "2026-12-23T11:00:00.000Z"
+              },
+              {
+                "run": "triage",
+                "at": "2026-12-24T04:00:00.000Z"
+              },
+              {
+                "run": "triage",
+                "at": "2026-12-24T11:00:00.000Z"
               }
             ]
           },
           {
             "bot": "designer",
-            "due": 4,
+            "due": 9,
             "ran": 0,
             "missed": [
               {
@@ -887,12 +1027,32 @@
               {
                 "run": "design",
                 "at": "2026-12-22T11:00:00.000Z"
+              },
+              {
+                "run": "design",
+                "at": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "run": "design",
+                "at": "2026-12-23T11:00:00.000Z"
+              },
+              {
+                "run": "journey walk",
+                "at": "2026-12-23T11:30:00.000Z"
+              },
+              {
+                "run": "design",
+                "at": "2026-12-24T04:00:00.000Z"
+              },
+              {
+                "run": "design",
+                "at": "2026-12-24T11:00:00.000Z"
               }
             ]
           },
           {
             "bot": "chief",
-            "due": 10,
+            "due": 18,
             "ran": 0,
             "missed": [
               {
@@ -934,12 +1094,44 @@
               {
                 "run": "slot",
                 "at": "2026-12-23T01:00:00.000Z"
+              },
+              {
+                "run": "digest",
+                "at": "2026-12-23T04:30:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-23T15:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-23T20:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-24T01:00:00.000Z"
+              },
+              {
+                "run": "digest",
+                "at": "2026-12-24T04:30:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-24T15:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-24T20:00:00.000Z"
+              },
+              {
+                "run": "slot",
+                "at": "2026-12-25T01:00:00.000Z"
               }
             ]
           },
           {
             "bot": "inspector",
-            "due": 6,
+            "due": 12,
             "ran": 0,
             "missed": [
               {
@@ -965,6 +1157,30 @@
               {
                 "run": "inspection",
                 "at": "2026-12-23T00:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-23T14:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-23T19:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-24T00:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-24T14:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-24T19:45:00.000Z"
+              },
+              {
+                "run": "inspection",
+                "at": "2026-12-25T00:45:00.000Z"
               }
             ]
           }
