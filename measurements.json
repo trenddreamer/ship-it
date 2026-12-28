@@ -1,17 +1,25 @@
 {
-  "now": "2026-12-27T09:49:28.602Z",
+  "now": "2026-12-28T10:51:58.871Z",
   "periods": {
     "day": {
-      "start": "2026-12-26T03:00:00.000Z",
-      "end": "2026-12-27T03:00:00.000Z"
+      "start": "2026-12-27T03:00:00.000Z",
+      "end": "2026-12-28T03:00:00.000Z"
     },
     "week": {
+      "start": "2026-12-27T22:00:00.000Z",
+      "end": "2026-12-28T03:00:00.000Z"
+    },
+    "lastWeek": {
       "start": "2026-12-20T22:00:00.000Z",
-      "end": "2026-12-27T03:00:00.000Z"
+      "end": "2026-12-27T22:00:00.000Z"
+    },
+    "weekBefore": {
+      "start": "2026-12-13T22:00:00.000Z",
+      "end": "2026-12-20T22:00:00.000Z"
     },
     "candidates": {
       "start": "2026-12-20T22:00:00.000Z",
-      "end": "2026-12-27T03:00:00.000Z"
+      "end": "2026-12-28T03:00:00.000Z"
     }
   },
   "flags": [
@@ -25,42 +33,42 @@
     },
     {
       "flag": "Owner question waiting",
-      "text": "An **Owner:** question has waited 557.6 hours.",
+      "text": "An **Owner:** question has waited 582.6 hours.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Sat 26 Dec 05:30, research at Sat 26 Dec 12:30.",
+      "text": "Scout has no note on the Team log within 60 minutes of 2 runs it was due: research at Sun 27 Dec 05:30, research at Sun 27 Dec 12:30.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Sat 26 Dec 06:00, triage at Sat 26 Dec 13:00.",
+      "text": "Lead has no note on the Team log within 60 minutes of 2 runs it was due: triage at Sun 27 Dec 06:00, triage at Sun 27 Dec 13:00.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Sat 26 Dec 06:00, design at Sat 26 Dec 13:00.",
+      "text": "Designer has no note on the Team log within 60 minutes of 2 runs it was due: design at Sun 27 Dec 06:00, design at Sun 27 Dec 13:00.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Sat 26 Dec 06:30, slot at Sat 26 Dec 07:00, slot at Sat 26 Dec 12:00, slot at Sat 26 Dec 17:00, slot at Sat 26 Dec 22:00.",
+      "text": "Chief has no note on the Team log within 60 minutes of 5 runs it was due: digest at Sun 27 Dec 06:30, slot at Sun 27 Dec 07:00, slot at Sun 27 Dec 12:00, slot at Sun 27 Dec 17:00, slot at Sun 27 Dec 22:00.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
     },
     {
       "flag": "Bot missing from the Team log",
-      "text": "Inspector has no note on the Team log within 60 minutes of 4 runs it was due: inspection at Sat 26 Dec 06:45, inspection at Sat 26 Dec 11:45, inspection at Sat 26 Dec 16:45, inspection at Sat 26 Dec 21:45.",
+      "text": "Inspector has no note on the Team log within 60 minutes of 4 runs it was due: inspection at Sun 27 Dec 06:45, inspection at Sun 27 Dec 11:45, inspection at Sun 27 Dec 16:45, inspection at Sun 27 Dec 21:45.",
       "links": [
         "https://github.com/trenddreamer/ship-it/issues/159"
       ]
@@ -137,7 +145,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 557.6
+              "hours": 582.6
             }
           ]
         },
@@ -150,11 +158,11 @@
               "missed": [
                 {
                   "run": "research",
-                  "at": "2026-12-26T03:30:00.000Z"
+                  "at": "2026-12-27T03:30:00.000Z"
                 },
                 {
                   "run": "research",
-                  "at": "2026-12-26T10:30:00.000Z"
+                  "at": "2026-12-27T10:30:00.000Z"
                 }
               ]
             },
@@ -165,11 +173,11 @@
               "missed": [
                 {
                   "run": "triage",
-                  "at": "2026-12-26T04:00:00.000Z"
+                  "at": "2026-12-27T04:00:00.000Z"
                 },
                 {
                   "run": "triage",
-                  "at": "2026-12-26T11:00:00.000Z"
+                  "at": "2026-12-27T11:00:00.000Z"
                 }
               ]
             },
@@ -180,11 +188,11 @@
               "missed": [
                 {
                   "run": "design",
-                  "at": "2026-12-26T04:00:00.000Z"
+                  "at": "2026-12-27T04:00:00.000Z"
                 },
                 {
                   "run": "design",
-                  "at": "2026-12-26T11:00:00.000Z"
+                  "at": "2026-12-27T11:00:00.000Z"
                 }
               ]
             },
@@ -195,23 +203,23 @@
               "missed": [
                 {
                   "run": "digest",
-                  "at": "2026-12-26T04:30:00.000Z"
+                  "at": "2026-12-27T04:30:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-26T05:00:00.000Z"
+                  "at": "2026-12-27T05:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-26T10:00:00.000Z"
+                  "at": "2026-12-27T10:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-26T15:00:00.000Z"
+                  "at": "2026-12-27T15:00:00.000Z"
                 },
                 {
                   "run": "slot",
-                  "at": "2026-12-26T20:00:00.000Z"
+                  "at": "2026-12-27T20:00:00.000Z"
                 }
               ]
             },
@@ -222,19 +230,19 @@
               "missed": [
                 {
                   "run": "inspection",
-                  "at": "2026-12-26T04:45:00.000Z"
+                  "at": "2026-12-27T04:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-26T09:45:00.000Z"
+                  "at": "2026-12-27T09:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-26T14:45:00.000Z"
+                  "at": "2026-12-27T14:45:00.000Z"
                 },
                 {
                   "run": "inspection",
-                  "at": "2026-12-26T19:45:00.000Z"
+                  "at": "2026-12-27T19:45:00.000Z"
                 }
               ]
             }
@@ -260,7 +268,7 @@
               "minutes": 0
             }
           },
-          "minutes": 2.9,
+          "minutes": 0.2,
           "failures": []
         },
         "slots": {
@@ -309,7 +317,7 @@
             {
               "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
               "asked": "2026-12-04T04:13:12Z",
-              "hours": 557.6
+              "hours": 582.6
             }
           ]
         },
@@ -317,362 +325,33 @@
           "bots": [
             {
               "bot": "scout",
-              "due": 12,
+              "due": 0,
               "ran": 0,
-              "missed": [
-                {
-                  "run": "research",
-                  "at": "2026-12-21T03:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-21T10:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-22T03:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-22T10:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-23T03:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-23T10:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-24T03:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-24T10:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-25T03:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-25T10:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-26T03:30:00.000Z"
-                },
-                {
-                  "run": "research",
-                  "at": "2026-12-26T10:30:00.000Z"
-                }
-              ]
+              "missed": []
             },
             {
               "bot": "lead",
-              "due": 12,
+              "due": 0,
               "ran": 0,
-              "missed": [
-                {
-                  "run": "triage",
-                  "at": "2026-12-21T04:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-21T11:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-22T04:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-22T11:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-23T04:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-23T11:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-24T04:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-24T11:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-25T04:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-25T11:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-26T04:00:00.000Z"
-                },
-                {
-                  "run": "triage",
-                  "at": "2026-12-26T11:00:00.000Z"
-                }
-              ]
+              "missed": []
             },
             {
               "bot": "designer",
-              "due": 13,
+              "due": 0,
               "ran": 0,
-              "missed": [
-                {
-                  "run": "design",
-                  "at": "2026-12-21T04:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-21T11:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-22T04:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-22T11:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-23T04:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-23T11:00:00.000Z"
-                },
-                {
-                  "run": "journey walk",
-                  "at": "2026-12-23T11:30:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-24T04:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-24T11:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-25T04:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-25T11:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-26T04:00:00.000Z"
-                },
-                {
-                  "run": "design",
-                  "at": "2026-12-26T11:00:00.000Z"
-                }
-              ]
+              "missed": []
             },
             {
               "bot": "chief",
-              "due": 26,
+              "due": 0,
               "ran": 0,
-              "missed": [
-                {
-                  "run": "slot",
-                  "at": "2026-12-21T01:00:00.000Z"
-                },
-                {
-                  "run": "digest",
-                  "at": "2026-12-21T04:30:00.000Z"
-                },
-                {
-                  "run": "weekly report",
-                  "at": "2026-12-21T04:30:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-21T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-21T20:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-22T01:00:00.000Z"
-                },
-                {
-                  "run": "digest",
-                  "at": "2026-12-22T04:30:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-22T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-22T20:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-23T01:00:00.000Z"
-                },
-                {
-                  "run": "digest",
-                  "at": "2026-12-23T04:30:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-23T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-23T20:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-24T01:00:00.000Z"
-                },
-                {
-                  "run": "digest",
-                  "at": "2026-12-24T04:30:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-24T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-24T20:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-25T01:00:00.000Z"
-                },
-                {
-                  "run": "digest",
-                  "at": "2026-12-25T04:30:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-25T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-25T20:00:00.000Z"
-                },
-                {
-                  "run": "digest",
-                  "at": "2026-12-26T04:30:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-26T05:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-26T10:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-26T15:00:00.000Z"
-                },
-                {
-                  "run": "slot",
-                  "at": "2026-12-26T20:00:00.000Z"
-                }
-              ]
+              "missed": []
             },
             {
               "bot": "inspector",
-              "due": 18,
+              "due": 0,
               "ran": 0,
-              "missed": [
-                {
-                  "run": "inspection",
-                  "at": "2026-12-21T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-21T19:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-22T00:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-22T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-22T19:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-23T00:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-23T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-23T19:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-24T00:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-24T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-24T19:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-25T00:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-25T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-25T19:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-26T04:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-26T09:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-26T14:45:00.000Z"
-                },
-                {
-                  "run": "inspection",
-                  "at": "2026-12-26T19:45:00.000Z"
-                }
-              ]
+              "missed": []
             }
           ]
         }
@@ -871,7 +550,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 557.6
+            "hours": 582.6
           }
         ]
       },
@@ -884,11 +563,11 @@
             "missed": [
               {
                 "run": "research",
-                "at": "2026-12-26T03:30:00.000Z"
+                "at": "2026-12-27T03:30:00.000Z"
               },
               {
                 "run": "research",
-                "at": "2026-12-26T10:30:00.000Z"
+                "at": "2026-12-27T10:30:00.000Z"
               }
             ]
           },
@@ -899,11 +578,11 @@
             "missed": [
               {
                 "run": "triage",
-                "at": "2026-12-26T04:00:00.000Z"
+                "at": "2026-12-27T04:00:00.000Z"
               },
               {
                 "run": "triage",
-                "at": "2026-12-26T11:00:00.000Z"
+                "at": "2026-12-27T11:00:00.000Z"
               }
             ]
           },
@@ -914,11 +593,11 @@
             "missed": [
               {
                 "run": "design",
-                "at": "2026-12-26T04:00:00.000Z"
+                "at": "2026-12-27T04:00:00.000Z"
               },
               {
                 "run": "design",
-                "at": "2026-12-26T11:00:00.000Z"
+                "at": "2026-12-27T11:00:00.000Z"
               }
             ]
           },
@@ -929,23 +608,23 @@
             "missed": [
               {
                 "run": "digest",
-                "at": "2026-12-26T04:30:00.000Z"
+                "at": "2026-12-27T04:30:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-26T05:00:00.000Z"
+                "at": "2026-12-27T05:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-26T10:00:00.000Z"
+                "at": "2026-12-27T10:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-26T15:00:00.000Z"
+                "at": "2026-12-27T15:00:00.000Z"
               },
               {
                 "run": "slot",
-                "at": "2026-12-26T20:00:00.000Z"
+                "at": "2026-12-27T20:00:00.000Z"
               }
             ]
           },
@@ -956,19 +635,19 @@
             "missed": [
               {
                 "run": "inspection",
-                "at": "2026-12-26T04:45:00.000Z"
+                "at": "2026-12-27T04:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-26T09:45:00.000Z"
+                "at": "2026-12-27T09:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-26T14:45:00.000Z"
+                "at": "2026-12-27T14:45:00.000Z"
               },
               {
                 "run": "inspection",
-                "at": "2026-12-26T19:45:00.000Z"
+                "at": "2026-12-27T19:45:00.000Z"
               }
             ]
           }
@@ -994,7 +673,7 @@
             "minutes": 0
           }
         },
-        "minutes": 2.9,
+        "minutes": 0.2,
         "failures": []
       },
       "slots": {
@@ -1043,7 +722,7 @@
           {
             "question": "https://github.com/trenddreamer/ship-it/issues/85#issuecomment-7400958607",
             "asked": "2026-12-04T04:13:12Z",
-            "hours": 557.6
+            "hours": 582.6
           }
         ]
       },
@@ -1051,362 +730,33 @@
         "bots": [
           {
             "bot": "scout",
-            "due": 12,
+            "due": 0,
             "ran": 0,
-            "missed": [
-              {
-                "run": "research",
-                "at": "2026-12-21T03:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-21T10:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-22T03:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-22T10:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-23T03:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-23T10:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-24T03:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-24T10:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-25T03:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-25T10:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-26T03:30:00.000Z"
-              },
-              {
-                "run": "research",
-                "at": "2026-12-26T10:30:00.000Z"
-              }
-            ]
+            "missed": []
           },
           {
             "bot": "lead",
-            "due": 12,
+            "due": 0,
             "ran": 0,
-            "missed": [
-              {
-                "run": "triage",
-                "at": "2026-12-21T04:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-21T11:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-22T04:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-22T11:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-23T04:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-23T11:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-24T04:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-24T11:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-25T04:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-25T11:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-26T04:00:00.000Z"
-              },
-              {
-                "run": "triage",
-                "at": "2026-12-26T11:00:00.000Z"
-              }
-            ]
+            "missed": []
           },
           {
             "bot": "designer",
-            "due": 13,
+            "due": 0,
             "ran": 0,
-            "missed": [
-              {
-                "run": "design",
-                "at": "2026-12-21T04:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-21T11:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-22T04:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-22T11:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-23T04:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-23T11:00:00.000Z"
-              },
-              {
-                "run": "journey walk",
-                "at": "2026-12-23T11:30:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-24T04:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-24T11:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-25T04:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-25T11:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-26T04:00:00.000Z"
-              },
-              {
-                "run": "design",
-                "at": "2026-12-26T11:00:00.000Z"
-              }
-            ]
+            "missed": []
           },
           {
             "bot": "chief",
-            "due": 26,
+            "due": 0,
             "ran": 0,
-            "missed": [
-              {
-                "run": "slot",
-                "at": "2026-12-21T01:00:00.000Z"
-              },
-              {
-                "run": "digest",
-                "at": "2026-12-21T04:30:00.000Z"
-              },
-              {
-                "run": "weekly report",
-                "at": "2026-12-21T04:30:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-21T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-21T20:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-22T01:00:00.000Z"
-              },
-              {
-                "run": "digest",
-                "at": "2026-12-22T04:30:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-22T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-22T20:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-23T01:00:00.000Z"
-              },
-              {
-                "run": "digest",
-                "at": "2026-12-23T04:30:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-23T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-23T20:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-24T01:00:00.000Z"
-              },
-              {
-                "run": "digest",
-                "at": "2026-12-24T04:30:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-24T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-24T20:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-25T01:00:00.000Z"
-              },
-              {
-                "run": "digest",
-                "at": "2026-12-25T04:30:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-25T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-25T20:00:00.000Z"
-              },
-              {
-                "run": "digest",
-                "at": "2026-12-26T04:30:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-26T05:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-26T10:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-26T15:00:00.000Z"
-              },
-              {
-                "run": "slot",
-                "at": "2026-12-26T20:00:00.000Z"
-              }
-            ]
+            "missed": []
           },
           {
             "bot": "inspector",
-            "due": 18,
+            "due": 0,
             "ran": 0,
-            "missed": [
-              {
-                "run": "inspection",
-                "at": "2026-12-21T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-21T19:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-22T00:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-22T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-22T19:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-23T00:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-23T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-23T19:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-24T00:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-24T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-24T19:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-25T00:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-25T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-25T19:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-26T04:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-26T09:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-26T14:45:00.000Z"
-              },
-              {
-                "run": "inspection",
-                "at": "2026-12-26T19:45:00.000Z"
-              }
-            ]
+            "missed": []
           }
         ]
       }
@@ -1417,5 +767,305 @@
     "leftFindings": [],
     "wantedRules": [],
     "ownerCorrections": []
+  },
+  "comparison": {
+    "lastWeek": {
+      "start": "2026-12-20T22:00:00.000Z",
+      "end": "2026-12-27T22:00:00.000Z"
+    },
+    "weekBefore": {
+      "start": "2026-12-13T22:00:00.000Z",
+      "end": "2026-12-20T22:00:00.000Z"
+    },
+    "measures": [
+      {
+        "family": "Factory runs",
+        "measure": "Explore runs",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Explore runs failed",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Explore minutes",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Implement runs",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Implement runs failed",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Implement minutes",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Review runs",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Review runs failed",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Review minutes",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Factory runs",
+        "measure": "Every workflow's minutes",
+        "weekBefore": 3.7,
+        "lastWeek": 3.2
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Started by Chief in a slot",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Retries in a slot",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Started outside a slot",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Started over a slot's budget",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Started by the Owner, in no slot",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Five-hour limits",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Weekly limits",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Slots and usage limits",
+        "measure": "Other limits",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Merge step",
+        "measure": "PRs merged",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Merge step",
+        "measure": "Waits for Inspector",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Merge step",
+        "measure": "Longest wait for Inspector (min)",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Merge step",
+        "measure": "Passing verdicts on red CI",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "Merge step",
+        "measure": "Passing verdicts not judged",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's work",
+        "measure": "Ideas filed",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's work",
+        "measure": "Ideas turned into Tickets",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's work",
+        "measure": "Ideas declined",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's work",
+        "measure": "Design Tickets filed",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's work",
+        "measure": "Design Tickets merged",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's work",
+        "measure": "DESIGN.md PRs opened",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's work",
+        "measure": "DESIGN.md PRs merged",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Owner's decisions",
+        "measure": "Tickets sent to the Owner",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Owner's decisions",
+        "measure": "Decisions made",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Owner's decisions",
+        "measure": "Longest wait for a decision, in hours",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Scout runs due",
+        "weekBefore": 13,
+        "lastWeek": 14
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Scout runs noted",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Scout runs missed",
+        "weekBefore": 13,
+        "lastWeek": 14
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Lead runs due",
+        "weekBefore": 13,
+        "lastWeek": 14
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Lead runs noted",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Lead runs missed",
+        "weekBefore": 13,
+        "lastWeek": 14
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Designer runs due",
+        "weekBefore": 14,
+        "lastWeek": 15
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Designer runs noted",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Designer runs missed",
+        "weekBefore": 14,
+        "lastWeek": 15
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Chief runs due",
+        "weekBefore": 28,
+        "lastWeek": 31
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Chief runs noted",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Chief runs missed",
+        "weekBefore": 28,
+        "lastWeek": 31
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Inspector runs due",
+        "weekBefore": 22,
+        "lastWeek": 22
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Inspector runs noted",
+        "weekBefore": 0,
+        "lastWeek": 0
+      },
+      {
+        "family": "The Team's runs",
+        "measure": "Inspector runs missed",
+        "weekBefore": 22,
+        "lastWeek": 22
+      }
+    ]
   }
 }
